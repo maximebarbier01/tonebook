@@ -176,6 +176,9 @@ export function renderDevice(d, ctx) {
   return ({ guitar, pedal, multi, looper, amp }[skin] || generic)(d, ctx);
 }
 
+/** Style d'une pastille d'appareil : icône foncée sur les couleurs claires (Strat crème, Vox argent). */
+export const tileStyle = (hex) => `--dev:${hex};${isLight(hex) ? 'color:#2A2520;box-shadow:inset 0 0 0 1px #0003' : ''}`;
+
 function isLight(hex) {
   const m = /^#?([\da-f]{2})([\da-f]{2})([\da-f]{2})$/i.exec(hex);
   if (!m) return false;
@@ -190,7 +193,7 @@ export function chainStrip(devices, part) {
       const pw = powerField(d);
       const on = pw ? !!val(pw, part) : null;
       const led = on === null ? '' : `<span class="led ${on ? 'on' : ''}"></span>`;
-      return `${i ? '<span class="chain-wire" aria-hidden="true"></span>' : ''}<button type="button" class="chain-node ${on === false ? 'off' : ''}" role="listitem" data-act="scroll-dev" data-dev="${d.id}" aria-label="${esc(d.n)}${on === null ? '' : on ? ' allumé' : ' éteint'}"><span class="nbox" style="--dev:${deviceColor(d)}">${deviceIconFor(d)}${led}</span>${esc(d.n)}</button>`;
+      return `${i ? '<span class="chain-wire" aria-hidden="true"></span>' : ''}<button type="button" class="chain-node ${on === false ? 'off' : ''}" role="listitem" data-act="scroll-dev" data-dev="${d.id}" aria-label="${esc(d.n)}${on === null ? '' : on ? ' allumé' : ' éteint'}"><span class="nbox" style="${tileStyle(deviceColor(d))}">${deviceIconFor(d)}${led}</span>${esc(d.n)}</button>`;
     })
     .join('')}</div>`;
 }

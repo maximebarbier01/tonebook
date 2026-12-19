@@ -181,7 +181,7 @@ body.has-sheet { overflow: hidden; }
 .chain { display: flex; align-items: flex-start; overflow-x: auto; scrollbar-width: none; padding: 4px 2px 2px; gap: 0; }
 .chain::-webkit-scrollbar { display: none; }
 .chain-node { flex: none; display: flex; flex-direction: column; align-items: center; gap: 5px; width: 56px; font-size: 10.5px; font-weight: 700; color: var(--muted); text-align: center; }
-.chain-node .nbox { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; position: relative; background: var(--dev, #777); color: #fff; box-shadow: 0 2px 0 #0002; }
+.chain-node .nbox { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; position: relative; background: var(--dev, #777); color: #fff; box-shadow: 0 2px 0 #0002, inset 0 0 0 1px #ffffff24; }
 .chain-node .nbox svg { width: 19px; height: 19px; }
 .chain-node .led { position: absolute; top: -4px; right: -4px; width: 11px; height: 11px; border: 2px solid var(--bg); }
 .chain-node.off .nbox { opacity: .45; }

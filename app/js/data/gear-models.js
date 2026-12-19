@@ -62,7 +62,7 @@ export const MODELS = {
     skin: 'guitar',
     color: '#E9E2D4',
     match: ['stratocaster', 'strat'],
-    source: { level: 'guide', label: 'Fiche Squier : sélecteur 5 positions, Master Volume, Tone 1, Tone 2, humbucker chevalet, 2 simples' },
+    source: { level: 'official', label: 'Fiche produit Fender/Squier : sélecteur 5 positions, Master Volume, Tone 1 (micros manche et milieu), Tone 2 (micro chevalet)' },
     controls: [
       { key: 'pickup', n: 'Position', u: 'choix', options: PICKUPS, aliases: ['Position', 'Micro', 'Sélecteur'], live: true },
       { key: 'volume', n: 'Volume', max: 10, step: 0.5, aliases: ['Volume', 'Master Volume'] },

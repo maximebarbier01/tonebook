@@ -56,7 +56,7 @@ export function openEditor(app, loc) {
     } else if (f.u === 'choix') {
       input = `<div class="choice-grid">${f.options.map((o) => `<button type="button" data-pick="${esc(o)}" aria-pressed="${o === draft}">${esc(o)}</button>`).join('')}</div><button type="button" class="btn btn-block" data-clear>Non renseigné</button>`;
     } else {
-      input = `<input class="input" data-text value="${esc(draft ?? '')}" ${f.maxLength ? `maxlength="${f.maxLength}"` : ''} aria-label="${esc(f.n)}">${f.maxLength ? `<p class="base-hint mt-sm">${f.maxLength} caractères maximum sur l’appareil</p>` : ''}<button type="button" class="btn btn-primary btn-block mt" data-save>Enregistrer</button>`;
+      input = `<input class="input" data-text autocomplete="off" autocorrect="off" autocapitalize="${f.maxLength ? 'characters' : 'sentences'}" spellcheck="false" enterkeyhint="done" value="${esc(draft ?? '')}" ${f.maxLength ? `maxlength="${f.maxLength}"` : ''} aria-label="${esc(f.n)}">${f.maxLength ? `<p class="base-hint mt-sm">${f.maxLength} caractères maximum sur l’appareil</p>` : ''}<button type="button" class="btn btn-primary btn-block mt" data-save>Enregistrer</button>`;
     }
     const reset = part && overridden && scope === 'part' ? `<button type="button" class="btn btn-block mt-sm" data-reset>${icon('undo')}Revenir à la base (${esc(fmt(f, f.v))})</button>` : '';
     return `<p class="eyebrow">${esc(where)}</p>${scopeSeg}${input}${reset}${helpHTML(doc, zoomHelp, f)}`;
@@ -82,7 +82,8 @@ export function openEditor(app, loc) {
     const text = el.querySelector('[data-text]');
     if (text) {
       el.querySelector('[data-save]').onclick = () => apply(text.value);
-      text.onkeydown = (e) => e.key === 'Enter' && apply(text.value);
+      // attention : un gestionnaire on* qui renvoie false annule la frappe
+      text.onkeydown = (e) => { if (e.key === 'Enter') apply(text.value); };
     }
     if (!isNumeric(f)) return;
     const range = el.querySelector('.range');
@@ -94,7 +95,7 @@ export function openEditor(app, loc) {
       const k = el.querySelector('[data-editor-knob]');
       if (k) k.outerHTML = knobHTML(f, v, { skin: 'std', attrs: 'data-editor-knob', mod: true });
     };
-    range.oninput = () => show(+range.value, 'range');
+    range.oninput = () => { show(+range.value, 'range'); };
     num.oninput = () => {
       const n = Number(num.value.replace(',', '.'));
       if (num.value.trim() !== '' && Number.isFinite(n)) show(clamp(n, f.min, f.max), 'num');
