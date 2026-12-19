@@ -1,0 +1,240 @@
+// Logique métier pure : héritage des réglages, profils, différences entre parties.
+// Aucun accès au DOM ici : tout est testé dans tests/model.test.js.
+//
+// Rappel du modèle :
+//   song.chain  : appareils du morceau, dans le sens du signal, avec leurs valeurs de BASE
+//   song.parts  : parties ; part.o[fieldId] = valeur qui remplace la base pour cette partie
+//   book.patches: patchs Zoom partagés ; un appareil Zoom peut pointer vers un patch (patchId)
+
+import { makeField, powerField, fmt } from './fields.js';
+import { MODELS, CATS } from '../data/gear-models.js';
+import { uid, clone } from './util.js';
+
+// ------------------------------------------------------------------ héritage
+
+/** Valeur effective d'une commande dans une partie (ou la base si part = null). */
+export const val = (f, part) => (part && Object.hasOwn(part.o, f.id) ? part.o[f.id] : f.v);
+
+/** La partie remplace-t-elle la valeur de base ? */
+export const isOverridden = (f, part) => !!part && Object.hasOwn(part.o, f.id);
+
+/** Effets d'un multi-effets : ceux du patch partagé, sinon ceux de l'appareil. */
+export function effectsOf(device, book) {
+  if (device.patchId && book) {
+    const p = book.patches?.find((x) => x.id === device.patchId);
+    if (p) return p.fx;
+  }
+  return device.fx || [];
+}
+
+/** Patch partagé d'un appareil, s'il en a un. */
+export const patchOf = (device, book) =>
+  device.patchId ? book?.patches?.find((x) => x.id === device.patchId) ?? null : null;
+
+/** Toutes les commandes d'un appareil : les siennes puis celles de ses effets. */
+export function groupsOf(device, book) {
+  return [{ group: device, isDevice: true }, ...effectsOf(device, book).map((fx) => ({ group: fx, isDevice: false }))];
+}
+
+/** Appareil allumé dans cette partie ? (vrai s'il n'a pas d'interrupteur) */
+export function isOn(device, part) {
+  const p = powerField(device);
+  return p ? !!val(p, part) : true;
+}
+
+// ------------------------------------------------------------------ profils
+
+export const DEFAULT_PROFILES = [
+  { id: 'home', name: 'Maison', icon: 'home', amp: 'vox_ad30vt', exclude: [] },
+  { id: 'rehearsal', name: 'Répétition', icon: 'band', amp: 'cube40gx', exclude: [] },
+  { id: 'live', name: 'Concert', icon: 'stage', amp: 'cube40gx', exclude: [] },
+];
+
+export const currentProfile = (book) =>
+  book.profiles.find((p) => p.id === book.settings.profileId) ?? book.profiles[0];
+
+/**
+ * Appareils visibles pour un profil.
+ * Règle : les pédales sont partagées ; parmi les amplis, seul celui du profil est gardé
+ * (si le morceau ne l'a pas, on garde tous les amplis pour ne rien cacher).
+ */
+export function devicesFor(song, profile, chain = song.chain) {
+  if (!profile) return chain;
+  const amps = chain.filter((d) => d.cat === CATS.amp);
+  const hasProfileAmp = amps.some((d) => d.kind === profile.amp);
+  return chain.filter((d) => {
+    if ((profile.exclude || []).includes(d.id) || (profile.exclude || []).includes(d.kind)) return false;
+    if (d.cat !== CATS.amp) return true;
+    return !hasProfileAmp || d.kind === profile.amp;
+  });
+}
+
+// ------------------------------------------------------------------ comptages
+
+/** Nombre de réglages d'une partie qui diffèrent de la base (pour les appareils visibles). */
+export function overrideCount(song, part, profile, book) {
+  if (!part) return 0;
+  let n = 0;
+  for (const d of devicesFor(song, profile))
+    for (const { group } of groupsOf(d, book))
+      for (const f of group.f) if (isOverridden(f, part) && part.o[f.id] !== f.v) n++;
+  return n;
+}
+
+/** Commandes sans valeur (« à régler ») parmi les appareils visibles. */
+export function missingCount(song, profile, book) {
+  let n = 0;
+  for (const d of devicesFor(song, profile))
+    for (const f of d.f) if (f.u !== 'texte' && (f.v === null || f.v === '')) n++;
+  return n;
+}
+
+// ------------------------------------------------------------------ différences
+
+/**
+ * Liste des changements à faire pour passer de la partie `a` à la partie `b`
+ * (a = null signifie « la base »). Ordre pratique : éteindre, régler, allumer.
+ *
+ * Chaque changement : { type: 'off'|'on'|'set'|'patch', device, group, field, from, to, dormant }
+ * - dormant = vrai si l'appareil reste éteint : c'est un réglage à préparer, pas urgent.
+ */
+export function diff(song, a, b, { profile = null, book = null } = {}) {
+  const off = [], set = [], on = [];
+  for (const d of devicesFor(song, profile)) {
+    const pw = powerField(d);
+    const onB = pw ? !!val(pw, b) : true;
+    const onA = pw ? !!val(pw, a) : true;
+    // changement de patch : on n'énumère pas le détail des effets
+    const patchF = d.f.find((f) => f.key === 'patch' || f.n === 'Patch');
+    const patchChanged = patchF && val(patchF, a) !== val(patchF, b);
+    for (const { group, isDevice } of groupsOf(d, book)) {
+      if (!isDevice && patchChanged) continue;
+      for (const f of group.f) {
+        const from = val(f, a), to = val(f, b);
+        if (from === to || (isBlank(from) && isBlank(to))) continue;
+        const ch = { device: d, group, field: f, from, to, isDevice };
+        if (isDevice && f === pw) {
+          (to ? on : off).push({ ...ch, type: to ? 'on' : 'off' });
+        } else if (isDevice && f === patchF) {
+          set.push({ ...ch, type: 'patch' });
+        } else {
+          const effectPower = !isDevice && f.u === 'on' && (f.key === 'on' || f.n === 'Actif');
+          if (effectPower) set.push({ ...ch, type: to ? 'fx-on' : 'fx-off', dormant: !onB });
+          else set.push({ ...ch, type: 'set', dormant: !onB });
+        }
+      }
+    }
+  }
+  return [...off, ...set.filter((c) => !c.dormant), ...on, ...set.filter((c) => c.dormant)];
+}
+
+const isBlank = (v) => v === null || v === undefined || v === '';
+
+/** Texte d'action pour le mode Live : { verb, target, detail }. */
+export function actionOf(c) {
+  const dn = c.device.n;
+  const where = c.isDevice ? '' : ` · ${c.group.n}`;
+  switch (c.type) {
+    case 'on':
+      return { verb: 'Allumer', target: dn, tone: 'on' };
+    case 'off':
+      return { verb: 'Éteindre', target: dn, tone: 'off' };
+    case 'fx-on':
+      return { verb: 'Activer', target: `${c.group.n}`, detail: dn, tone: 'on' };
+    case 'fx-off':
+      return { verb: 'Couper', target: `${c.group.n}`, detail: dn, tone: 'off' };
+    case 'patch':
+      return { verb: `${dn} · patch`, target: fmt(c.field, c.to), from: fmt(c.field, c.from), tone: 'set' };
+    default: {
+      const verb = c.field.key === 'pickup' ? 'Micro' : `${dn}${where} · ${c.field.n}`;
+      return { verb, target: isBlank(c.to) ? 'à vérifier' : fmt(c.field, c.to), from: fmt(c.field, c.from), tone: 'set' };
+    }
+  }
+}
+
+/**
+ * Changements entre la fin d'un morceau et le début du suivant (setlist).
+ * Les appareils sont appariés par modèle (kind) puis par nom ; les commandes par clé puis par nom.
+ */
+export function transition(songA, partA, songB, partB, { profile = null, book = null } = {}) {
+  const out = [];
+  const devA = devicesFor(songA, profile);
+  for (const dB of devicesFor(songB, profile)) {
+    const dA = devA.find((x) => (dB.kind && x.kind === dB.kind) || x.n === dB.n);
+    for (const f of dB.f) {
+      const fa = dA?.f.find((x) => (f.key && x.key === f.key) || x.n === f.n);
+      const from = fa ? val(fa, partA) : null;
+      const to = val(f, partB);
+      if (from === to || isBlank(to)) continue;
+      const pw = powerField(dB);
+      const type = f === pw ? (to ? 'on' : 'off') : f.key === 'patch' ? 'patch' : 'set';
+      out.push({ type, device: dB, group: dB, field: f, from, to, isDevice: true });
+    }
+  }
+  const rank = { off: 0, patch: 1, set: 2, on: 3 };
+  return out.sort((x, y) => rank[x.type] - rank[y.type]);
+}
+
+// ------------------------------------------------------------------ création
+
+/** Crée un appareil à partir d'un modèle du catalogue. */
+export function deviceFromModel(kind, { mods = [] } = {}) {
+  const m = MODELS[kind];
+  if (!m) throw new Error('Modèle inconnu : ' + kind);
+  const specs = [...m.controls, ...mods.flatMap((k) => m.mods?.[k]?.controls ?? [])];
+  return {
+    id: uid(),
+    kind,
+    n: m.n,
+    cat: m.cat,
+    brand: m.brand,
+    model: m.model,
+    type: m.type,
+    f: specs.map((s) => makeField(s)),
+    fx: [],
+    ...(mods.length ? { mods } : {}),
+  };
+}
+
+/** Copie un appareil avec de nouveaux identifiants (les surcharges ne le suivent pas). */
+export function freshCopy(d) {
+  const a = clone(d);
+  a.id = uid();
+  for (const g of [a, ...(a.fx || [])]) {
+    if (g !== a) g.id = uid();
+    g.f.forEach((f) => (f.id = uid()));
+  }
+  return a;
+}
+
+/** Types de parties et leurs couleurs (cf. css/tokens.css). */
+export const PART_KINDS = {
+  intro: { label: 'Intro', color: 'var(--k-intro)' },
+  verse: { label: 'Couplet', color: 'var(--k-verse)' },
+  pre: { label: 'Pré-refrain', color: 'var(--k-pre)' },
+  chorus: { label: 'Refrain', color: 'var(--k-chorus)' },
+  bridge: { label: 'Pont', color: 'var(--k-bridge)' },
+  solo: { label: 'Solo', color: 'var(--k-solo)' },
+  outro: { label: 'Outro', color: 'var(--k-outro)' },
+  custom: { label: 'Perso', color: 'var(--k-custom)' },
+};
+
+/** Devine le type d'une partie à partir de son nom (« Arpèges du refrain » → chorus). */
+export function inferKind(name) {
+  const s = String(name).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  if (/pre.?refrain|pre.?chorus/.test(s)) return 'pre';
+  if (/refrain|chorus/.test(s)) return 'chorus';
+  if (/couplet|verse/.test(s)) return 'verse';
+  if (/solo|lead/.test(s)) return 'solo';
+  if (/pont|bridge|relance|break/.test(s)) return 'bridge';
+  if (/intro/.test(s)) return 'intro';
+  if (/outro|final|fin\b|coda/.test(s)) return 'outro';
+  if (/riff/.test(s)) return /retour/.test(s) ? 'outro' : 'intro';
+  return 'custom';
+}
+
+export function newPart(n = 'Intro', kind = inferKind(n)) {
+  return { id: uid(), n, kind, time: '', note: '', o: {} };
+}
+
+export const STATUSES = ['À apprendre', 'En travail', 'Prêt'];

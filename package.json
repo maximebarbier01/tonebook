@@ -1,0 +1,16 @@
+{
+  "name": "tonebook",
+  "version": "2.0.0",
+  "private": true,
+  "description": "ToneBook — carnet numérique de réglages pour guitariste (PWA hors ligne)",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "serve": "python3 tools/serve.py 8080",
+    "build:sw": "python3 tools/build_sw.py",
+    "build:zoom": "python3 tools/build_zoom_catalog.py",
+    "build:seed": "node tools/make_seed.js",
+    "zip": "python3 tools/make_zip.py"
+  },
+  "license": "UNLICENSED"
+}

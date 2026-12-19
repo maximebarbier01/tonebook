@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F2EADB">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="ToneBook : carnet de réglages pour guitariste, hors ligne.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ToneBook">
+  <meta name="format-detection" content="telephone=no">
+  <title>ToneBook</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/screens.css">
+</head>
+<body>
+  <div id="app" aria-live="polite"><p class="boot">ToneBook…</p></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="print" aria-hidden="true"></div>
+  <noscript>ToneBook a besoin de JavaScript.</noscript>
+  <script type="module">
+    import { start } from './js/app.js';
+    start(document.getElementById('app')).catch((e) => {
+      console.error(e);
+      document.getElementById('app').innerHTML = '<main class="screen"><h1 class="h1">Oups</h1><p>ToneBook n’a pas pu démarrer : ' + String(e && e.message || e).replace(/</g, '&lt;') + '</p><p class="small">Tes données ne sont pas effacées. Recharge la page ; si le problème continue, exporte depuis la v1.</p></main>';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,4506 @@
+{
+ "version": 1,
+ "songs": [
+  {
+   "id": "f859d5b1-cc94-4922-818f-1cdfac9d7aa1",
+   "title": "Selfless",
+   "artist": "The Strokes",
+   "g": [
+    {
+     "id": "7611a0e9-e2cc-48c1-8c8e-7f8eb03a61c9",
+     "n": "Strat HSS",
+     "cat": "Guitare",
+     "brand": "Squier",
+     "model": "Classic Vibe ’70s Stratocaster HSS",
+     "type": "Électrique HSS",
+     "f": [
+      {
+       "id": "c9be91f3-67ed-4310-bd30-4af162e6d156",
+       "n": "Position",
+       "v": "4 · Milieu + manche",
+       "max": 1,
+       "min": 0,
+       "u": "choix",
+       "step": 1,
+       "options": [
+        "1 · Chevalet",
+        "2 · Chevalet + milieu",
+        "3 · Milieu",
+        "4 · Milieu + manche",
+        "5 · Manche"
+       ]
+      },
+      {
+       "id": "d833cde0-706b-4746-9028-c41532f1e1aa",
+       "n": "Volume",
+       "v": 10,
+       "max": 10,
+       "min": 0,
+       "u": "",
+       "step": 1
+      },
+      {
+       "id": "4b605059-7d26-4d9d-aa9d-521f99065a01",
+       "n": "Tone 1",
+       "v": 8,
+       "max": 10,
+       "min": 0,
+       "u": "",
+       "step": 1
+      },
+      {
+       "id": "878982eb-b39c-4f4a-8f91-6bc3ae771136",
+       "n": "Tone 2",
+       "v": 10,
+       "max": 10,
+       "min": 0,
+       "u": "",
+       "step": 1
+      }
+     ],
+     "fx": []
+    },
+    {
+     "id": "d92c9dc2-225d-4b56-a8ba-cce00fc58c6c",
+     "n": "TS9",
+     "cat": "Pédale",
+     "brand": "Ibanez",
+     "model": "TS9",
+     "type": "Overdrive",
+     "f": [
+      {
+       "id": "266b9e34-e060-4b06-a1c6-b0a793a06730",
+       "n": "Actif",
+       "v": false,
+       "max": 1,
+       "min": 0,
+       "u": "on",
+       "step": 1
+      },
+      {
+       "id": "b035546e-3823-4f2e-8d8c-8d7cd0a837be",
+       "n": "Drive",
+       "v": 8.5,
+       "max": 17,
+       "min": 7,
+       "u": "h",
+       "step": 0.5
+      },
+      {
+       "id": "7579d9df-53f3-4de5-af8d-992afa7f7b69",
+       "n": "Tone",
+       "v": 11.5,
+       "max": 17,
+       "min": 7,
+       "u": "h",
+       "step": 0.5
+      },
+      {
+       "id": "e7f39300-9fc8-4667-ab60-4fbb62bba48b",
+       "n": "Level",
+       "v": 12,
+       "max": 17,
+       "min": 7,
+       "u": "h",
+       "step": 0.5
+      }
+     ],
+     "fx": []
+    },
+    {
+     "id": "df75e5b2-a82c-4581-8e92-96d9e6148836",
+     "n": "RAT",
+     "cat": "Pédale",
+     "brand": "Pro Co",
+     "model": "RAT 2",
+     "type": "Distorsion",
+     "f": [
+      {
+       "id": "95e705d0-ac76-488a-ba0e-9dbb2605405b",
+       "n": "Actif",
+       "v": false,
+       "max": 1,
+       "min": 0,
+       "u": "on",
+       "step": 1
+      },
+      {
+       "id": "aec5b60e-7d0f-4e21-9c60-015cd862a28e",
+       "n": "Distortion",
+       "v": 11,
+       "max": 17,
+       "min": 7,
+       "u": "h",
+       "step": 0.5
+      },
+      {
+       "id": "dc672768-1f92-4b1d-af95-b3de3e40dcc7",
+       "n": "Filter",
+       "v": 12.5,
+       "max": 17,
+       "min": 7,
+       "u": "h",
+       "step": 0.5
+      },
+      {
+       "id": "c336ed08-3991-4ceb-8829-31d42c9492e7",
+       "n": "Volume",
+       "v": 13,
+       "max": 17,
+       "min": 7,
+       "u": "h",
+       "step": 0.5
+      }
+     ],
+     "fx": []
+    },
+    {
+     "id": "83b8b393-d06b-47ae-8824-67a05c8f0fc3",
+     "n": "Zoom",
+     "cat": "Multi-effets",
+     "brand": "Zoom",
+     "model": "MS-70CDR+",
+     "type": "Multi-effets",
+     "f": [
+      {
+       "id": "4ac2c91b-4f16-40fc-b8b3-c72633c4c43b",
+       "n": "Actif",
+       "v": true,
+       "max": 1,
+       "min": 0,
+       "u": "on",
+       "step": 1
+      },
+      {
+       "id": "414c1d57-70ba-4344-a1e7-995fa16c1a44",
+       "n": "Patch",
+       "v": "SELF A",
+       "max": 1,
+       "min": 0,
+       "u": "texte",
+       "step": 1
+      },
+      {
+       "id": "f17d2855-265b-4303-97f7-7ad39941aa2d",
+       "n": "Numéro",
+       "v": "",
+       "max": 1,
+       "min": 0,
+       "u": "texte",
+       "step": 1
+      }
+     ],
+     "fx": [
+      {
+       "id": "8b186dc3-68ab-4db4-adce-431339602f48",
+       "n": "Detune",
+       "f": [
+        {
+         "id": "e3ccd68c-5da8-4663-878a-ac6fea03041a",
+         "n": "Actif",
+         "v": true,
+         "max": 1,
+         "min": 0,
+         "u": "on",
+         "step": 1
+        },
+        {
+         "id": "c8c81492-8f1e-4974-9e52-c2ba673e3f65",
+         "n": "Cent",
+         "v": 7,
+         "max": 25,
+         "min": -25,
+         "u": "cent",
+         "step": 1
+        },
+        {
+         "id": "320e1dac-44c6-44fe-9e37-a7340d8d4664",
+         "n": "Pre Dly",
+         "v": 15,
+         "max": 50,
+         "min": 0,
+         "u": "ms",
+         "step": 1
+        },
+        {
+         "id": "68d942c3-19fa-406d-a0ba-e3e55d6f55f5",
+         "n": "Tone",
+         "v": 5,
+         "max": 10,
+         "min": 0,
+         "u": "",
+         "step": 1
+        },
+        {
+         "id": "be69bcce-692b-461c-9568-ecbeb24b2ef8",
+         "n": "Mix",
+         "v": 16,
+         "max": 100,
+         "min": 0,
+         "u": "",
+         "step": 1
+        },
+        {
+         "id": "3f5e8f05-da18-4fb3-b6fd-c1e53dfc5b81",
+         "n": "Vol",
+         "v": 100,
+         "max": 100,
+         "min": 0,
+         "u": "",
+         "step": 1
+        }
+       ]
+      },
+      {
+       "id": "c971919c-b5a0-4f0a-8cdc-c50d82344579",
+       "n": "Analog Delay",
+       "f": [
+        {
+         "id": "a9ea8114-1c41-464c-bf17-5a0a1d72d6da",
+         "n": "Actif",
+         "v": true,
+         "max": 1,
+         "min": 0,
+         "u": "on",
+         "step": 1
+        },
+        {
+         "id": "1510710a-bde7-44e6-a36b-7f3b15873665",
+         "n": "Time",
+         "v": 280,
+         "max": 4000,
+         "min": 1,
+         "u": "ms",
+         "step": 1
+        },
+        {
+         "id": "1b380448-e35a-414b-8230-f82f534dda94",
+         "n": "Mode",
+         "v": "Long",
+         "max": 1,
+         "min": 0,
+         "u": "choix",
+         "step": 1,
+         "options": [
+          "Short",
+          "Long"
+         ]
+        },
+        {
+         "id": "01376c9e-a547-40a0-8659-9260430fa35a",
+         "n": "Repeat",
+         "v": 14,
+         "max": 100,
+         "min": 0,
+         "u": "",
+         "step": 1
+        },
+        {
+         "id": "856e6e05-6ec6-4518-8e0d-3963f1cfb750",
+         "n": "Mix",
+         "v": 10,
+         "max": 100,
+         "min": 0,
+         "u": "",
+         "step": 1
+        },
+        {
+         "id": "487538d4-6037-4014-8547-4657813d00ec",
+         "n": "HiDmp",
+         "v": 6,
+         "max": 10,
+         "min": 0,
+         "u": "",
+         "step": 1
+        },
+        {
+         "id": "8dc7986b-f87f-4f28-99b4-1d1cdf8121bf",
+         "n": "Vol",
+         "v": 100,
+         "max": 100,
+         "min": 0,
+         "u": "",
+         "step": 1
+        },
+        {
+         "id": "ba32811e-d542-47b5-9a34-39d88232d2e3",
+         "n": "P-P",
+         "v": "Mono",
+         "max": 1,
+         "min": 0,
+         "u": "texte",
+         "step": 1
+        },
+        {
+         "id": "e260de66-c4ca-4f16-af2f-a1702f069928",
+         "n": "Tail",
+         "v": true,
+         "max": 1,
+         "min": 0,
+         "u": "on",
+         "step": 1
+        }
+       ]
+      },
+      {
+       "id": "08d8097e-cefd-4171-bb22-0014b4370c21",
+       "n": "Plate Reverb",
+       "f": [
+        {
+         "id": "b464de2a-e51e-4bc4-92df-ed70e2010216",
+         "n": "Actif",
+         "v": true,
+         "max": 1,
+         "min": 0,
+         "u": "on",
+         "step": 1
+        },
+        {
+         "id": "72a411cf-446c-4262-8283-a5133a39bd82",
+         "n": "Pre Dly",
+         "v": 25,
+         "max": 200,
+         "min": 1,
+         "u": "ms",
+         "step": 1
+        },
+        {
+         "id": "168ed590-a782-4ed3-a0f0-03ee032a85bd",
+         "n": "Decay",
+         "v": 35,
+         "max": 100,
+         "min": 0,
+         "u": "",
+         "step": 1
+        },
+        {
+         "id": "f155438e-5c8e-49b6-940e-68618de6feae",
+         "n": "Color",
+         "v": 50,
+         "max": 100,
+         "min": 0,
+         "u": "",
+         "step": 1
+        },
+        {
+         "id": "4c89f997-45c1-411b-93e6-583c70fe07ec",
+         "n": "Mix",
+         "v": 22,
+         "max": 100,
+         "min": 0,
+         "u": "",
+         "step": 1
+        },
+        {
+         "id": "95277202-c4ce-4be7-b731-d19c11b22a3d",
+         "n": "LoDmp",
+         "v": 40,
+         "max": 100,
+         "min": 0,
+         "u": "",
+         "step": 1
+        },
+        {
+         "id": "b3fe7ea7-dbd3-4db0-b58a-ac11b6577d2b",
+         "n": "HiDmp",
+         "v": 55,
+         "max": 100,
+         "min": 0,
+         "u": "",
+         "step": 1
+        },
+        {
+         "id": "fdfd9bcc-fc5b-496e-913a-ee3cdf17da47",
+         "n": "Vol",
+         "v": 100,
+         "max": 100,
+         "min": 0,
+         "u": "",
+         "step": 1
+        },
+        {
+         "id": "d0e91c5a-5579-4cb6-88a2-c6deab813b01",
+         "n": "Tail",
+         "v": true,
+         "max": 1,
+         "min": 0,
+         "u": "on",
+         "step": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ad72a6f1-712f-49bc-a035-f6fc76834aa9",
+     "n": "RC-5",
+     "cat": "Looper",
+     "brand": "Boss",
+     "model": "RC-5",
+     "type": "Looper",
+     "f": [
+      {
+       "id": "c4765fcd-f25f-4268-a574-1486f431c1f4",
+       "n": "Lecture",
+       "v": "Arrêt",
+       "max": 1,
+       "min": 0,
+       "u": "choix",
+       "step": 1,
+       "options": [
+        "Arrêt",
+        "Lecture",
+        "Enregistrement",
+        "Overdub"
+       ]
+      },
+      {
+       "id": "72c7664f-b7e4-42b2-83fc-2cbbb4ed740d",
+       "n": "Mémoire",
+       "v": null,
+       "max": 99,
+       "min": 1,
+       "u": "",
+       "step": 1
+      },
+      {
+       "id": "1723ce61-3e11-45f8-9557-169327e8bf17",
+       "n": "Nom",
+       "v": "",
+       "max": 1,
+       "min": 0,
+       "u": "texte",
+       "step": 1
+      },
+      {
+       "id": "c8205682-7777-4fd9-a8f6-35bdd816a5d8",
+       "n": "Loop Level",
+       "v": null,
+       "max": 200,
+       "min": 0,
+       "u": "",
+       "step": 1
+      },
+      {
+       "id": "2eea64e1-0737-4da9-86b5-acfe0d878e75",
+       "n": "Tempo",
+       "v": null,
+       "max": 300,
+       "min": 40,
+       "u": "BPM",
+       "step": 1
+      },
+      {
+       "id": "534899ee-37c7-426d-aa04-3e26809601ce",
+       "n": "Rythme",
+       "v": "",
+       "max": 1,
+       "min": 0,
+       "u": "texte",
+       "step": 1
+      }
+     ],
+     "fx": []
+    },
+    {
+     "id": "2addd838-4683-498e-b983-0c48b20291ae",
+     "n": "Vox",
+     "cat": "Ampli",
+     "brand": "Vox",
+     "model": "Valvetronix AD30VT",
+     "type": "Modélisation",
+     "f": [
+      {
+       "id": "866216d0-bc5c-4985-8042-e9e1bdc395fd",
+       "n": "Mode",
+       "v": "MANUAL",
+       "max": 1,
+       "min": 0,
+       "u": "choix",
+       "step": 1,
+       "options": [
+        "MANUAL",
+        "PRESET",
+        "CH"
+       ]
+      },
+      {
+       "id": "17457dd2-d04b-416a-9f10-fca5cae92309",
+       "n": "Canal",
+       "v": "",
+       "max": 1,
+       "min": 0,
+       "u": "texte",
+       "step": 1
+      },
+      {
+       "id": "6e270456-2beb-47c1-ba2c-293c508e1eea",
+       "n": "Simulation",
+       "v": "BLACK 2×12",
+       "max": 1,
+       "min": 0,
+       "u": "choix",
+       "step": 1,
+       "options": [
+        "BOUTIQUE CL",
+        "BLACK 2×12",
+        "TWEED 4×10",
+        "AC15",
+        "AC30TB",
+        "UK 70s",
+        "UK 80s",
+        "UK MODERN",
+        "NUMETAL",
+        "US HIGAIN",
+        "BOUTIQUE OD"
+       ]
+      },
+      {
+       "id": "8d60cd56-efc3-4149-90f6-7eb62780b17a",
+       "n": "Gain",
+       "v": 2,
+       "max": 10,
+       "min": 0,
+       "u": "",
+       "step": 0.5
+      },
+      {
+       "id": "4ec36cce-923c-42c5-8456-4a13d85faf92",
+       "n": "Volume",
+       "v": 5,
+       "max": 10,
+       "min": 0,
+       "u": "",
+       "step": 0.5
+      },
+      {
+       "id": "5fd95a0c-883e-455a-a4df-812f26219efb",
+       "n": "Treble",
+       "v": 6,
+       "max": 10,
+       "min": 0,
+       "u": "",
+       "step": 0.5
+      },
+      {
+       "id": "e25b42fb-7c7d-4cb6-97f9-feb05b4f2e45",
+       "n": "Middle",
+       "v": 5,
+       "max": 10,
+       "min": 0,
+       "u": "",
+       "step": 0.5
+      },
+      {
+       "id": "347777f7-7e71-4225-8f9e-e531fe6c8bd1",
+       "n": "Bass",
+       "v": 4,
+       "max": 10,
+       "min": 0,
+       "u": "",
+       "step": 0.5
+      },
+      {
+       "id": "208f0345-2d4a-4af9-9e7c-317306fb5305",
+       "n": "Master",
+       "v": 2,
+       "max": 10,
+       "min": 0,
+       "u": "",
+       "step": 0.5
+      },
+      {
+       "id": "ddf6d3d6-ce58-4bbf-974d-e94d40ca8efb",
+       "n": "Power Level",
+       "v": "",
+       "max": 1,
+       "min": 0,
+       "u": "texte",
+       "step": 1
+      },
+      {
+       "id": "ae438344-ce85-40eb-8221-19a16c4c0671",
+       "n": "Effets",
+       "v": "",
+       "max": 1,
+       "min": 0,
+       "u": "texte",
+       "step": 1
+      },
+      {
+       "id": "4291b20b-b8d5-443c-a354-2fc2d67eb246",
+       "n": "Bypass",
+       "v": true,
+       "max": 1,
+       "min": 0,
+       "u": "on",
+       "step": 1
+      },
+      {
+       "id": "02e09611-f686-4c20-a5ea-aef476555621",
+       "n": "Réduction de bruit",
+       "v": "",
+       "max": 1,
+       "min": 0,
+       "u": "texte",
+       "step": 1
+      }
+     ],
+     "fx": []
+    }
+   ],
+   "parts": [
+    {
+     "id": "d3b071e0-1363-4aca-95e7-5d6d62a47c93",
+     "n": "Riff d’intro",
+     "o": {},
+     "time": "",
+     "note": ""
+    },
+    {
+     "id": "5183a476-c032-412c-9f96-d05f4bb8f939",
+     "n": "Couplet",
+     "o": {},
+     "time": "",
+     "note": ""
+    },
+    {
+     "id": "2418543a-7a9e-44ca-9b9b-994009ddd1fb",
+     "n": "Arpèges du refrain",
+     "o": {
+      "266b9e34-e060-4b06-a1c6-b0a793a06730": true
+     },
+     "time": "",
+     "note": ""
+    },
+    {
+     "id": "7c237852-0d87-4c1e-85e3-1458a5d51c95",
+     "n": "Solo",
+     "o": {
+      "266b9e34-e060-4b06-a1c6-b0a793a06730": true,
+      "95e705d0-ac76-488a-ba0e-9dbb2605405b": true
+     },
+     "time": "",
+     "note": ""
+    },
+    {
+     "id": "0e78cc8f-5bcf-453d-8052-4acec50a598e",
+     "n": "Retour au refrain",
+     "o": {
+      "266b9e34-e060-4b06-a1c6-b0a793a06730": true
+     },
+     "time": "",
+     "note": ""
+    },
+    {
+     "id": "87e8a116-4682-4cc3-ab14-b9e5246498c5",
+     "n": "Retour au riff",
+     "o": {},
+     "time": "",
+     "note": ""
+    }
+   ],
+   "status": "En travail",
+   "date": 100,
+   "cover": 0,
+   "fav": true,
+   "snapshot": null,
+   "variants": [
+    {
+     "n": "SELF B",
+     "g": [
+      {
+       "id": "7611a0e9-e2cc-48c1-8c8e-7f8eb03a61c9",
+       "n": "Strat HSS",
+       "cat": "Guitare",
+       "brand": "Squier",
+       "model": "Classic Vibe ’70s Stratocaster HSS",
+       "type": "Électrique HSS",
+       "f": [
+        {
+         "id": "c9be91f3-67ed-4310-bd30-4af162e6d156",
+         "n": "Position",
+         "v": "4 · Milieu + manche",
+         "max": 1,
+         "min": 0,
+         "u": "choix",
+         "step": 1,
+         "options": [
+          "1 · Chevalet",
+          "2 · Chevalet + milieu",
+          "3 · Milieu",
+          "4 · Milieu + manche",
+          "5 · Manche"
+         ]
+        },
+        {
+         "id": "d833cde0-706b-4746-9028-c41532f1e1aa",
+         "n": "Volume",
+         "v": 10,
+         "max": 10,
+         "min": 0,
+         "u": "",
+         "step": 1
+        },
+        {
+         "id": "4b605059-7d26-4d9d-aa9d-521f99065a01",
+         "n": "Tone 1",
+         "v": 8,
+         "max": 10,
+         "min": 0,
+         "u": "",
+         "step": 1
+        },
+        {
+         "id": "878982eb-b39c-4f4a-8f91-6bc3ae771136",
+         "n": "Tone 2",
+         "v": 10,
+         "max": 10,
+         "min": 0,
+         "u": "",
+         "step": 1
+        }
+       ],
+       "fx": []
+      },
+      {
+       "id": "d92c9dc2-225d-4b56-a8ba-cce00fc58c6c",
+       "n": "TS9",
+       "cat": "Pédale",
+       "brand": "Ibanez",
+       "model": "TS9",
+       "type": "Overdrive",
+       "f": [
+        {
+         "id": "266b9e34-e060-4b06-a1c6-b0a793a06730",
+         "n": "Actif",
+         "v": false,
+         "max": 1,
+         "min": 0,
+         "u": "on",
+         "step": 1
+        },
+        {
+         "id": "b035546e-3823-4f2e-8d8c-8d7cd0a837be",
+         "n": "Drive",
+         "v": 8.5,
+         "max": 17,
+         "min": 7,
+         "u": "h",
+         "step": 0.5
+        },
+        {
+         "id": "7579d9df-53f3-4de5-af8d-992afa7f7b69",
+         "n": "Tone",
+         "v": 11.5,
+         "max": 17,
+         "min": 7,
+         "u": "h",
+         "step": 0.5
+        },
+        {
+         "id": "e7f39300-9fc8-4667-ab60-4fbb62bba48b",
+         "n": "Level",
+         "v": 12,
+         "max": 17,
+         "min": 7,
+         "u": "h",
+         "step": 0.5
+        }
+       ],
+       "fx": []
+      },
+      {
+       "id": "df75e5b2-a82c-4581-8e92-96d9e6148836",
+       "n": "RAT",
+       "cat": "Pédale",
+       "brand": "Pro Co",
+       "model": "RAT 2",
+       "type": "Distorsion",
+       "f": [
+        {
+         "id": "95e705d0-ac76-488a-ba0e-9dbb2605405b",
+         "n": "Actif",
+         "v": false,
+         "max": 1,
+         "min": 0,
+         "u": "on",
+         "step": 1
+        },
+        {
+         "id": "aec5b60e-7d0f-4e21-9c60-015cd862a28e",
+         "n": "Distortion",
+         "v": 11,
+         "max": 17,
+         "min": 7,
+         "u": "h",
+         "step": 0.5
+        },
+        {
+         "id": "dc672768-1f92-4b1d-af95-b3de3e40dcc7",
+         "n": "Filter",
+         "v": 12.5,
+         "max": 17,
+         "min": 7,
+         "u": "h",
+         "step": 0.5
+        },
+        {
+         "id": "c336ed08-3991-4ceb-8829-31d42c9492e7",
+         "n": "Volume",
+         "v": 13,
+         "max": 17,
+         "min": 7,
+         "u": "h",
+         "step": 0.5
+        }
+       ],
+       "fx": []
+      },
+      {
+       "id": "83b8b393-d06b-47ae-8824-67a05c8f0fc3",
+       "n": "Zoom",
+       "cat": "Multi-effets",
+       "brand": "Zoom",
+       "model": "MS-70CDR+",
+       "type": "Multi-effets",
+       "f": [
+        {
+         "id": "4ac2c91b-4f16-40fc-b8b3-c72633c4c43b",
+         "n": "Actif",
+         "v": true,
+         "max": 1,
+         "min": 0,
+         "u": "on",
+         "step": 1
+        },
+        {
+         "id": "414c1d57-70ba-4344-a1e7-995fa16c1a44",
+         "n": "Patch",
+         "v": "SELF B",
+         "max": 1,
+         "min": 0,
+         "u": "texte",
+         "step": 1
+        },
+        {
+         "id": "f17d2855-265b-4303-97f7-7ad39941aa2d",
+         "n": "Numéro",
+         "v": "",
+         "max": 1,
+         "min": 0,
+         "u": "texte",
+         "step": 1
+        }
+       ],
+       "fx": [
+        {
+         "id": "67e5f8ed-efad-4851-b54d-2110580e959b",
+         "n": "Polyphonic Pitch Shifter",
+         "f": [
+          {
+           "id": "90af5b42-ee56-4ab5-8eb6-83b3bc98ad01",
+           "n": "Actif",
+           "v": true,
+           "max": 1,
+           "min": 0,
+           "u": "on",
+           "step": 1
+          },
+          {
+           "id": "28e9781e-88ce-4db2-a580-2ca7cea8c6e3",
+           "n": "Shift",
+           "v": -12,
+           "max": 24,
+           "min": -24,
+           "u": "",
+           "step": 1
+          },
+          {
+           "id": "d65c16e1-a8de-4cd1-8475-4d126e7f4bb6",
+           "n": "Tone",
+           "v": 42,
+           "max": 100,
+           "min": 0,
+           "u": "",
+           "step": 1
+          },
+          {
+           "id": "f94639b4-a567-4db3-bf91-8e3442e75246",
+           "n": "Wet",
+           "v": 10,
+           "max": 100,
+           "min": 0,
+           "u": "",
+           "step": 1
+          },
+          {
+           "id": "1a58e694-83c4-4b33-b556-c8ac04aed11d",
+           "n": "Dry",
+           "v": 100,
+           "max": 100,
+           "min": 0,
+           "u": "",
+           "step": 1
+          }
+         ]
+        },
+        {
+         "id": "c971919c-b5a0-4f0a-8cdc-c50d82344579",
+         "n": "Analog Delay",
+         "f": [
+          {
+           "id": "a9ea8114-1c41-464c-bf17-5a0a1d72d6da",
+           "n": "Actif",
+           "v": true,
+           "max": 1,
+           "min": 0,
+           "u": "on",
+           "step": 1
+          },
+          {
+           "id": "1510710a-bde7-44e6-a36b-7f3b15873665",
+           "n": "Time",
+           "v": 280,
+           "max": 4000,
+           "min": 1,
+           "u": "ms",
+           "step": 1
+          },
+          {
+           "id": "1b380448-e35a-414b-8230-f82f534dda94",
+           "n": "Mode",
+           "v": "Long",
+           "max": 1,
+           "min": 0,
+           "u": "choix",
+           "step": 1,
+           "options": [
+            "Short",
+            "Long"
+           ]
+          },
+          {
+           "id": "01376c9e-a547-40a0-8659-9260430fa35a",
+           "n": "Repeat",
+           "v": 14,
+           "max": 100,
+           "min": 0,
+           "u": "",
+           "step": 1
+          },
+          {
+           "id": "856e6e05-6ec6-4518-8e0d-3963f1cfb750",
+           "n": "Mix",
+           "v": 10,
+           "max": 100,
+           "min": 0,
+           "u": "",
+           "step": 1
+          },
+          {
+           "id": "487538d4-6037-4014-8547-4657813d00ec",
+           "n": "HiDmp",
+           "v": 6,
+           "max": 10,
+           "min": 0,
+           "u": "",
+           "step": 1
+          },
+          {
+           "id": "8dc7986b-f87f-4f28-99b4-1d1cdf8121bf",
+           "n": "Vol",
+           "v": 100,
+           "max": 100,
+           "min": 0,
+           "u": "",
+           "step": 1
+          },
+          {
+           "id": "ba32811e-d542-47b5-9a34-39d88232d2e3",
+           "n": "P-P",
+           "v": "Mono",
+           "max": 1,
+           "min": 0,
+           "u": "texte",
+           "step": 1
+          },
+          {
+           "id": "e260de66-c4ca-4f16-af2f-a1702f069928",
+           "n": "Tail",
+           "v": true,
+           "max": 1,
+           "min": 0,
+           "u": "on",
+           "step": 1
+          }
+         ]
+        },
+        {
+         "id": "08d8097e-cefd-4171-bb22-0014b4370c21",
+         "n": "Plate Reverb",
+         "f": [
+          {
+           "id": "b464de2a-e51e-4bc4-92df-ed70e2010216",
+           "n": "Actif",
+           "v": true,
+           "max": 1,
+           "min": 0,
+           "u": "on",
+           "step": 1
+          },
+          {
+           "id": "72a411cf-446c-4262-8283-a5133a39bd82",
+           "n": "Pre Dly",
+           "v": 25,
+           "max": 200,
+           "min": 1,
+           "u": "ms",
+           "step": 1
+          },
+          {
+           "id": "168ed590-a782-4ed3-a0f0-03ee032a85bd",
+           "n": "Decay",
+           "v": 35,
+           "max": 100,
+           "min": 0,
+           "u": "",
+           "step": 1
+          },
+          {
+           "id": "f155438e-5c8e-49b6-940e-68618de6feae",
+           "n": "Color",
+           "v": 50,
+           "max": 100,
+           "min": 0,
+           "u": "",
+           "step": 1
+          },
+          {
+           "id": "4c89f997-45c1-411b-93e6-583c70fe07ec",
+           "n": "Mix",
+           "v": 22,
+           "max": 100,
+           "min": 0,
+           "u": "",
+           "step": 1
+          },
+          {
+           "id": "95277202-c4ce-4be7-b731-d19c11b22a3d",
+           "n": "LoDmp",
+           "v": 40,
+           "max": 100,
+           "min": 0,
+           "u": "",
+           "step": 1
+          },
+          {
+           "id": "b3fe7ea7-dbd3-4db0-b58a-ac11b6577d2b",
+           "n": "HiDmp",
+           "v": 55,
+           "max": 100,
+           "min": 0,
+           "u": "",
+           "step": 1
+          },
+          {
+           "id": "fdfd9bcc-fc5b-496e-913a-ee3cdf17da47",
+           "n": "Vol",
+           "v": 100,
+           "max": 100,
+           "min": 0,
+           "u": "",
+           "step": 1
+          },
+          {
+           "id": "d0e91c5a-5579-4cb6-88a2-c6deab813b01",
+           "n": "Tail",
+           "v": true,
+           "max": 1,
+           "min": 0,
+           "u": "on",
+           "step": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "ad72a6f1-712f-49bc-a035-f6fc76834aa9",
+       "n": "RC-5",
+       "cat": "Looper",
+       "brand": "Boss",
+       "model": "RC-5",
+       "type": "Looper",
+       "f": [
+        {
+         "id": "c4765fcd-f25f-4268-a574-1486f431c1f4",
+         "n": "Lecture",
+         "v": "Arrêt",
+         "max": 1,
+         "min": 0,
+         "u": "choix",
+         "step": 1,
+         "options": [
+          "Arrêt",
+          "Lecture",
+          "Enregistrement",
+          "Overdub"
+         ]
+        },
+        {
+         "id": "72c7664f-b7e4-42b2-83fc-2cbbb4ed740d",
+         "n": "Mémoire",
+         "v": null,
+         "max": 99,
+         "min": 1,
+         "u": "",
+         "step": 1
+        },
+        {
+         "id": "1723ce61-3e11-45f8-9557-169327e8bf17",
+         "n": "Nom",
+         "v": "",
+         "max": 1,
+         "min": 0,
+         "u": "texte",
+         "step": 1
+        },
+        {
+         "id": "c8205682-7777-4fd9-a8f6-35bdd816a5d8",
+         "n": "Loop Level",
+         "v": null,
+         "max": 200,
+         "min": 0,
+         "u": "",
+         "step": 1
+        },
+        {
+         "id": "2eea64e1-0737-4da9-86b5-acfe0d878e75",
+         "n": "Tempo",
+         "v": null,
+         "max": 300,
+         "min": 40,
+         "u": "BPM",
+         "step": 1
+        },
+        {
+         "id": "534899ee-37c7-426d-aa04-3e26809601ce",
+         "n": "Rythme",
+         "v": "",
+         "max": 1,
+         "min": 0,
+         "u": "texte",
+         "step": 1
+        }
+       ],
+       "fx": []
+      },
+      {
+       "id": "2addd838-4683-498e-b983-0c48b20291ae",
+       "n": "Vox",
+       "cat": "Ampli",
+       "brand": "Vox",
+       "model": "Valvetronix AD30VT",
+       "type": "Modélisation",
+       "f": [
+        {
+         "id": "866216d0-bc5c-4985-8042-e9e1bdc395fd",
+         "n": "Mode",
+         "v": "MANUAL",
+         "max": 1,
+         "min": 0,
+         "u": "choix",
+         "step": 1,
+         "options": [
+          "MANUAL",
+          "PRESET",
+          "CH"
+         ]
+        },
+        {
+         "id": "17457dd2-d04b-416a-9f10-fca5cae92309",
+         "n": "Canal",
+         "v": "",
+         "max": 1,
+         "min": 0,
+         "u": "texte",
+         "step": 1
+        },
+        {
+         "id": "6e270456-2beb-47c1-ba2c-293c508e1eea",
+         "n": "Simulation",
+         "v": "BLACK 2×12",
+         "max": 1,
+         "min": 0,
+         "u": "choix",
+         "step": 1,
+         "options": [
+          "BOUTIQUE CL",
+          "BLACK 2×12",
+          "TWEED 4×10",
+          "AC15",
+          "AC30TB",
+          "UK 70s",
+          "UK 80s",
+          "UK MODERN",
+          "NUMETAL",
+          "US HIGAIN",
+          "BOUTIQUE OD"
+         ]
+        },
+        {
+         "id": "8d60cd56-efc3-4149-90f6-7eb62780b17a",
+         "n": "Gain",
+         "v": 2,
+         "max": 10,
+         "min": 0,
+         "u": "",
+         "step": 0.5
+        },
+        {
+         "id": "4ec36cce-923c-42c5-8456-4a13d85faf92",
+         "n": "Volume",
+         "v": 5,
+         "max": 10,
+         "min": 0,
+         "u": "",
+         "step": 0.5
+        },
+        {
+         "id": "5fd95a0c-883e-455a-a4df-812f26219efb",
+         "n": "Treble",
+         "v": 6,
+         "max": 10,
+         "min": 0,
+         "u": "",
+         "step": 0.5
+        },
+        {
+         "id": "e25b42fb-7c7d-4cb6-97f9-feb05b4f2e45",
+         "n": "Middle",
+         "v": 5,
+         "max": 10,
+         "min": 0,
+         "u": "",
+         "step": 0.5
+        },
+        {
+         "id": "347777f7-7e71-4225-8f9e-e531fe6c8bd1",
+         "n": "Bass",
+         "v": 4,
+         "max": 10,
+         "min": 0,
+         "u": "",
+         "step": 0.5
+        },
+        {
+         "id": "208f0345-2d4a-4af9-9e7c-317306fb5305",
+         "n": "Master",
+         "v": 2,
+         "max": 10,
+         "min": 0,
+         "u": "",
+         "step": 0.5
+        },
+        {
+         "id": "ddf6d3d6-ce58-4bbf-974d-e94d40ca8efb",
+         "n": "Power Level",
+         "v": "",
+         "max": 1,
+         "min": 0,
+         "u": "texte",
+         "step": 1
+        },
+        {
+         "id": "ae438344-ce85-40eb-8221-19a16c4c0671",
+         "n": "Effets",
+         "v": "",
+         "max": 1,
+         "min": 0,
+         "u": "texte",
+         "step": 1
+        },
+        {
+         "id": "4291b20b-b8d5-443c-a354-2fc2d67eb246",
+         "n": "Bypass",
+         "v": true,
+         "max": 1,
+         "min": 0,
+         "u": "on",
+         "step": 1
+        },
+        {
+         "id": "02e09611-f686-4c20-a5ea-aef476555621",
+         "n": "Réduction de bruit",
+         "v": "",
+         "max": 1,
+         "min": 0,
+         "u": "texte",
+         "step": 1
+        }
+       ],
+       "fx": []
+      }
+     ],
+     "parts": [
+      {
+       "id": "d3b071e0-1363-4aca-95e7-5d6d62a47c93",
+       "n": "Riff d’intro",
+       "o": {},
+       "time": "",
+       "note": ""
+      },
+      {
+       "id": "5183a476-c032-412c-9f96-d05f4bb8f939",
+       "n": "Couplet",
+       "o": {},
+       "time": "",
+       "note": ""
+      },
+      {
+       "id": "2418543a-7a9e-44ca-9b9b-994009ddd1fb",
+       "n": "Arpèges du refrain",
+       "o": {
+        "266b9e34-e060-4b06-a1c6-b0a793a06730": true
+       },
+       "time": "",
+       "note": ""
+      },
+      {
+       "id": "7c237852-0d87-4c1e-85e3-1458a5d51c95",
+       "n": "Solo",
+       "o": {
+        "266b9e34-e060-4b06-a1c6-b0a793a06730": true,
+        "95e705d0-ac76-488a-ba0e-9dbb2605405b": true
+       },
+       "time": "",
+       "note": ""
+      },
+      {
+       "id": "0e78cc8f-5bcf-453d-8052-4acec50a598e",
+       "n": "Retour au refrain",
+       "o": {
+        "266b9e34-e060-4b06-a1c6-b0a793a06730": true
+       },
+       "time": "",
+       "note": ""
+      },
+      {
+       "id": "87e8a116-4682-4cc3-ab14-b9e5246498c5",
+       "n": "Retour au riff",
+       "o": {},
+       "time": "",
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "64617c24-a74d-4d66-83e3-011124bbc716",
+   "title": "Mad Sounds",
+   "artist": "Arctic Monkeys",
+   "g": [
+    {
+     "id": "7611a0e9-e2cc-48c1-8c8e-7f8eb03a61c9",
+     "n": "Strat HSS",
+     "cat": "Guitare",
+     "brand": "Squier",
+     "model": "Classic Vibe ’70s Stratocaster HSS",
+     "type": "Électrique HSS",
+     "f": [
+      {
+       "id": "c9be91f3-67ed-4310-bd30-4af162e6d156",
+       "n": "Position",
+       "v": "4 · Milieu + manche",
+       "max": 1,
+       "min": 0,
+       "u": "choix",
+       "step": 1,
+       "options": [
+        "1 · Chevalet",
+        "2 · Chevalet + milieu",
+        "3 · Milieu",
+        "4 · Milieu + manche",
+        "5 · Manche"
+       ]
+      },
+      {
+       "id": "d833cde0-706b-4746-9028-c41532f1e1aa",
+       "n": "Volume",
+       "v": 10,
+       "max": 10,
+       "min": 0,
+       "u": "",
+       "step": 1
+      },
+      {
+       "id": "4b605059-7d26-4d9d-aa9d-521f99065a01",
+       "n": "Tone 1",
+       "v": 7,
+       "max": 10,
+       "min": 0,
+       "u": "",
+       "step": 1
+      },
+      {
+       "id": "878982eb-b39c-4f4a-8f91-6bc3ae771136",
+       "n": "Tone 2",
+       "v": 10,
+       "max": 10,
+       "min": 0,
+       "u": "",
+       "step": 1
+      }
+     ],
+     "fx": []
+    },
+    {
+     "id": "d92c9dc2-225d-4b56-a8ba-cce00fc58c6c",
+     "n": "TS9",
+     "cat": "Pédale",
+     "brand": "Ibanez",
+     "model": "TS9",
+     "type": "Overdrive",
+     "f": [
+      {
+       "id": "266b9e34-e060-4b06-a1c6-b0a793a06730",
+       "n": "Actif",
+       "v": false,
+       "max": 1,
+       "min": 0,
+       "u": "on",
+       "step": 1
+      },
+      {
+       "id": "b035546e-3823-4f2e-8d8c-8d7cd0a837be",
+       "n": "Drive",
+       "v": 8.5,
+       "max": 17,
+       "min": 7,
+       "u": "h",
+       "step": 0.5
+      },
+      {
+       "id": "7579d9df-53f3-4de5-af8d-992afa7f7b69",
+       "n": "Tone",
+       "v": 11,
+       "max": 17,
+       "min": 7,
+       "u": "h",
+       "step": 0.5
+      },
+      {
+       "id": "e7f39300-9fc8-4667-ab60-4fbb62bba48b",
+       "n": "Level",
+       "v": null,
+       "max": 17,
+       "min": 7,
+       "u": "h",
+       "step": 0.5
+      }
+     ],
+     "fx": []
+    },
+    {
+     "id": "df75e5b2-a82c-4581-8e92-96d9e6148836",
+     "n": "RAT",
+     "cat": "Pédale",
+     "brand": "Pro Co",
+     "model": "RAT 2",
+     "type": "Distorsion",
+     "f": [
+      {
+       "id": "95e705d0-ac76-488a-ba0e-9dbb2605405b",
+       "n": "Actif",
+       "v": false,
+       "max": 1,
+       "min": 0,
+       "u": "on",
+       "step": 1
+      },
+      {
+       "id": "aec5b60e-7d0f-4e21-9c60-015cd862a28e",
+       "n": "Distortion",
+       "v": null,
+       "max": 17,
+       "min": 7,
+       "u": "h",
+       "step": 0.5
+      },
+      {
+       "id": "dc672768-1f92-4b1d-af95-b3de3e40dcc7",
+       "n": "Filter",
+       "v": 12,
+       "max": 17,
+       "min": 7,
+       "u": "h",
+       "step": 0.5
+      },
+      {
+       "id": "c336ed08-3991-4ceb-8829-31d42c9492e7",
+       "n": "Volume",
+       "v": null,
+       "max": 17,
+       "min": 7,
+       "u": "h",
+       "step": 0.5
+      }
+     ],
+     "fx": []
+    },
+    {
+     "id": "83b8b393-d06b-47ae-8824-67a05c8f0fc3",
+     "n": "Zoom",
+     "cat": "Multi-effets",
+     "brand": "Zoom",
+     "model": "MS-70CDR+",
+     "type": "Multi-effets",
+     "f": [
+      {
+       "id": "4ac2c91b-4f16-40fc-b8b3-c72633c4c43b",
+       "n": "Actif",
+       "v": true,
+       "max": 1,
+       "min": 0,
+       "u": "on",
+       "step": 1
+      },
+      {
+       "id": "414c1d57-70ba-4344-a1e7-995fa16c1a44",
+       "n": "Patch",
+       "v": "MAD SOUNDS",
+       "max": 1,
+       "min": 0,
+       "u": "texte",
+       "step": 1
+      },
+      {
+       "id": "f17d2855-265b-4303-97f7-7ad39941aa2d",
+       "n": "Numéro",
+       "v": "",
+       "max": 1,
+       "min": 0,
+       "u": "texte",
+       "step": 1
+      }
+     ],
+     "fx": [
+      {
+       "id": "e52e874a-27a2-4267-b24d-b047a73a7166",
+       "n": "Orange Tremolo",
+       "f": [
+        {
+         "id": "852e4657-37a0-443d-98a8-699ea02014b6",
+         "n": "Actif",
+         "v": true,
+         "max": 1,
+         "min": 0,
+         "u": "on",
+         "step": 1
+        },
+        {
+         "id": "6ee03831-2aa3-457e-9228-b5496687bd4f",
+         "n": "Wave",
+         "v": "Tube",
+         "max": 1,
+         "min": 0,
+         "u": "texte",
+         "step": 1
+        },
+        {
+         "id": "f39ebbba-fcc5-421b-8279-f2b750e70634",
+         "n": "Depth",
+         "v": 25,
+         "max": 100,
+         "min": 0,
+         "u": "",
+         "step": 1
+        },
+        {
+         "id": "56a336a2-1d8d-4e8d-8eb3-c03b59039de5",
+         "n": "Rate",
+         "v": 20,
+         "max": 100,
+         "min": 0,
+         "u": "",
+         "step": 1
+        },
+        {
+         "id": "7c5085f2-ab5c-4925-97c1-92051cbeadc8",
+         "n": "Vol",
+         "v": 100,
+         "max": 100,
+         "min": 0,
+         "u": "",
+         "step": 1
+        }
+       ]
+      },
+      {
+       "id": "7f79a03b-f38d-4b0c-b6b4-1c098851b344",
+       "n": "Analog Delay",
+       "f": [
+        {
+         "id": "1c85952c-81a2-4c69-8022-3bf5e3dc8704",
+         "n": "Actif",
+         "v": true,
+         "max": 1,
+         "min": 0,
+         "u": "on",
+         "step": 1
+        },
+        {
+         "id": "e4c8b0b7-fdca-4d61-87f4-693cd69b6a64",
+         "n": "Time",
+         "v": 350,
+         "max": 4000,
+         "min": 1,
+         "u": "ms",
+         "step": 1
+        },
+        {
+         "id": "4da96fbf-97d5-4c03-b469-04f51b2773b6",
+         "n": "Mode",
+         "v": "Long",
+         "max": 1,
+         "min": 0,
+         "u": "choix",
+         "step": 1,
+         "options": [
+          "Short",
+          "Long"
+         ]
+        },
+        {
+         "id": "87e6c2b9-13dc-44f7-9fb9-2f17758456ba",
+         "n": "Repeat",
+         "v": 20,
+         "max": 100,
+         "min": 0,
+         "u": "",
+         "step": 1
+        },
+        {
+         "id": "e003639c-10c3-4621-8f0b-4b5bf335e787",
+         "n": "Mix",
+         "v": 12,
+         "max": 100,
+         "min": 0,
+         "u": "",
+         "step": 1
+        },
+        {
+         "id": "72bb9c2f-3c4b-4188-b0ec-5f529953f8b5",
+         "n": "HiDmp",
+         "v": 5,
+         "max": 10,
+         "min": 0,
+         "u": "",
+         "step": 1
+        },
+        {
+         "id": "42c844c7-ba3e-448a-a1dc-c12a98158557",
+         "n": "Vol",
+         "v": 100,
+         "max": 100,
+         "min": 0,
+         "u": "",
+         "step": 1
+        },
+        {
+         "id": "1d666858-2272-4bdb-b041-40697f163404",
+         "n": "P-P",
+         "v": "Mono",
+         "max": 1,
+         "min": 0,
+         "u": "texte",
+         "step": 1
+        },
+        {
+         "id": "3e328583-bcdc-4a7f-9d0b-0d878e6378ab",
+         "n": "Tail",
+         "v": true,
+         "max": 1,
+         "min": 0,
+         "u": "on",
+         "step": 1
+        }
+       ]
+      },
+      {
+       "id": "d676e6cb-2cac-4252-ba76-3deb8fd60993",
+       "n": "Plate Reverb",
+       "f": [
+        {
+         "id": "54a32af8-7066-41d1-831c-3e29866fdd4e",
+         "n": "Actif",
+         "v": true,
+         "max": 1,
+         "min": 0,
+         "u": "on",
+         "step": 1
+        },
+        {
+         "id": "a1b2a17c-a034-4ff7-8ec5-85d3c4c5f6ce",
+         "n": "Pre Dly",
+         "v": 25,
+         "max": 200,
+         "min": 1,
+         "u": "ms",
+         "step": 1
+        },
+        {
+         "id": "59854bb8-4c63-4211-ad02-f6008750a049",
+         "n": "Decay",
+         "v": 45,
+         "max": 100,
+         "min": 0,
+         "u": "",
+         "step": 1
+        },
+        {
+         "id": "d214cc7b-5e6a-4a72-b59c-58ac48031373",
+         "n": "Color",
+         "v": 50,
+         "max": 100,
+         "min": 0,
+         "u": "",
+         "step": 1
+        },
+        {
+         "id": "a8384836-0c8c-4d29-a691-567203bdc05b",
+         "n": "Mix",
+         "v": 28,
+         "max": 100,
+         "min": 0,
+         "u": "",
+         "step": 1
+        },
+        {
+         "id": "1c26bc83-fb18-41c9-b3a3-9f850de171f6",
+         "n": "LoDmp",
+         "v": 40,
+         "max": 100,
+         "min": 0,
+         "u": "",
+         "step": 1
+        },
+        {
+         "id": "ce155dc3-7897-4a07-8edf-4cc5def33a17",
+         "n": "HiDmp",
+         "v": 55,
+         "max": 100,
+         "min": 0,
+         "u": "",
+         "step": 1
+        },
+        {
+         "id": "a98c12f2-d49f-4ac6-b79e-113742e8c853",
+         "n": "Vol",
+         "v": 100,
+         "max": 100,
+         "min": 0,
+         "u": "",
+         "step": 1
+        },
+        {
+         "id": "bd7cad77-9866-45cf-9a0a-da851232ee23",
+         "n": "Tail",
+         "v": true,
+         "max": 1,
+         "min": 0,
+         "u": "on",
+         "step": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ad72a6f1-712f-49bc-a035-f6fc76834aa9",
+     "n": "RC-5",
+     "cat": "Looper",
+     "brand": "Boss",
+     "model": "RC-5",
+     "type": "Looper",
+     "f": [
+      {
+       "id": "c4765fcd-f25f-4268-a574-1486f431c1f4",
+       "n": "Lecture",
+       "v": "Arrêt",
+       "max": 1,
+       "min": 0,
+       "u": "choix",
+       "step": 1,
+       "options": [
+        "Arrêt",
+        "Lecture",
+        "Enregistrement",
+        "Overdub"
+       ]
+      },
+      {
+       "id": "72c7664f-b7e4-42b2-83fc-2cbbb4ed740d",
+       "n": "Mémoire",
+       "v": null,
+       "max": 99,
+       "min": 1,
+       "u": "",
+       "step": 1
+      },
+      {
+       "id": "1723ce61-3e11-45f8-9557-169327e8bf17",
+       "n": "Nom",
+       "v": "",
+       "max": 1,
+       "min": 0,
+       "u": "texte",
+       "step": 1
+      },
+      {
+       "id": "c8205682-7777-4fd9-a8f6-35bdd816a5d8",
+       "n": "Loop Level",
+       "v": null,
+       "max": 200,
+       "min": 0,
+       "u": "",
+       "step": 1
+      },
+      {
+       "id": "2eea64e1-0737-4da9-86b5-acfe0d878e75",
+       "n": "Tempo",
+       "v": null,
+       "max": 300,
+       "min": 40,
+       "u": "BPM",
+       "step": 1
+      },
+      {
+       "id": "534899ee-37c7-426d-aa04-3e26809601ce",
+       "n": "Rythme",
+       "v": "",
+       "max": 1,
+       "min": 0,
+       "u": "texte",
+       "step": 1
+      }
+     ],
+     "fx": []
+    },
+    {
+     "id": "2addd838-4683-498e-b983-0c48b20291ae",
+     "n": "Vox",
+     "cat": "Ampli",
+     "brand": "Vox",
+     "model": "Valvetronix AD30VT",
+     "type": "Modélisation",
+     "f": [
+      {
+       "id": "866216d0-bc5c-4985-8042-e9e1bdc395fd",
+       "n": "Mode",
+       "v": "MANUAL",
+       "max": 1,
+       "min": 0,
+       "u": "choix",
+       "step": 1,
+       "options": [
+        "MANUAL",
+        "PRESET",
+        "CH"
+       ]
+      },
+      {
+       "id": "17457dd2-d04b-416a-9f10-fca5cae92309",
+       "n": "Canal",
+       "v": "",
+       "max": 1,
+       "min": 0,
+       "u": "texte",
+       "step": 1
+      },
+      {
+       "id": "6e270456-2beb-47c1-ba2c-293c508e1eea",
+       "n": "Simulation",
+       "v": "BLACK 2×12",
+       "max": 1,
+       "min": 0,
+       "u": "choix",
+       "step": 1,
+       "options": [
+        "BOUTIQUE CL",
+        "BLACK 2×12",
+        "TWEED 4×10",
+        "AC15",
+        "AC30TB",
+        "UK 70s",
+        "UK 80s",
+        "UK MODERN",
+        "NUMETAL",
+        "US HIGAIN",
+        "BOUTIQUE OD"
+       ]
+      },
+      {
+       "id": "8d60cd56-efc3-4149-90f6-7eb62780b17a",
+       "n": "Gain",
+       "v": 2,
+       "max": 10,
+       "min": 0,
+       "u": "",
+       "step": 0.5
+      },
+      {
+       "id": "4ec36cce-923c-42c5-8456-4a13d85faf92",
+       "n": "Volume",
+       "v": 5,
+       "max": 10,
+       "min": 0,
+       "u": "",
+       "step": 0.5
+      },
+      {
+       "id": "5fd95a0c-883e-455a-a4df-812f26219efb",
+       "n": "Treble",
+       "v": 5,
+       "max": 10,
+       "min": 0,
+       "u": "",
+       "step": 0.5
+      },
+      {
+       "id": "e25b42fb-7c7d-4cb6-97f9-feb05b4f2e45",
+       "n": "Middle",
+       "v": 5,
+       "max": 10,
+       "min": 0,
+       "u": "",
+       "step": 0.5
+      },
+      {
+       "id": "347777f7-7e71-4225-8f9e-e531fe6c8bd1",
+       "n": "Bass",
+       "v": 5,
+       "max": 10,
+       "min": 0,
+       "u": "",
+       "step": 0.5
+      },
+      {
+       "id": "208f0345-2d4a-4af9-9e7c-317306fb5305",
+       "n": "Master",
+       "v": 2,
+       "max": 10,
+       "min": 0,
+       "u": "",
+       "step": 0.5
+      },
+      {
+       "id": "ddf6d3d6-ce58-4bbf-974d-e94d40ca8efb",
+       "n": "Power Level",
+       "v": "",
+       "max": 1,
+       "min": 0,
+       "u": "texte",
+       "step": 1
+      },
+      {
+       "id": "ae438344-ce85-40eb-8221-19a16c4c0671",
+       "n": "Effets",
+       "v": "",
+       "max": 1,
+       "min": 0,
+       "u": "texte",
+       "step": 1
+      },
+      {
+       "id": "4291b20b-b8d5-443c-a354-2fc2d67eb246",
+       "n": "Bypass",
+       "v": true,
+       "max": 1,
+       "min": 0,
+       "u": "on",
+       "step": 1
+      },
+      {
+       "id": "02e09611-f686-4c20-a5ea-aef476555621",
+       "n": "Réduction de bruit",
+       "v": "",
+       "max": 1,
+       "min": 0,
+       "u": "texte",
+       "step": 1
+      }
+     ],
+     "fx": []
+    }
+   ],
+   "parts": [
+    {
+     "id": "ca0d017a-369f-4e2b-b8ee-b13f09b87ee6",
+     "n": "Intro",
+     "o": {},
+     "time": "",
+     "note": ""
+    },
+    {
+     "id": "86834ce7-bcfa-49d2-bfa7-45dc8fd2442d",
+     "n": "Couplets",
+     "o": {},
+     "time": "",
+     "note": ""
+    },
+    {
+     "id": "16087250-b556-4f9a-899b-950261781744",
+     "n": "Final",
+     "o": {
+      "266b9e34-e060-4b06-a1c6-b0a793a06730": true
+     },
+     "time": "",
+     "note": ""
+    }
+   ],
+   "status": "En travail",
+   "date": 99,
+   "cover": 1,
+   "fav": false,
+   "notes": "Ajuster les niveaux à l’oreille. TS9 facultative au final."
+  },
+  {
+   "id": "dfcbf362-16f9-46fd-aa50-e7f5854b7eb8",
+   "title": "The Importance of Being Idle",
+   "artist": "Oasis",
+   "g": [
+    {
+     "id": "7611a0e9-e2cc-48c1-8c8e-7f8eb03a61c9",
+     "n": "Strat HSS",
+     "cat": "Guitare",
+     "brand": "Squier",
+     "model": "Classic Vibe ’70s Stratocaster HSS",
+     "type": "Électrique HSS",
+     "f": [
+      {
+       "id": "c9be91f3-67ed-4310-bd30-4af162e6d156",
+       "n": "Position",
+       "v": "2 · Chevalet + milieu",
+       "max": 1,
+       "min": 0,
+       "u": "choix",
+       "step": 1,
+       "options": [
+        "1 · Chevalet",
+        "2 · Chevalet + milieu",
+        "3 · Milieu",
+        "4 · Milieu + manche",
+        "5 · Manche"
+       ]
+      },
+      {
+       "id": "d833cde0-706b-4746-9028-c41532f1e1aa",
+       "n": "Volume",
+       "v": 10,
+       "max": 10,
+       "min": 0,
+       "u": "",
+       "step": 1
+      },
+      {
+       "id": "4b605059-7d26-4d9d-aa9d-521f99065a01",
+       "n": "Tone 1",
+       "v": 10,
+       "max": 10,
+       "min": 0,
+       "u": "",
+       "step": 1
+      },
+      {
+       "id": "878982eb-b39c-4f4a-8f91-6bc3ae771136",
+       "n": "Tone 2",
+       "v": 10,
+       "max": 10,
+       "min": 0,
+       "u": "",
+       "step": 1
+      }
+     ],
+     "fx": []
+    },
+    {
+     "id": "d92c9dc2-225d-4b56-a8ba-cce00fc58c6c",
+     "n": "TS9",
+     "cat": "Pédale",
+     "brand": "Ibanez",
+     "model": "TS9",
+     "type": "Overdrive",
+     "f": [
+      {
+       "id": "266b9e34-e060-4b06-a1c6-b0a793a06730",
+       "n": "Actif",
+       "v": false,
+       "max": 1,
+       "min": 0,
+       "u": "on",
+       "step": 1
+      },
+      {
+       "id": "b035546e-3823-4f2e-8d8c-8d7cd0a837be",
+       "n": "Drive",
+       "v": 8.5,
+       "max": 17,
+       "min": 7,
+       "u": "h",
+       "step": 0.5
+      },
+      {
+       "id": "7579d9df-53f3-4de5-af8d-992afa7f7b69",
+       "n": "Tone",
+       "v": 12,
+       "max": 17,
+       "min": 7,
+       "u": "h",
+       "step": 0.5
+      },
+      {
+       "id": "e7f39300-9fc8-4667-ab60-4fbb62bba48b",
+       "n": "Level",
+       "v": 12,
+       "max": 17,
+       "min": 7,
+       "u": "h",
+       "step": 0.5
+      }
+     ],
+     "fx": []
+    },
+    {
+     "id": "df75e5b2-a82c-4581-8e92-96d9e6148836",
+     "n": "RAT",
+     "cat": "Pédale",
+     "brand": "Pro Co",
+     "model": "RAT 2",
+     "type": "Distorsion",
+     "f": [
+      {
+       "id": "95e705d0-ac76-488a-ba0e-9dbb2605405b",
+       "n": "Actif",
+       "v": false,
+       "max": 1,
+       "min": 0,
+       "u": "on",
+       "step": 1
+      },
+      {
+       "id": "aec5b60e-7d0f-4e21-9c60-015cd862a28e",
+       "n": "Distortion",
+       "v": 9.5,
+       "max": 17,
+       "min": 7,
+       "u": "h",
+       "step": 0.5
+      },
+      {
+       "id": "dc672768-1f92-4b1d-af95-b3de3e40dcc7",
+       "n": "Filter",
+       "v": 11.5,
+       "max": 17,
+       "min": 7,
+       "u": "h",
+       "step": 0.5
+      },
+      {
+       "id": "c336ed08-3991-4ceb-8829-31d42c9492e7",
+       "n": "Volume",
+       "v": 13,
+       "max": 17,
+       "min": 7,
+       "u": "h",
+       "step": 0.5
+      }
+     ],
+     "fx": []
+    },
+    {
+     "id": "83b8b393-d06b-47ae-8824-67a05c8f0fc3",
+     "n": "Zoom",
+     "cat": "Multi-effets",
+     "brand": "Zoom",
+     "model": "MS-70CDR+",
+     "type": "Multi-effets",
+     "f": [
+      {
+       "id": "4ac2c91b-4f16-40fc-b8b3-c72633c4c43b",
+       "n": "Actif",
+       "v": true,
+       "max": 1,
+       "min": 0,
+       "u": "on",
+       "step": 1
+      },
+      {
+       "id": "414c1d57-70ba-4344-a1e7-995fa16c1a44",
+       "n": "Patch",
+       "v": "IDLE",
+       "max": 1,
+       "min": 0,
+       "u": "texte",
+       "step": 1
+      },
+      {
+       "id": "f17d2855-265b-4303-97f7-7ad39941aa2d",
+       "n": "Numéro",
+       "v": "",
+       "max": 1,
+       "min": 0,
+       "u": "texte",
+       "step": 1
+      }
+     ],
+     "fx": [
+      {
+       "id": "c1b28873-d79c-4a0c-a5a3-eaae3612af44",
+       "n": "Spring Reverb 63",
+       "f": [
+        {
+         "id": "458d58c0-37ca-46a8-9753-19f826d8ec63",
+         "n": "Actif",
+         "v": true,
+         "max": 1,
+         "min": 0,
+         "u": "on",
+         "step": 1
+        },
+        {
+         "id": "4c22af60-8049-4290-8100-d90a29f30ed3",
+         "n": "Dwell",
+         "v": 20,
+         "max": 100,
+         "min": 0,
+         "u": "",
+         "step": 1
+        },
+        {
+         "id": "43c07a74-91cc-478a-b427-07761c0c38aa",
+         "n": "Tone",
+         "v": 50,
+         "max": 100,
+         "min": 0,
+         "u": "",
+         "step": 1
+        },
+        {
+         "id": "0c5baa35-db2d-49a0-bc6d-1bc21a6cae27",
+         "n": "Mix",
+         "v": 12,
+         "max": 100,
+         "min": 0,
+         "u": "",
+         "step": 1
+        },
+        {
+         "id": "fb03e11c-c00f-4086-94a1-1bded3e5b35a",
+         "n": "Vol",
+         "v": 100,
+         "max": 100,
+         "min": 0,
+         "u": "",
+         "step": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ad72a6f1-712f-49bc-a035-f6fc76834aa9",
+     "n": "RC-5",
+     "cat": "Looper",
+     "brand": "Boss",
+     "model": "RC-5",
+     "type": "Looper",
+     "f": [
+      {
+       "id": "c4765fcd-f25f-4268-a574-1486f431c1f4",
+       "n": "Lecture",
+       "v": "Arrêt",
+       "max": 1,
+       "min": 0,
+       "u": "choix",
+       "step": 1,
+       "options": [
+        "Arrêt",
+        "Lecture",
+        "Enregistrement",
+        "Overdub"
+       ]
+      },
+      {
+       "id": "72c7664f-b7e4-42b2-83fc-2cbbb4ed740d",
+       "n": "Mémoire",
+       "v": null,
+       "max": 99,
+       "min": 1,
+       "u": "",
+       "step": 1
+      },
+      {
+       "id": "1723ce61-3e11-45f8-9557-169327e8bf17",
+       "n": "Nom",
+       "v": "",
+       "max": 1,
+       "min": 0,
+       "u": "texte",
+       "step": 1
+      },
+      {
+       "id": "c8205682-7777-4fd9-a8f6-35bdd816a5d8",
+       "n": "Loop Level",
+       "v": null,
+       "max": 200,
+       "min": 0,
+       "u": "",
+       "step": 1
+      },
+      {
+       "id": "2eea64e1-0737-4da9-86b5-acfe0d878e75",
+       "n": "Tempo",
+       "v": null,
+       "max": 300,
+       "min": 40,
+       "u": "BPM",
+       "step": 1
+      },
+      {
+       "id": "534899ee-37c7-426d-aa04-3e26809601ce",
+       "n": "Rythme",
+       "v": "",
+       "max": 1,
+       "min": 0,
+       "u": "texte",
+       "step": 1
+      }
+     ],
+     "fx": []
+    },
+    {
+     "id": "2addd838-4683-498e-b983-0c48b20291ae",
+     "n": "Vox",
+     "cat": "Ampli",
+     "brand": "Vox",
+     "model": "Valvetronix AD30VT",
+     "type": "Modélisation",
+     "f": [
+      {
+       "id": "866216d0-bc5c-4985-8042-e9e1bdc395fd",
+       "n": "Mode",
+       "v": "MANUAL",
+       "max": 1,
+       "min": 0,
+       "u": "choix",
+       "step": 1,
+       "options": [
+        "MANUAL",
+        "PRESET",
+        "CH"
+       ]
+      },
+      {
+       "id": "17457dd2-d04b-416a-9f10-fca5cae92309",
+       "n": "Canal",
+       "v": "",
+       "max": 1,
+       "min": 0,
+       "u": "texte",
+       "step": 1
+      },
+      {
+       "id": "6e270456-2beb-47c1-ba2c-293c508e1eea",
+       "n": "Simulation",
+       "v": "BLACK 2×12",
+       "max": 1,
+       "min": 0,
+       "u": "choix",
+       "step": 1,
+       "options": [
+        "BOUTIQUE CL",
+        "BLACK 2×12",
+        "TWEED 4×10",
+        "AC15",
+        "AC30TB",
+        "UK 70s",
+        "UK 80s",
+        "UK MODERN",
+        "NUMETAL",
+        "US HIGAIN",
+        "BOUTIQUE OD"
+       ]
+      },
+      {
+       "id": "8d60cd56-efc3-4149-90f6-7eb62780b17a",
+       "n": "Gain",
+       "v": 2,
+       "max": 10,
+       "min": 0,
+       "u": "",
+       "step": 0.5
+      },
+      {
+       "id": "4ec36cce-923c-42c5-8456-4a13d85faf92",
+       "n": "Volume",
+       "v": 5,
+       "max": 10,
+       "min": 0,
+       "u": "",
+       "step": 0.5
+      },
+      {
+       "id": "5fd95a0c-883e-455a-a4df-812f26219efb",
+       "n": "Treble",
+       "v": 5,
+       "max": 10,
+       "min": 0,
+       "u": "",
+       "step": 0.5
+      },
+      {
+       "id": "e25b42fb-7c7d-4cb6-97f9-feb05b4f2e45",
+       "n": "Middle",
+       "v": 6,
+       "max": 10,
+       "min": 0,
+       "u": "",
+       "step": 0.5
+      },
+      {
+       "id": "347777f7-7e71-4225-8f9e-e531fe6c8bd1",
+       "n": "Bass",
+       "v": 4,
+       "max": 10,
+       "min": 0,
+       "u": "",
+       "step": 0.5
+      },
+      {
+       "id": "208f0345-2d4a-4af9-9e7c-317306fb5305",
+       "n": "Master",
+       "v": 2,
+       "max": 10,
+       "min": 0,
+       "u": "",
+       "step": 0.5
+      },
+      {
+       "id": "ddf6d3d6-ce58-4bbf-974d-e94d40ca8efb",
+       "n": "Power Level",
+       "v": "",
+       "max": 1,
+       "min": 0,
+       "u": "texte",
+       "step": 1
+      },
+      {
+       "id": "ae438344-ce85-40eb-8221-19a16c4c0671",
+       "n": "Effets",
+       "v": "",
+       "max": 1,
+       "min": 0,
+       "u": "texte",
+       "step": 1
+      },
+      {
+       "id": "4291b20b-b8d5-443c-a354-2fc2d67eb246",
+       "n": "Bypass",
+       "v": true,
+       "max": 1,
+       "min": 0,
+       "u": "on",
+       "step": 1
+      },
+      {
+       "id": "02e09611-f686-4c20-a5ea-aef476555621",
+       "n": "Réduction de bruit",
+       "v": "",
+       "max": 1,
+       "min": 0,
+       "u": "texte",
+       "step": 1
+      }
+     ],
+     "fx": []
+    }
+   ],
+   "parts": [
+    {
+     "id": "df5ec13b-3381-41d1-856d-ab9732506861",
+     "n": "Riff",
+     "o": {
+      "266b9e34-e060-4b06-a1c6-b0a793a06730": true
+     },
+     "time": "",
+     "note": ""
+    },
+    {
+     "id": "a187fa64-f691-413d-b0ab-b9ea09346392",
+     "n": "Couplet",
+     "o": {
+      "266b9e34-e060-4b06-a1c6-b0a793a06730": true
+     },
+     "time": "",
+     "note": ""
+    },
+    {
+     "id": "72a53eb2-9e0e-4ec4-be93-7036b99b2a0a",
+     "n": "Refrain",
+     "o": {
+      "266b9e34-e060-4b06-a1c6-b0a793a06730": true
+     },
+     "time": "",
+     "note": ""
+    },
+    {
+     "id": "24f024a9-57b2-4600-a5fd-09f0963908fd",
+     "n": "Solo",
+     "o": {
+      "266b9e34-e060-4b06-a1c6-b0a793a06730": true,
+      "95e705d0-ac76-488a-ba0e-9dbb2605405b": true
+     },
+     "time": "",
+     "note": ""
+    },
+    {
+     "id": "bbe0968e-c113-4008-afbb-68ed6defab06",
+     "n": "Retour au refrain",
+     "o": {
+      "266b9e34-e060-4b06-a1c6-b0a793a06730": true
+     },
+     "time": "",
+     "note": ""
+    }
+   ],
+   "status": "En travail",
+   "date": 98,
+   "cover": 2,
+   "fav": false
+  },
+  {
+   "id": "ebf2ec45-b195-4bdd-9c7d-75dcf1e8c784",
+   "title": "She’s Thunderstorms",
+   "artist": "Arctic Monkeys",
+   "g": [
+    {
+     "id": "7611a0e9-e2cc-48c1-8c8e-7f8eb03a61c9",
+     "n": "Strat HSS",
+     "cat": "Guitare",
+     "brand": "Squier",
+     "model": "Classic Vibe ’70s Stratocaster HSS",
+     "type": "Électrique HSS",
+     "f": [
+      {
+       "id": "c9be91f3-67ed-4310-bd30-4af162e6d156",
+       "n": "Position",
+       "v": "3 · Milieu",
+       "max": 1,
+       "min": 0,
+       "u": "choix",
+       "step": 1,
+       "options": [
+        "1 · Chevalet",
+        "2 · Chevalet + milieu",
+        "3 · Milieu",
+        "4 · Milieu + manche",
+        "5 · Manche"
+       ]
+      },
+      {
+       "id": "d833cde0-706b-4746-9028-c41532f1e1aa",
+       "n": "Volume",
+       "v": 10,
+       "max": 10,
+       "min": 0,
+       "u": "",
+       "step": 1
+      },
+      {
+       "id": "4b605059-7d26-4d9d-aa9d-521f99065a01",
+       "n": "Tone 1",
+       "v": 10,
+       "max": 10,
+       "min": 0,
+       "u": "",
+       "step": 1
+      },
+      {
+       "id": "878982eb-b39c-4f4a-8f91-6bc3ae771136",
+       "n": "Tone 2",
+       "v": 10,
+       "max": 10,
+       "min": 0,
+       "u": "",
+       "step": 1
+      }
+     ],
+     "fx": []
+    },
+    {
+     "id": "d92c9dc2-225d-4b56-a8ba-cce00fc58c6c",
+     "n": "TS9",
+     "cat": "Pédale",
+     "brand": "Ibanez",
+     "model": "TS9",
+     "type": "Overdrive",
+     "f": [
+      {
+       "id": "266b9e34-e060-4b06-a1c6-b0a793a06730",
+       "n": "Actif",
+       "v": false,
+       "max": 1,
+       "min": 0,
+       "u": "on",
+       "step": 1
+      },
+      {
+       "id": "b035546e-3823-4f2e-8d8c-8d7cd0a837be",
+       "n": "Drive",
+       "v": 9,
+       "max": 17,
+       "min": 7,
+       "u": "h",
+       "step": 0.5
+      },
+      {
+       "id": "7579d9df-53f3-4de5-af8d-992afa7f7b69",
+       "n": "Tone",
+       "v": 12,
+       "max": 17,
+       "min": 7,
+       "u": "h",
+       "step": 0.5
+      },
+      {
+       "id": "e7f39300-9fc8-4667-ab60-4fbb62bba48b",
+       "n": "Level",
+       "v": null,
+       "max": 17,
+       "min": 7,
+       "u": "h",
+       "step": 0.5
+      }
+     ],
+     "fx": []
+    },
+    {
+     "id": "df75e5b2-a82c-4581-8e92-96d9e6148836",
+     "n": "RAT",
+     "cat": "Pédale",
+     "brand": "Pro Co",
+     "model": "RAT 2",
+     "type": "Distorsion",
+     "f": [
+      {
+       "id": "95e705d0-ac76-488a-ba0e-9dbb2605405b",
+       "n": "Actif",
+       "v": false,
+       "max": 1,
+       "min": 0,
+       "u": "on",
+       "step": 1
+      },
+      {
+       "id": "aec5b60e-7d0f-4e21-9c60-015cd862a28e",
+       "n": "Distortion",
+       "v": 9,
+       "max": 17,
+       "min": 7,
+       "u": "h",
+       "step": 0.5
+      },
+      {
+       "id": "dc672768-1f92-4b1d-af95-b3de3e40dcc7",
+       "n": "Filter",
+       "v": 12,
+       "max": 17,
+       "min": 7,
+       "u": "h",
+       "step": 0.5
+      },
+      {
+       "id": "c336ed08-3991-4ceb-8829-31d42c9492e7",
+       "n": "Volume",
+       "v": null,
+       "max": 17,
+       "min": 7,
+       "u": "h",
+       "step": 0.5
+      }
+     ],
+     "fx": []
+    },
+    {
+     "id": "83b8b393-d06b-47ae-8824-67a05c8f0fc3",
+     "n": "Zoom",
+     "cat": "Multi-effets",
+     "brand": "Zoom",
+     "model": "MS-70CDR+",
+     "type": "Multi-effets",
+     "f": [
+      {
+       "id": "4ac2c91b-4f16-40fc-b8b3-c72633c4c43b",
+       "n": "Actif",
+       "v": true,
+       "max": 1,
+       "min": 0,
+       "u": "on",
+       "step": 1
+      },
+      {
+       "id": "414c1d57-70ba-4344-a1e7-995fa16c1a44",
+       "n": "Patch",
+       "v": "THUNDER",
+       "max": 1,
+       "min": 0,
+       "u": "texte",
+       "step": 1
+      },
+      {
+       "id": "f17d2855-265b-4303-97f7-7ad39941aa2d",
+       "n": "Numéro",
+       "v": "",
+       "max": 1,
+       "min": 0,
+       "u": "texte",
+       "step": 1
+      }
+     ],
+     "fx": [
+      {
+       "id": "6667f850-07f7-4f57-919b-3163e8edbcbb",
+       "n": "Spring Reverb 63",
+       "f": [
+        {
+         "id": "819c2c7c-d71a-4af8-853f-594cbe80eb66",
+         "n": "Actif",
+         "v": true,
+         "max": 1,
+         "min": 0,
+         "u": "on",
+         "step": 1
+        },
+        {
+         "id": "983da34c-4a24-4da9-a1a8-2a7d50fc9e60",
+         "n": "Dwell",
+         "v": 25,
+         "max": 100,
+         "min": 0,
+         "u": "",
+         "step": 1
+        },
+        {
+         "id": "65afe61a-5c96-4ed5-82a6-79307fa3806a",
+         "n": "Tone",
+         "v": 55,
+         "max": 100,
+         "min": 0,
+         "u": "",
+         "step": 1
+        },
+        {
+         "id": "b20b4343-4f9c-45c3-b98e-5d239c0adb6a",
+         "n": "Mix",
+         "v": 15,
+         "max": 100,
+         "min": 0,
+         "u": "",
+         "step": 1
+        },
+        {
+         "id": "30f4462e-de82-4033-94a2-81143bb19808",
+         "n": "Vol",
+         "v": null,
+         "max": 100,
+         "min": 0,
+         "u": "",
+         "step": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ad72a6f1-712f-49bc-a035-f6fc76834aa9",
+     "n": "RC-5",
+     "cat": "Looper",
+     "brand": "Boss",
+     "model": "RC-5",
+     "type": "Looper",
+     "f": [
+      {
+       "id": "c4765fcd-f25f-4268-a574-1486f431c1f4",
+       "n": "Lecture",
+       "v": "Arrêt",
+       "max": 1,
+       "min": 0,
+       "u": "choix",
+       "step": 1,
+       "options": [
+        "Arrêt",
+        "Lecture",
+        "Enregistrement",
+        "Overdub"
+       ]
+      },
+      {
+       "id": "72c7664f-b7e4-42b2-83fc-2cbbb4ed740d",
+       "n": "Mémoire",
+       "v": null,
+       "max": 99,
+       "min": 1,
+       "u": "",
+       "step": 1
+      },
+      {
+       "id": "1723ce61-3e11-45f8-9557-169327e8bf17",
+       "n": "Nom",
+       "v": "",
+       "max": 1,
+       "min": 0,
+       "u": "texte",
+       "step": 1
+      },
+      {
+       "id": "c8205682-7777-4fd9-a8f6-35bdd816a5d8",
+       "n": "Loop Level",
+       "v": null,
+       "max": 200,
+       "min": 0,
+       "u": "",
+       "step": 1
+      },
+      {
+       "id": "2eea64e1-0737-4da9-86b5-acfe0d878e75",
+       "n": "Tempo",
+       "v": null,
+       "max": 300,
+       "min": 40,
+       "u": "BPM",
+       "step": 1
+      },
+      {
+       "id": "534899ee-37c7-426d-aa04-3e26809601ce",
+       "n": "Rythme",
+       "v": "",
+       "max": 1,
+       "min": 0,
+       "u": "texte",
+       "step": 1
+      }
+     ],
+     "fx": []
+    },
+    {
+     "id": "2addd838-4683-498e-b983-0c48b20291ae",
+     "n": "Vox",
+     "cat": "Ampli",
+     "brand": "Vox",
+     "model": "Valvetronix AD30VT",
+     "type": "Modélisation",
+     "f": [
+      {
+       "id": "866216d0-bc5c-4985-8042-e9e1bdc395fd",
+       "n": "Mode",
+       "v": "MANUAL",
+       "max": 1,
+       "min": 0,
+       "u": "choix",
+       "step": 1,
+       "options": [
+        "MANUAL",
+        "PRESET",
+        "CH"
+       ]
+      },
+      {
+       "id": "17457dd2-d04b-416a-9f10-fca5cae92309",
+       "n": "Canal",
+       "v": "",
+       "max": 1,
+       "min": 0,
+       "u": "texte",
+       "step": 1
+      },
+      {
+       "id": "6e270456-2beb-47c1-ba2c-293c508e1eea",
+       "n": "Simulation",
+       "v": "BLACK 2×12",
+       "max": 1,
+       "min": 0,
+       "u": "choix",
+       "step": 1,
+       "options": [
+        "BOUTIQUE CL",
+        "BLACK 2×12",
+        "TWEED 4×10",
+        "AC15",
+        "AC30TB",
+        "UK 70s",
+        "UK 80s",
+        "UK MODERN",
+        "NUMETAL",
+        "US HIGAIN",
+        "BOUTIQUE OD"
+       ]
+      },
+      {
+       "id": "8d60cd56-efc3-4149-90f6-7eb62780b17a",
+       "n": "Gain",
+       "v": 2.5,
+       "max": 10,
+       "min": 0,
+       "u": "",
+       "step": 0.5
+      },
+      {
+       "id": "4ec36cce-923c-42c5-8456-4a13d85faf92",
+       "n": "Volume",
+       "v": null,
+       "max": 10,
+       "min": 0,
+       "u": "",
+       "step": 0.5
+      },
+      {
+       "id": "5fd95a0c-883e-455a-a4df-812f26219efb",
+       "n": "Treble",
+       "v": 6,
+       "max": 10,
+       "min": 0,
+       "u": "",
+       "step": 0.5
+      },
+      {
+       "id": "e25b42fb-7c7d-4cb6-97f9-feb05b4f2e45",
+       "n": "Middle",
+       "v": 5,
+       "max": 10,
+       "min": 0,
+       "u": "",
+       "step": 0.5
+      },
+      {
+       "id": "347777f7-7e71-4225-8f9e-e531fe6c8bd1",
+       "n": "Bass",
+       "v": 4,
+       "max": 10,
+       "min": 0,
+       "u": "",
+       "step": 0.5
+      },
+      {
+       "id": "208f0345-2d4a-4af9-9e7c-317306fb5305",
+       "n": "Master",
+       "v": null,
+       "max": 10,
+       "min": 0,
+       "u": "",
+       "step": 0.5
+      },
+      {
+       "id": "ddf6d3d6-ce58-4bbf-974d-e94d40ca8efb",
+       "n": "Power Level",
+       "v": "",
+       "max": 1,
+       "min": 0,
+       "u": "texte",
+       "step": 1
+      },
+      {
+       "id": "ae438344-ce85-40eb-8221-19a16c4c0671",
+       "n": "Effets",
+       "v": "",
+       "max": 1,
+       "min": 0,
+       "u": "texte",
+       "step": 1
+      },
+      {
+       "id": "4291b20b-b8d5-443c-a354-2fc2d67eb246",
+       "n": "Bypass",
+       "v": true,
+       "max": 1,
+       "min": 0,
+       "u": "on",
+       "step": 1
+      },
+      {
+       "id": "02e09611-f686-4c20-a5ea-aef476555621",
+       "n": "Réduction de bruit",
+       "v": "",
+       "max": 1,
+       "min": 0,
+       "u": "texte",
+       "step": 1
+      }
+     ],
+     "fx": []
+    }
+   ],
+   "parts": [
+    {
+     "id": "c5fdd6bb-d0df-42f4-a8ec-68e75de3b1eb",
+     "n": "Couplet",
+     "o": {},
+     "time": "",
+     "note": ""
+    },
+    {
+     "id": "0ba77d9d-fd5a-43d2-b512-d58922314fd1",
+     "n": "Refrain",
+     "o": {
+      "266b9e34-e060-4b06-a1c6-b0a793a06730": true
+     },
+     "time": "",
+     "note": ""
+    },
+    {
+     "id": "2dc15a33-1424-4dd6-9cc4-4ce382220cc0",
+     "n": "Solo",
+     "o": {
+      "266b9e34-e060-4b06-a1c6-b0a793a06730": true,
+      "95e705d0-ac76-488a-ba0e-9dbb2605405b": true
+     },
+     "time": "",
+     "note": ""
+    }
+   ],
+   "status": "En travail",
+   "date": 97,
+   "cover": 3,
+   "fav": false,
+   "notes": "Ajuster les niveaux à l’oreille. "
+  },
+  {
+   "id": "5dfd4018-4263-4804-9c33-d48493acc88d",
+   "title": "Jacqueline",
+   "artist": "Franz Ferdinand",
+   "g": [
+    {
+     "id": "7611a0e9-e2cc-48c1-8c8e-7f8eb03a61c9",
+     "n": "Strat HSS",
+     "cat": "Guitare",
+     "brand": "Squier",
+     "model": "Classic Vibe ’70s Stratocaster HSS",
+     "type": "Électrique HSS",
+     "f": [
+      {
+       "id": "c9be91f3-67ed-4310-bd30-4af162e6d156",
+       "n": "Position",
+       "v": "4 · Milieu + manche",
+       "max": 1,
+       "min": 0,
+       "u": "choix",
+       "step": 1,
+       "options": [
+        "1 · Chevalet",
+        "2 · Chevalet + milieu",
+        "3 · Milieu",
+        "4 · Milieu + manche",
+        "5 · Manche"
+       ]
+      },
+      {
+       "id": "d833cde0-706b-4746-9028-c41532f1e1aa",
+       "n": "Volume",
+       "v": 10,
+       "max": 10,
+       "min": 0,
+       "u": "",
+       "step": 1
+      },
+      {
+       "id": "4b605059-7d26-4d9d-aa9d-521f99065a01",
+       "n": "Tone 1",
+       "v": 8,
+       "max": 10,
+       "min": 0,
+       "u": "",
+       "step": 1
+      },
+      {
+       "id": "878982eb-b39c-4f4a-8f91-6bc3ae771136",
+       "n": "Tone 2",
+       "v": 10,
+       "max": 10,
+       "min": 0,
+       "u": "",
+       "step": 1
+      }
+     ],
+     "fx": []
+    },
+    {
+     "id": "d92c9dc2-225d-4b56-a8ba-cce00fc58c6c",
+     "n": "TS9",
+     "cat": "Pédale",
+     "brand": "Ibanez",
+     "model": "TS9",
+     "type": "Overdrive",
+     "f": [
+      {
+       "id": "266b9e34-e060-4b06-a1c6-b0a793a06730",
+       "n": "Actif",
+       "v": false,
+       "max": 1,
+       "min": 0,
+       "u": "on",
+       "step": 1
+      },
+      {
+       "id": "b035546e-3823-4f2e-8d8c-8d7cd0a837be",
+       "n": "Drive",
+       "v": 9.5,
+       "max": 17,
+       "min": 7,
+       "u": "h",
+       "step": 0.5
+      },
+      {
+       "id": "7579d9df-53f3-4de5-af8d-992afa7f7b69",
+       "n": "Tone",
+       "v": 12,
+       "max": 17,
+       "min": 7,
+       "u": "h",
+       "step": 0.5
+      },
+      {
+       "id": "e7f39300-9fc8-4667-ab60-4fbb62bba48b",
+       "n": "Level",
+       "v": null,
+       "max": 17,
+       "min": 7,
+       "u": "h",
+       "step": 0.5
+      }
+     ],
+     "fx": []
+    },
+    {
+     "id": "df75e5b2-a82c-4581-8e92-96d9e6148836",
+     "n": "RAT",
+     "cat": "Pédale",
+     "brand": "Pro Co",
+     "model": "RAT 2",
+     "type": "Distorsion",
+     "f": [
+      {
+       "id": "95e705d0-ac76-488a-ba0e-9dbb2605405b",
+       "n": "Actif",
+       "v": false,
+       "max": 1,
+       "min": 0,
+       "u": "on",
+       "step": 1
+      },
+      {
+       "id": "aec5b60e-7d0f-4e21-9c60-015cd862a28e",
+       "n": "Distortion",
+       "v": 9.5,
+       "max": 17,
+       "min": 7,
+       "u": "h",
+       "step": 0.5
+      },
+      {
+       "id": "dc672768-1f92-4b1d-af95-b3de3e40dcc7",
+       "n": "Filter",
+       "v": 12,
+       "max": 17,
+       "min": 7,
+       "u": "h",
+       "step": 0.5
+      },
+      {
+       "id": "c336ed08-3991-4ceb-8829-31d42c9492e7",
+       "n": "Volume",
+       "v": null,
+       "max": 17,
+       "min": 7,
+       "u": "h",
+       "step": 0.5
+      }
+     ],
+     "fx": []
+    },
+    {
+     "id": "83b8b393-d06b-47ae-8824-67a05c8f0fc3",
+     "n": "Zoom",
+     "cat": "Multi-effets",
+     "brand": "Zoom",
+     "model": "MS-70CDR+",
+     "type": "Multi-effets",
+     "f": [
+      {
+       "id": "4ac2c91b-4f16-40fc-b8b3-c72633c4c43b",
+       "n": "Actif",
+       "v": true,
+       "max": 1,
+       "min": 0,
+       "u": "on",
+       "step": 1
+      },
+      {
+       "id": "414c1d57-70ba-4344-a1e7-995fa16c1a44",
+       "n": "Patch",
+       "v": "JACQUELINE",
+       "max": 1,
+       "min": 0,
+       "u": "texte",
+       "step": 1
+      },
+      {
+       "id": "f17d2855-265b-4303-97f7-7ad39941aa2d",
+       "n": "Numéro",
+       "v": "",
+       "max": 1,
+       "min": 0,
+       "u": "texte",
+       "step": 1
+      }
+     ],
+     "fx": [
+      {
+       "id": "5935b3f5-9d8d-422b-a11d-886f1119ee35",
+       "n": "Room Reverb",
+       "f": [
+        {
+         "id": "d32946c5-faf7-48ee-aef4-98dc918abd6a",
+         "n": "Actif",
+         "v": true,
+         "max": 1,
+         "min": 0,
+         "u": "on",
+         "step": 1
+        },
+        {
+         "id": "3322113d-d7bd-46f5-865d-0162e1c79ec7",
+         "n": "Pre Dly",
+         "v": 10,
+         "max": 200,
+         "min": 0,
+         "u": "ms",
+         "step": 1
+        },
+        {
+         "id": "b28e1854-0b42-4f3b-8562-2dd09e899ee4",
+         "n": "Decay",
+         "v": 8,
+         "max": 100,
+         "min": 0,
+         "u": "",
+         "step": 1
+        },
+        {
+         "id": "3d6d85c8-0975-4e37-a10a-5dffb1aaa8d8",
+         "n": "Tone",
+         "v": 5,
+         "max": 10,
+         "min": 0,
+         "u": "",
+         "step": 1
+        },
+        {
+         "id": "83688e71-6a00-43f2-851b-7eaae9addec3",
+         "n": "Mix",
+         "v": 10,
+         "max": 100,
+         "min": 0,
+         "u": "",
+         "step": 1
+        },
+        {
+         "id": "7a2c55c8-9d0f-46e5-b917-4316dcddad21",
+         "n": "Tail",
+         "v": true,
+         "max": 1,
+         "min": 0,
+         "u": "on",
+         "step": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ad72a6f1-712f-49bc-a035-f6fc76834aa9",
+     "n": "RC-5",
+     "cat": "Looper",
+     "brand": "Boss",
+     "model": "RC-5",
+     "type": "Looper",
+     "f": [
+      {
+       "id": "c4765fcd-f25f-4268-a574-1486f431c1f4",
+       "n": "Lecture",
+       "v": "Arrêt",
+       "max": 1,
+       "min": 0,
+       "u": "choix",
+       "step": 1,
+       "options": [
+        "Arrêt",
+        "Lecture",
+        "Enregistrement",
+        "Overdub"
+       ]
+      },
+      {
+       "id": "72c7664f-b7e4-42b2-83fc-2cbbb4ed740d",
+       "n": "Mémoire",
+       "v": null,
+       "max": 99,
+       "min": 1,
+       "u": "",
+       "step": 1
+      },
+      {
+       "id": "1723ce61-3e11-45f8-9557-169327e8bf17",
+       "n": "Nom",
+       "v": "",
+       "max": 1,
+       "min": 0,
+       "u": "texte",
+       "step": 1
+      },
+      {
+       "id": "c8205682-7777-4fd9-a8f6-35bdd816a5d8",
+       "n": "Loop Level",
+       "v": null,
+       "max": 200,
+       "min": 0,
+       "u": "",
+       "step": 1
+      },
+      {
+       "id": "2eea64e1-0737-4da9-86b5-acfe0d878e75",
+       "n": "Tempo",
+       "v": null,
+       "max": 300,
+       "min": 40,
+       "u": "BPM",
+       "step": 1
+      },
+      {
+       "id": "534899ee-37c7-426d-aa04-3e26809601ce",
+       "n": "Rythme",
+       "v": "",
+       "max": 1,
+       "min": 0,
+       "u": "texte",
+       "step": 1
+      }
+     ],
+     "fx": []
+    },
+    {
+     "id": "2addd838-4683-498e-b983-0c48b20291ae",
+     "n": "Vox",
+     "cat": "Ampli",
+     "brand": "Vox",
+     "model": "Valvetronix AD30VT",
+     "type": "Modélisation",
+     "f": [
+      {
+       "id": "866216d0-bc5c-4985-8042-e9e1bdc395fd",
+       "n": "Mode",
+       "v": "MANUAL",
+       "max": 1,
+       "min": 0,
+       "u": "choix",
+       "step": 1,
+       "options": [
+        "MANUAL",
+        "PRESET",
+        "CH"
+       ]
+      },
+      {
+       "id": "17457dd2-d04b-416a-9f10-fca5cae92309",
+       "n": "Canal",
+       "v": "",
+       "max": 1,
+       "min": 0,
+       "u": "texte",
+       "step": 1
+      },
+      {
+       "id": "6e270456-2beb-47c1-ba2c-293c508e1eea",
+       "n": "Simulation",
+       "v": "BLACK 2×12",
+       "max": 1,
+       "min": 0,
+       "u": "choix",
+       "step": 1,
+       "options": [
+        "BOUTIQUE CL",
+        "BLACK 2×12",
+        "TWEED 4×10",
+        "AC15",
+        "AC30TB",
+        "UK 70s",
+        "UK 80s",
+        "UK MODERN",
+        "NUMETAL",
+        "US HIGAIN",
+        "BOUTIQUE OD"
+       ]
+      },
+      {
+       "id": "8d60cd56-efc3-4149-90f6-7eb62780b17a",
+       "n": "Gain",
+       "v": 2.5,
+       "max": 10,
+       "min": 0,
+       "u": "",
+       "step": 0.5
+      },
+      {
+       "id": "4ec36cce-923c-42c5-8456-4a13d85faf92",
+       "n": "Volume",
+       "v": null,
+       "max": 10,
+       "min": 0,
+       "u": "",
+       "step": 0.5
+      },
+      {
+       "id": "5fd95a0c-883e-455a-a4df-812f26219efb",
+       "n": "Treble",
+       "v": 5,
+       "max": 10,
+       "min": 0,
+       "u": "",
+       "step": 0.5
+      },
+      {
+       "id": "e25b42fb-7c7d-4cb6-97f9-feb05b4f2e45",
+       "n": "Middle",
+       "v": 6,
+       "max": 10,
+       "min": 0,
+       "u": "",
+       "step": 0.5
+      },
+      {
+       "id": "347777f7-7e71-4225-8f9e-e531fe6c8bd1",
+       "n": "Bass",
+       "v": 4,
+       "max": 10,
+       "min": 0,
+       "u": "",
+       "step": 0.5
+      },
+      {
+       "id": "208f0345-2d4a-4af9-9e7c-317306fb5305",
+       "n": "Master",
+       "v": null,
+       "max": 10,
+       "min": 0,
+       "u": "",
+       "step": 0.5
+      },
+      {
+       "id": "ddf6d3d6-ce58-4bbf-974d-e94d40ca8efb",
+       "n": "Power Level",
+       "v": "",
+       "max": 1,
+       "min": 0,
+       "u": "texte",
+       "step": 1
+      },
+      {
+       "id": "ae438344-ce85-40eb-8221-19a16c4c0671",
+       "n": "Effets",
+       "v": "",
+       "max": 1,
+       "min": 0,
+       "u": "texte",
+       "step": 1
+      },
+      {
+       "id": "4291b20b-b8d5-443c-a354-2fc2d67eb246",
+       "n": "Bypass",
+       "v": true,
+       "max": 1,
+       "min": 0,
+       "u": "on",
+       "step": 1
+      },
+      {
+       "id": "02e09611-f686-4c20-a5ea-aef476555621",
+       "n": "Réduction de bruit",
+       "v": "",
+       "max": 1,
+       "min": 0,
+       "u": "texte",
+       "step": 1
+      }
+     ],
+     "fx": []
+    }
+   ],
+   "parts": [
+    {
+     "id": "8e58941f-7cb8-49a0-a9e5-8f01dd62c8bb",
+     "n": "Intro calme",
+     "o": {},
+     "time": "",
+     "note": ""
+    },
+    {
+     "id": "f698deda-b4aa-42c9-9060-685447333854",
+     "n": "Riff",
+     "o": {
+      "266b9e34-e060-4b06-a1c6-b0a793a06730": true
+     },
+     "time": "",
+     "note": ""
+    },
+    {
+     "id": "347383a8-bedd-4d5a-ba8f-2e8603294ce1",
+     "n": "Refrain",
+     "o": {
+      "266b9e34-e060-4b06-a1c6-b0a793a06730": true,
+      "95e705d0-ac76-488a-ba0e-9dbb2605405b": true
+     },
+     "time": "",
+     "note": ""
+    },
+    {
+     "id": "878e963b-ab03-4afa-9021-6670cce492ea",
+     "n": "Retour au riff",
+     "o": {
+      "266b9e34-e060-4b06-a1c6-b0a793a06730": true
+     },
+     "time": "",
+     "note": ""
+    }
+   ],
+   "status": "En travail",
+   "date": 96,
+   "cover": 4,
+   "fav": false,
+   "notes": "Ajuster les niveaux à l’oreille. RAT facultative au refrain."
+  },
+  {
+   "id": "c923aa74-4269-49ee-bf54-d80a8e078e78",
+   "title": "Holiday",
+   "artist": "Green Day",
+   "g": [
+    {
+     "id": "7611a0e9-e2cc-48c1-8c8e-7f8eb03a61c9",
+     "n": "Strat HSS",
+     "cat": "Guitare",
+     "brand": "Squier",
+     "model": "Classic Vibe ’70s Stratocaster HSS",
+     "type": "Électrique HSS",
+     "f": [
+      {
+       "id": "c9be91f3-67ed-4310-bd30-4af162e6d156",
+       "n": "Position",
+       "v": "1 · Chevalet",
+       "max": 1,
+       "min": 0,
+       "u": "choix",
+       "step": 1,
+       "options": [
+        "1 · Chevalet",
+        "2 · Chevalet + milieu",
+        "3 · Milieu",
+        "4 · Milieu + manche",
+        "5 · Manche"
+       ]
+      },
+      {
+       "id": "d833cde0-706b-4746-9028-c41532f1e1aa",
+       "n": "Volume",
+       "v": 10,
+       "max": 10,
+       "min": 0,
+       "u": "",
+       "step": 1
+      },
+      {
+       "id": "4b605059-7d26-4d9d-aa9d-521f99065a01",
+       "n": "Tone 1",
+       "v": 10,
+       "max": 10,
+       "min": 0,
+       "u": "",
+       "step": 1
+      },
+      {
+       "id": "878982eb-b39c-4f4a-8f91-6bc3ae771136",
+       "n": "Tone 2",
+       "v": 10,
+       "max": 10,
+       "min": 0,
+       "u": "",
+       "step": 1
+      }
+     ],
+     "fx": []
+    },
+    {
+     "id": "df75e5b2-a82c-4581-8e92-96d9e6148836",
+     "n": "RAT",
+     "cat": "Pédale",
+     "brand": "Pro Co",
+     "model": "RAT 2",
+     "type": "Distorsion",
+     "f": [
+      {
+       "id": "95e705d0-ac76-488a-ba0e-9dbb2605405b",
+       "n": "Actif",
+       "v": false,
+       "max": 1,
+       "min": 0,
+       "u": "on",
+       "step": 1
+      },
+      {
+       "id": "aec5b60e-7d0f-4e21-9c60-015cd862a28e",
+       "n": "Distortion",
+       "v": 10.5,
+       "max": 17,
+       "min": 7,
+       "u": "h",
+       "step": 0.5
+      },
+      {
+       "id": "dc672768-1f92-4b1d-af95-b3de3e40dcc7",
+       "n": "Filter",
+       "v": 12,
+       "max": 17,
+       "min": 7,
+       "u": "h",
+       "step": 0.5
+      },
+      {
+       "id": "c336ed08-3991-4ceb-8829-31d42c9492e7",
+       "n": "Volume",
+       "v": null,
+       "max": 17,
+       "min": 7,
+       "u": "h",
+       "step": 0.5
+      }
+     ],
+     "fx": []
+    },
+    {
+     "id": "d92c9dc2-225d-4b56-a8ba-cce00fc58c6c",
+     "n": "TS9",
+     "cat": "Pédale",
+     "brand": "Ibanez",
+     "model": "TS9",
+     "type": "Overdrive",
+     "f": [
+      {
+       "id": "266b9e34-e060-4b06-a1c6-b0a793a06730",
+       "n": "Actif",
+       "v": false,
+       "max": 1,
+       "min": 0,
+       "u": "on",
+       "step": 1
+      },
+      {
+       "id": "b035546e-3823-4f2e-8d8c-8d7cd0a837be",
+       "n": "Drive",
+       "v": 9,
+       "max": 17,
+       "min": 7,
+       "u": "h",
+       "step": 0.5
+      },
+      {
+       "id": "7579d9df-53f3-4de5-af8d-992afa7f7b69",
+       "n": "Tone",
+       "v": 12,
+       "max": 17,
+       "min": 7,
+       "u": "h",
+       "step": 0.5
+      },
+      {
+       "id": "e7f39300-9fc8-4667-ab60-4fbb62bba48b",
+       "n": "Level",
+       "v": null,
+       "max": 17,
+       "min": 7,
+       "u": "h",
+       "step": 0.5
+      }
+     ],
+     "fx": []
+    },
+    {
+     "id": "83b8b393-d06b-47ae-8824-67a05c8f0fc3",
+     "n": "Zoom",
+     "cat": "Multi-effets",
+     "brand": "Zoom",
+     "model": "MS-70CDR+",
+     "type": "Multi-effets",
+     "f": [
+      {
+       "id": "4ac2c91b-4f16-40fc-b8b3-c72633c4c43b",
+       "n": "Actif",
+       "v": false,
+       "max": 1,
+       "min": 0,
+       "u": "on",
+       "step": 1
+      },
+      {
+       "id": "414c1d57-70ba-4344-a1e7-995fa16c1a44",
+       "n": "Patch",
+       "v": "",
+       "max": 1,
+       "min": 0,
+       "u": "texte",
+       "step": 1
+      },
+      {
+       "id": "f17d2855-265b-4303-97f7-7ad39941aa2d",
+       "n": "Numéro",
+       "v": "",
+       "max": 1,
+       "min": 0,
+       "u": "texte",
+       "step": 1
+      }
+     ],
+     "fx": [
+      {
+       "id": "590ca99e-f475-4be7-8fa2-df26f703f011",
+       "n": "Room Reverb",
+       "f": [
+        {
+         "id": "b685aa70-fa33-4970-aeb3-d903f4c6c9fe",
+         "n": "Actif",
+         "v": true,
+         "max": 1,
+         "min": 0,
+         "u": "on",
+         "step": 1
+        },
+        {
+         "id": "fc92578d-9906-450e-864c-ef0321de59b3",
+         "n": "Pre Dly",
+         "v": 10,
+         "max": 200,
+         "min": 0,
+         "u": "ms",
+         "step": 1
+        },
+        {
+         "id": "4f67a607-52d7-4a85-a02c-983b55b24163",
+         "n": "Decay",
+         "v": 6,
+         "max": 100,
+         "min": 0,
+         "u": "",
+         "step": 1
+        },
+        {
+         "id": "c6ea30ca-3f18-4249-9231-655693c92854",
+         "n": "Tone",
+         "v": 5,
+         "max": 10,
+         "min": 0,
+         "u": "",
+         "step": 1
+        },
+        {
+         "id": "c44d09b8-eed3-4601-9b03-51d989b23884",
+         "n": "Mix",
+         "v": 8,
+         "max": 100,
+         "min": 0,
+         "u": "",
+         "step": 1
+        },
+        {
+         "id": "87ae6407-3f37-4388-8a13-7a3c0346e549",
+         "n": "Tail",
+         "v": true,
+         "max": 1,
+         "min": 0,
+         "u": "on",
+         "step": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ad72a6f1-712f-49bc-a035-f6fc76834aa9",
+     "n": "RC-5",
+     "cat": "Looper",
+     "brand": "Boss",
+     "model": "RC-5",
+     "type": "Looper",
+     "f": [
+      {
+       "id": "c4765fcd-f25f-4268-a574-1486f431c1f4",
+       "n": "Lecture",
+       "v": "Arrêt",
+       "max": 1,
+       "min": 0,
+       "u": "choix",
+       "step": 1,
+       "options": [
+        "Arrêt",
+        "Lecture",
+        "Enregistrement",
+        "Overdub"
+       ]
+      },
+      {
+       "id": "72c7664f-b7e4-42b2-83fc-2cbbb4ed740d",
+       "n": "Mémoire",
+       "v": null,
+       "max": 99,
+       "min": 1,
+       "u": "",
+       "step": 1
+      },
+      {
+       "id": "1723ce61-3e11-45f8-9557-169327e8bf17",
+       "n": "Nom",
+       "v": "",
+       "max": 1,
+       "min": 0,
+       "u": "texte",
+       "step": 1
+      },
+      {
+       "id": "c8205682-7777-4fd9-a8f6-35bdd816a5d8",
+       "n": "Loop Level",
+       "v": null,
+       "max": 200,
+       "min": 0,
+       "u": "",
+       "step": 1
+      },
+      {
+       "id": "2eea64e1-0737-4da9-86b5-acfe0d878e75",
+       "n": "Tempo",
+       "v": null,
+       "max": 300,
+       "min": 40,
+       "u": "BPM",
+       "step": 1
+      },
+      {
+       "id": "534899ee-37c7-426d-aa04-3e26809601ce",
+       "n": "Rythme",
+       "v": "",
+       "max": 1,
+       "min": 0,
+       "u": "texte",
+       "step": 1
+      }
+     ],
+     "fx": []
+    },
+    {
+     "id": "2addd838-4683-498e-b983-0c48b20291ae",
+     "n": "Vox",
+     "cat": "Ampli",
+     "brand": "Vox",
+     "model": "Valvetronix AD30VT",
+     "type": "Modélisation",
+     "f": [
+      {
+       "id": "866216d0-bc5c-4985-8042-e9e1bdc395fd",
+       "n": "Mode",
+       "v": "MANUAL",
+       "max": 1,
+       "min": 0,
+       "u": "choix",
+       "step": 1,
+       "options": [
+        "MANUAL",
+        "PRESET",
+        "CH"
+       ]
+      },
+      {
+       "id": "17457dd2-d04b-416a-9f10-fca5cae92309",
+       "n": "Canal",
+       "v": "",
+       "max": 1,
+       "min": 0,
+       "u": "texte",
+       "step": 1
+      },
+      {
+       "id": "6e270456-2beb-47c1-ba2c-293c508e1eea",
+       "n": "Simulation",
+       "v": "BLACK 2×12",
+       "max": 1,
+       "min": 0,
+       "u": "choix",
+       "step": 1,
+       "options": [
+        "BOUTIQUE CL",
+        "BLACK 2×12",
+        "TWEED 4×10",
+        "AC15",
+        "AC30TB",
+        "UK 70s",
+        "UK 80s",
+        "UK MODERN",
+        "NUMETAL",
+        "US HIGAIN",
+        "BOUTIQUE OD"
+       ]
+      },
+      {
+       "id": "8d60cd56-efc3-4149-90f6-7eb62780b17a",
+       "n": "Gain",
+       "v": 2.5,
+       "max": 10,
+       "min": 0,
+       "u": "",
+       "step": 0.5
+      },
+      {
+       "id": "4ec36cce-923c-42c5-8456-4a13d85faf92",
+       "n": "Volume",
+       "v": null,
+       "max": 10,
+       "min": 0,
+       "u": "",
+       "step": 0.5
+      },
+      {
+       "id": "5fd95a0c-883e-455a-a4df-812f26219efb",
+       "n": "Treble",
+       "v": 5,
+       "max": 10,
+       "min": 0,
+       "u": "",
+       "step": 0.5
+      },
+      {
+       "id": "e25b42fb-7c7d-4cb6-97f9-feb05b4f2e45",
+       "n": "Middle",
+       "v": 6,
+       "max": 10,
+       "min": 0,
+       "u": "",
+       "step": 0.5
+      },
+      {
+       "id": "347777f7-7e71-4225-8f9e-e531fe6c8bd1",
+       "n": "Bass",
+       "v": 4,
+       "max": 10,
+       "min": 0,
+       "u": "",
+       "step": 0.5
+      },
+      {
+       "id": "208f0345-2d4a-4af9-9e7c-317306fb5305",
+       "n": "Master",
+       "v": null,
+       "max": 10,
+       "min": 0,
+       "u": "",
+       "step": 0.5
+      },
+      {
+       "id": "ddf6d3d6-ce58-4bbf-974d-e94d40ca8efb",
+       "n": "Power Level",
+       "v": "",
+       "max": 1,
+       "min": 0,
+       "u": "texte",
+       "step": 1
+      },
+      {
+       "id": "ae438344-ce85-40eb-8221-19a16c4c0671",
+       "n": "Effets",
+       "v": "",
+       "max": 1,
+       "min": 0,
+       "u": "texte",
+       "step": 1
+      },
+      {
+       "id": "4291b20b-b8d5-443c-a354-2fc2d67eb246",
+       "n": "Bypass",
+       "v": true,
+       "max": 1,
+       "min": 0,
+       "u": "on",
+       "step": 1
+      },
+      {
+       "id": "02e09611-f686-4c20-a5ea-aef476555621",
+       "n": "Réduction de bruit",
+       "v": "",
+       "max": 1,
+       "min": 0,
+       "u": "texte",
+       "step": 1
+      }
+     ],
+     "fx": []
+    }
+   ],
+   "parts": [
+    {
+     "id": "285159eb-510b-41ee-a50e-79b9891033c5",
+     "n": "Riff",
+     "o": {
+      "95e705d0-ac76-488a-ba0e-9dbb2605405b": true
+     },
+     "time": "",
+     "note": ""
+    },
+    {
+     "id": "8b105245-13b3-48a6-88ad-6349e7e83b0b",
+     "n": "Refrain",
+     "o": {
+      "95e705d0-ac76-488a-ba0e-9dbb2605405b": true
+     },
+     "time": "",
+     "note": ""
+    },
+    {
+     "id": "b0f5fc4f-5f0f-4c39-8ade-beab57414bca",
+     "n": "Solo",
+     "o": {
+      "266b9e34-e060-4b06-a1c6-b0a793a06730": true,
+      "95e705d0-ac76-488a-ba0e-9dbb2605405b": true
+     },
+     "time": "",
+     "note": ""
+    }
+   ],
+   "status": "En travail",
+   "date": 95,
+   "cover": 5,
+   "fav": false,
+   "notes": "Ajuster les niveaux à l’oreille. Réverbération facultative."
+  }
+ ],
+ "gear": [
+  {
+   "id": "7611a0e9-e2cc-48c1-8c8e-7f8eb03a61c9",
+   "n": "Strat HSS",
+   "cat": "Guitare",
+   "brand": "Squier",
+   "model": "Classic Vibe ’70s Stratocaster HSS",
+   "type": "Électrique HSS",
+   "f": [
+    {
+     "id": "c9be91f3-67ed-4310-bd30-4af162e6d156",
+     "n": "Position",
+     "v": "4 · Milieu + manche",
+     "max": 1,
+     "min": 0,
+     "u": "choix",
+     "step": 1,
+     "options": [
+      "1 · Chevalet",
+      "2 · Chevalet + milieu",
+      "3 · Milieu",
+      "4 · Milieu + manche",
+      "5 · Manche"
+     ]
+    },
+    {
+     "id": "d833cde0-706b-4746-9028-c41532f1e1aa",
+     "n": "Volume",
+     "v": 10,
+     "max": 10,
+     "min": 0,
+     "u": "",
+     "step": 1
+    },
+    {
+     "id": "4b605059-7d26-4d9d-aa9d-521f99065a01",
+     "n": "Tone 1",
+     "v": 8,
+     "max": 10,
+     "min": 0,
+     "u": "",
+     "step": 1
+    },
+    {
+     "id": "878982eb-b39c-4f4a-8f91-6bc3ae771136",
+     "n": "Tone 2",
+     "v": 10,
+     "max": 10,
+     "min": 0,
+     "u": "",
+     "step": 1
+    }
+   ],
+   "fx": []
+  },
+  {
+   "id": "d92c9dc2-225d-4b56-a8ba-cce00fc58c6c",
+   "n": "TS9",
+   "cat": "Pédale",
+   "brand": "Ibanez",
+   "model": "TS9",
+   "type": "Overdrive",
+   "f": [
+    {
+     "id": "266b9e34-e060-4b06-a1c6-b0a793a06730",
+     "n": "Actif",
+     "v": false,
+     "max": 1,
+     "min": 0,
+     "u": "on",
+     "step": 1
+    },
+    {
+     "id": "b035546e-3823-4f2e-8d8c-8d7cd0a837be",
+     "n": "Drive",
+     "v": 8.5,
+     "max": 17,
+     "min": 7,
+     "u": "h",
+     "step": 0.5
+    },
+    {
+     "id": "7579d9df-53f3-4de5-af8d-992afa7f7b69",
+     "n": "Tone",
+     "v": 11.5,
+     "max": 17,
+     "min": 7,
+     "u": "h",
+     "step": 0.5
+    },
+    {
+     "id": "e7f39300-9fc8-4667-ab60-4fbb62bba48b",
+     "n": "Level",
+     "v": 12,
+     "max": 17,
+     "min": 7,
+     "u": "h",
+     "step": 0.5
+    }
+   ],
+   "fx": []
+  },
+  {
+   "id": "df75e5b2-a82c-4581-8e92-96d9e6148836",
+   "n": "RAT",
+   "cat": "Pédale",
+   "brand": "Pro Co",
+   "model": "RAT 2",
+   "type": "Distorsion",
+   "f": [
+    {
+     "id": "95e705d0-ac76-488a-ba0e-9dbb2605405b",
+     "n": "Actif",
+     "v": false,
+     "max": 1,
+     "min": 0,
+     "u": "on",
+     "step": 1
+    },
+    {
+     "id": "aec5b60e-7d0f-4e21-9c60-015cd862a28e",
+     "n": "Distortion",
+     "v": 11,
+     "max": 17,
+     "min": 7,
+     "u": "h",
+     "step": 0.5
+    },
+    {
+     "id": "dc672768-1f92-4b1d-af95-b3de3e40dcc7",
+     "n": "Filter",
+     "v": 12.5,
+     "max": 17,
+     "min": 7,
+     "u": "h",
+     "step": 0.5
+    },
+    {
+     "id": "c336ed08-3991-4ceb-8829-31d42c9492e7",
+     "n": "Volume",
+     "v": 13,
+     "max": 17,
+     "min": 7,
+     "u": "h",
+     "step": 0.5
+    }
+   ],
+   "fx": []
+  },
+  {
+   "id": "83b8b393-d06b-47ae-8824-67a05c8f0fc3",
+   "n": "Zoom",
+   "cat": "Multi-effets",
+   "brand": "Zoom",
+   "model": "MS-70CDR+",
+   "type": "Multi-effets",
+   "f": [
+    {
+     "id": "4ac2c91b-4f16-40fc-b8b3-c72633c4c43b",
+     "n": "Actif",
+     "v": true,
+     "max": 1,
+     "min": 0,
+     "u": "on",
+     "step": 1
+    },
+    {
+     "id": "414c1d57-70ba-4344-a1e7-995fa16c1a44",
+     "n": "Patch",
+     "v": "",
+     "max": 1,
+     "min": 0,
+     "u": "texte",
+     "step": 1
+    },
+    {
+     "id": "f17d2855-265b-4303-97f7-7ad39941aa2d",
+     "n": "Numéro",
+     "v": "",
+     "max": 1,
+     "min": 0,
+     "u": "texte",
+     "step": 1
+    }
+   ],
+   "fx": []
+  },
+  {
+   "id": "ad72a6f1-712f-49bc-a035-f6fc76834aa9",
+   "n": "RC-5",
+   "cat": "Looper",
+   "brand": "Boss",
+   "model": "RC-5",
+   "type": "Looper",
+   "f": [
+    {
+     "id": "c4765fcd-f25f-4268-a574-1486f431c1f4",
+     "n": "Lecture",
+     "v": "Arrêt",
+     "max": 1,
+     "min": 0,
+     "u": "choix",
+     "step": 1,
+     "options": [
+      "Arrêt",
+      "Lecture",
+      "Enregistrement",
+      "Overdub"
+     ]
+    },
+    {
+     "id": "72c7664f-b7e4-42b2-83fc-2cbbb4ed740d",
+     "n": "Mémoire",
+     "v": null,
+     "max": 99,
+     "min": 1,
+     "u": "",
+     "step": 1
+    },
+    {
+     "id": "1723ce61-3e11-45f8-9557-169327e8bf17",
+     "n": "Nom",
+     "v": "",
+     "max": 1,
+     "min": 0,
+     "u": "texte",
+     "step": 1
+    },
+    {
+     "id": "c8205682-7777-4fd9-a8f6-35bdd816a5d8",
+     "n": "Loop Level",
+     "v": null,
+     "max": 200,
+     "min": 0,
+     "u": "",
+     "step": 1
+    },
+    {
+     "id": "2eea64e1-0737-4da9-86b5-acfe0d878e75",
+     "n": "Tempo",
+     "v": null,
+     "max": 300,
+     "min": 40,
+     "u": "BPM",
+     "step": 1
+    },
+    {
+     "id": "534899ee-37c7-426d-aa04-3e26809601ce",
+     "n": "Rythme",
+     "v": "",
+     "max": 1,
+     "min": 0,
+     "u": "texte",
+     "step": 1
+    }
+   ],
+   "fx": []
+  },
+  {
+   "id": "2addd838-4683-498e-b983-0c48b20291ae",
+   "n": "Vox",
+   "cat": "Ampli",
+   "brand": "Vox",
+   "model": "Valvetronix AD30VT",
+   "type": "Modélisation",
+   "f": [
+    {
+     "id": "866216d0-bc5c-4985-8042-e9e1bdc395fd",
+     "n": "Mode",
+     "v": "MANUAL",
+     "max": 1,
+     "min": 0,
+     "u": "choix",
+     "step": 1,
+     "options": [
+      "MANUAL",
+      "PRESET",
+      "CH"
+     ]
+    },
+    {
+     "id": "17457dd2-d04b-416a-9f10-fca5cae92309",
+     "n": "Canal",
+     "v": "",
+     "max": 1,
+     "min": 0,
+     "u": "texte",
+     "step": 1
+    },
+    {
+     "id": "6e270456-2beb-47c1-ba2c-293c508e1eea",
+     "n": "Simulation",
+     "v": "BLACK 2×12",
+     "max": 1,
+     "min": 0,
+     "u": "choix",
+     "step": 1,
+     "options": [
+      "BOUTIQUE CL",
+      "BLACK 2×12",
+      "TWEED 4×10",
+      "AC15",
+      "AC30TB",
+      "UK 70s",
+      "UK 80s",
+      "UK MODERN",
+      "NUMETAL",
+      "US HIGAIN",
+      "BOUTIQUE OD"
+     ]
+    },
+    {
+     "id": "8d60cd56-efc3-4149-90f6-7eb62780b17a",
+     "n": "Gain",
+     "v": 2,
+     "max": 10,
+     "min": 0,
+     "u": "",
+     "step": 1
+    },
+    {
+     "id": "4ec36cce-923c-42c5-8456-4a13d85faf92",
+     "n": "Volume",
+     "v": 5,
+     "max": 10,
+     "min": 0,
+     "u": "",
+     "step": 1
+    },
+    {
+     "id": "5fd95a0c-883e-455a-a4df-812f26219efb",
+     "n": "Treble",
+     "v": 6,
+     "max": 10,
+     "min": 0,
+     "u": "",
+     "step": 1
+    },
+    {
+     "id": "e25b42fb-7c7d-4cb6-97f9-feb05b4f2e45",
+     "n": "Middle",
+     "v": 5,
+     "max": 10,
+     "min": 0,
+     "u": "",
+     "step": 1
+    },
+    {
+     "id": "347777f7-7e71-4225-8f9e-e531fe6c8bd1",
+     "n": "Bass",
+     "v": 4,
+     "max": 10,
+     "min": 0,
+     "u": "",
+     "step": 1
+    },
+    {
+     "id": "208f0345-2d4a-4af9-9e7c-317306fb5305",
+     "n": "Master",
+     "v": 2,
+     "max": 10,
+     "min": 0,
+     "u": "",
+     "step": 1
+    },
+    {
+     "id": "ddf6d3d6-ce58-4bbf-974d-e94d40ca8efb",
+     "n": "Power Level",
+     "v": "",
+     "max": 1,
+     "min": 0,
+     "u": "texte",
+     "step": 1
+    },
+    {
+     "id": "ae438344-ce85-40eb-8221-19a16c4c0671",
+     "n": "Effets",
+     "v": "",
+     "max": 1,
+     "min": 0,
+     "u": "texte",
+     "step": 1
+    },
+    {
+     "id": "4291b20b-b8d5-443c-a354-2fc2d67eb246",
+     "n": "Bypass",
+     "v": true,
+     "max": 1,
+     "min": 0,
+     "u": "on",
+     "step": 1
+    },
+    {
+     "id": "02e09611-f686-4c20-a5ea-aef476555621",
+     "n": "Réduction de bruit",
+     "v": "",
+     "max": 1,
+     "min": 0,
+     "u": "texte",
+     "step": 1
+    }
+   ],
+   "fx": []
+  }
+ ],
+ "list": [],
+ "saved": null
+}

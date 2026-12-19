@@ -1,0 +1,92 @@
+/* =========================================================================
+   ToneBook — jetons de design (couleurs, typo, espacements)
+   Thème clair « Papier » et thème sombre « Salle de répète ».
+   Règle : le vermillon (--accent) signale ce qui CHANGE ; le teal (--info) une SOURCE.
+   ========================================================================= */
+
+@font-face { font-family: 'Fraunces'; src: url(../assets/fonts/Fraunces_700Bold.ttf) format('truetype'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url(../assets/fonts/DMSans_400Regular.ttf) format('truetype'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url(../assets/fonts/DMSans_700Bold.ttf) format('truetype'); font-weight: 700; font-display: swap; }
+
+:root {
+  --font-display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --font-ui: 'DM Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+
+  --r-sm: 9px; --r-md: 14px; --r-lg: 20px; --r-xl: 26px;
+  --tap: 46px;
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --tabbar-h: 64px;
+
+  /* types de parties */
+  --k-intro: #8C7AA9; --k-verse: #2F6E68; --k-pre: #4E86B5; --k-chorus: #C2462A;
+  --k-bridge: #7A8B3A; --k-solo: #D69A2D; --k-outro: #6E6357; --k-custom: #9C6B8E;
+
+  /* familles d'effets Zoom (cf. couleurs de la bibliothèque de la pédale) */
+  --fam-0: #3F86B8; --fam-1: #2E9B6B; --fam-2: #8A63C7; --fam-3: #D2A42B; --fam-4: #C8553A; --fam-5: #B04C7E;
+}
+
+/* ---------- Thème clair « Papier » ---------- */
+:root, [data-theme='light'] {
+  color-scheme: light;
+  --bg: #F2EADB;
+  --surface: #FBF6EC;
+  --raised: #FFFDF8;
+  --sunk: #E9DFCC;
+  --ink: #1E1A16;
+  --ink-2: #3B342C;
+  --muted: #6E6357;
+  --line: #E0D5C2;
+  --line-2: #CFC2AB;
+  --accent: #C2462A;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #F6DDD3;
+  --info: #2F6E68;
+  --warn: #A86A12;
+  --warn-soft: #F5E6C8;
+  --ok: #2E7D4F;
+  --led-on: #2DBE5B;
+  --led-off: #BFB3A0;
+  --shadow: 0 1px 0 #fff8 inset, 0 1px 2px #3b2a1a14, 0 6px 18px #3b2a1a10;
+  --cover-shadow: 0 4px 12px #0004;
+  --knob-face: #FFFDF8; --knob-edge: #CDBFA6; --knob-ptr: #1E1A16; --knob-tick: #8B7E6D;
+}
+
+/* ---------- Thème sombre « Salle de répète » : lumière chaude, peu de bleu ---------- */
+[data-theme='dark'], .theme-dark {
+  color-scheme: dark;
+  --bg: #14110E;
+  --surface: #1E1915;
+  --raised: #28211B;
+  --sunk: #2C251F;
+  --ink: #F4EADA;
+  --ink-2: #DCCFBB;
+  --muted: #A89A87;
+  --line: #3A3129;
+  --line-2: #4C4137;
+  --accent: #FF7A4D;
+  --accent-ink: #1A120C;
+  --accent-soft: #4A2518;
+  --info: #6CC2B6;
+  --warn: #F0B44A;
+  --warn-soft: #3D2F15;
+  --ok: #6BD38B;
+  --led-on: #6BF08F;
+  --led-off: #4A4038;
+  --shadow: 0 1px 0 #ffffff08 inset, 0 2px 10px #0006;
+  --cover-shadow: 0 4px 14px #000a;
+  --knob-face: #3A322A; --knob-edge: #191512; --knob-ptr: #F4EADA; --knob-tick: #8F8171;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-theme='auto'] {
+    color-scheme: dark;
+    --bg: #14110E; --surface: #1E1915; --raised: #28211B; --sunk: #2C251F;
+    --ink: #F4EADA; --ink-2: #DCCFBB; --muted: #A89A87; --line: #3A3129; --line-2: #4C4137;
+    --accent: #FF7A4D; --accent-ink: #1A120C; --accent-soft: #4A2518;
+    --info: #6CC2B6; --warn: #F0B44A; --warn-soft: #3D2F15; --ok: #6BD38B;
+    --led-on: #6BF08F; --led-off: #4A4038;
+    --shadow: 0 1px 0 #ffffff08 inset, 0 2px 10px #0006; --cover-shadow: 0 4px 14px #000a;
+    --knob-face: #3A322A; --knob-edge: #191512; --knob-ptr: #F4EADA; --knob-tick: #8F8171;
+  }
+}

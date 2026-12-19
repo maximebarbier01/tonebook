@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ToneBook v2 · Aperçu iPhone 15</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;gap:32px;align-items:center;justify-content:center;flex-wrap:wrap;background:#1c1915;font:15px system-ui;color:#e9e1d3;padding:24px;box-sizing:border-box}
+  .phone{width:393px;height:852px;border-radius:56px;padding:12px;background:#0b0b0b;box-shadow:0 0 0 2px #3a352e,0 30px 80px #0008}
+  iframe{width:393px;height:852px;border:0;border-radius:44px;background:#F2EADB;display:block}
+  .side{max-width:300px;line-height:1.5}
+  a{color:#ff8a5c}
+</style></head>
+<body>
+  <div class="phone"><iframe src="../app/index.html" title="ToneBook" id="f"></iframe></div>
+  <div class="side">
+    <h1 style="font-family:Georgia,serif">ToneBook v2</h1>
+    <p>Aperçu à la taille d’un iPhone 15 (393 × 852). L’app est entièrement interactive ; les données sont enregistrées dans ce navigateur.</p>
+    <p>Raccourcis : <a href="#" data-h="#/">Morceaux</a> · <a href="#" data-h="#/setlists">Setlists</a> · <a href="#" data-h="#/gear">Matériel</a> · <a href="#" data-h="#/learn">Apprendre</a> · <a href="#" data-h="#/settings">Réglages</a></p>
+    <p>Sur le téléphone : ouvrir l’adresse GitHub Pages dans Safari → Partager → Sur l’écran d’accueil.</p>
+  </div>
+  <script>
+    document.querySelectorAll('[data-h]').forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById('f').contentWindow.location.hash=a.dataset.h;});
+  </script>
+</body></html>

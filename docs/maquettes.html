@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ToneBook v2 · Maquettes</title>
+<style>
+@font-face{font-family:Fraunces;src:url(../app/assets/fonts/Fraunces_700Bold.ttf);font-weight:700}
+@font-face{font-family:DM;src:url(../app/assets/fonts/DMSans_400Regular.ttf)}
+@font-face{font-family:DM;src:url(../app/assets/fonts/DMSans_700Bold.ttf);font-weight:700}
+:root{--display:Fraunces,"Iowan Old Style",Georgia,serif;--ui:DM,-apple-system,system-ui,sans-serif}
+.light{--bg:#F2EADB;--surface:#FBF6EC;--raised:#FFFDF8;--ink:#1E1A16;--muted:#6E6357;--line:#E0D5C2;--accent:#C2462A;--accent-ink:#fff;--mustard:#D69A2D;--teal:#2F6E68;--led-on:#2DBE5B;--led-off:#B9AE9C;--chip:#E9DFCC}
+.dark{--bg:#14110E;--surface:#1E1915;--raised:#28211B;--ink:#F4EADA;--muted:#A89A87;--line:#3A3129;--accent:#FF7A4D;--accent-ink:#1A120C;--mustard:#F0B44A;--teal:#5FB3A8;--led-on:#6BF08F;--led-off:#4A4038;--chip:#2C251F}
+*{box-sizing:border-box}
+body{margin:0;background:#CFC6B6;font-family:var(--ui);color:#1E1A16;padding:32px}
+h1.page{font:700 34px var(--display);letter-spacing:-.02em;margin:0 0 6px}
+p.lead{margin:0 0 28px;max-width:860px;line-height:1.5}
+.board{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+.cap{font:700 12px var(--ui);letter-spacing:.14em;text-transform:uppercase;margin:0 0 10px;color:#3B342C}
+.phone{width:390px;height:844px;border-radius:52px;background:var(--bg);color:var(--ink);overflow:hidden;position:relative;box-shadow:0 0 0 10px #111,0 30px 60px #0005;display:flex;flex-direction:column}
+.status{height:54px;flex:none;display:flex;justify-content:space-between;align-items:flex-end;padding:0 32px 8px;font:700 15px var(--ui)}
+.scroll{flex:1;overflow:hidden;padding:4px 18px 120px}
+.tabbar{position:absolute;bottom:0;left:0;right:0;height:86px;background:var(--surface);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 6px 0}
+.tab{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--muted);width:68px}
+.tab svg{width:24px;height:24px}
+.tab.on{color:var(--accent)}
+svg{flex:none}
+.row{display:flex;align-items:center;gap:10px}.spread{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{display:flex;gap:8px;align-items:center;font:700 26px var(--display);letter-spacing:-.03em}
+.logo svg{width:30px;height:30px}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block}
+.label{font:700 11px var(--ui);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.search{margin:14px 0 10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;height:46px;display:flex;align-items:center;gap:10px;padding:0 14px;color:var(--muted)}
+.chips{display:flex;gap:8px;overflow:hidden;margin-bottom:14px}
+.chip{white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hero{background:#1E1A16;color:#F4EADA;border-radius:22px;padding:16px;display:flex;gap:16px;align-items:center;margin-bottom:16px;position:relative;overflow:hidden}
+.sleeve{width:96px;height:96px;flex:none;position:relative}
+.sleeve .rec{position:absolute;right:-18px;top:6px;width:84px;height:84px;border-radius:50%;background:repeating-radial-gradient(circle,#111 0 1px,#2b2b2b 1px 2px);box-shadow:inset 0 0 0 26px #0000,0 0 0 1px #000}
+.sleeve .rec:after{content:"";position:absolute;inset:30px;border-radius:50%;background:var(--accent)}
+.sleeve .cov{position:absolute;inset:0;border-radius:4px;overflow:hidden;box-shadow:0 6px 14px #0007}
+.hero h2{font:700 24px/1.05 var(--display);margin:4px 0 2px;letter-spacing:-.02em}
+.hero small{color:#CDBFAA}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;height:46px;padding:0 16px;font-weight:700;font-size:15px;border:0}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.list{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:0 12px}
+.song{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.song:last-child{border:0}
+.song .cov{width:52px;height:52px;border-radius:6px;overflow:hidden;flex:none;box-shadow:0 2px 6px #0003}
+.song b{font-size:16px;display:block}.song small{color:var(--muted);font-size:13px}
+.play{width:42px;height:42px;border-radius:50%;background:var(--chip);display:grid;place-items:center;margin-left:auto;color:var(--ink)}
+.status-tag{font-size:11px;font-weight:700;padding:3px 7px;border-radius:6px;background:var(--chip);color:var(--muted)}
+/* fiche */
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.icon-btn{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;border:1px solid var(--line);background:var(--surface)}
+.title{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+.title .cov{width:64px;height:64px;border-radius:6px;overflow:hidden;box-shadow:0 4px 10px #0004}
+.title h1{font:700 30px/1 var(--display);margin:0;letter-spacing:-.03em}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
+.meta span{font-size:12px;font-weight:700;padding:4px 8px;border-radius:7px;background:var(--chip);color:var(--muted)}
+.seg{display:flex;background:var(--chip);border-radius:12px;padding:3px;gap:3px}
+.seg div{flex:1;text-align:center;padding:8px 6px;border-radius:9px;font-size:13px;font-weight:700;color:var(--muted)}
+.seg .on{background:var(--raised);color:var(--ink);box-shadow:0 1px 3px #0002}
+.rail{display:flex;gap:6px;margin:12px 0;overflow:hidden}
+.part{flex:none;border-radius:12px;padding:7px 10px 8px;border:1px solid var(--line);background:var(--surface);min-width:66px}
+.part i{display:block;height:4px;border-radius:2px;margin-bottom:6px}
+.part b{font-size:13px;display:block}.part small{font-size:11px;color:var(--muted)}
+.part.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.k-intro{background:#8C7AA9}.k-verse{background:#2F6E68}.k-chorus{background:#C2462A}.k-solo{background:#D69A2D}.k-out{background:#6E6357}.k-base{background:var(--ink)}
+.chain{display:flex;align-items:center;gap:0;margin:4px 0 14px}
+.node{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;font-weight:700;color:var(--muted);width:52px}
+.node .box{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;position:relative;color:#fff;font-size:10px}
+.node .led{position:absolute;top:-3px;right:-3px;width:9px;height:9px;border-radius:50%;border:2px solid var(--bg)}
+.wire{flex:1;height:2px;background:var(--line);margin-bottom:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.card h3{margin:0;font:700 17px var(--display)}
+.knobs{display:flex;justify-content:space-around;margin-top:8px}
+.kn{display:flex;flex-direction:column;align-items:center;gap:2px;position:relative}
+.kn .v{font-weight:700;font-size:14px}.kn .n{font:700 10px var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.kn .mod{position:absolute;top:2px;right:4px;width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--surface)}
+.pedal{border-radius:16px;padding:12px 12px 14px;margin-bottom:12px;position:relative;color:#fff;box-shadow:inset 0 1px 0 #fff3,0 3px 0 #0002}
+.pedal .brand{font:700 10px var(--ui);letter-spacing:.2em;text-transform:uppercase;opacity:.8}
+.pedal .name{font:700 22px var(--display);letter-spacing:-.01em}
+.pedal .kn .n{color:#fffc}.pedal .kn .v{color:#fff}
+.pedal .foot{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.ledbig{width:14px;height:14px;border-radius:50%;box-shadow:0 0 0 3px #0003}
+.ledbig.on{background:#FF3B2F;box-shadow:0 0 12px 3px #ff3b2f99,0 0 0 3px #0003}
+.switch{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#eee,#888 60%,#555);box-shadow:0 3px 0 #0004}
+.ts9{background:linear-gradient(#3C9A55,#2F8146)}
+.rat{background:linear-gradient(#2A2A2A,#141414)}
+.rat .name{font-family:var(--ui);font-weight:700;letter-spacing:.12em;font-size:24px}
+.amp{border-radius:16px;overflow:hidden;margin-bottom:12px;border:1px solid var(--line)}
+.amp .panel{background:linear-gradient(#D9D6CF,#B9B5AC);padding:10px 10px 12px;color:#1A1A1A}
+.amp .panel .kn .n{color:#333}.amp .panel .kn .v{color:#111}
+.amp .tolex{background:repeating-linear-gradient(45deg,#1b1b1b 0 3px,#242424 3px 6px);color:#E8D9B5;padding:8px 12px;display:flex;justify-content:space-between;font:700 12px var(--ui);letter-spacing:.2em}
+.sel{display:flex;gap:10px;align-items:center}
+.diag{width:84px;height:120px;flex:none}
+.ways{display:flex;flex-direction:column;gap:4px;flex:1}
+.way{display:flex;gap:8px;align-items:center;font-size:13px;padding:5px 8px;border-radius:8px}
+.way.on{background:var(--ink);color:var(--bg);font-weight:700}
+.way i{width:18px;height:18px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:700}
+.chg{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.chg:last-child{border:0}
+.chg .ic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;flex:none;color:#fff;font-weight:700;font-size:12px}
+.chg b{display:block;font-size:16px}.chg small{color:var(--muted)}
+.from{text-decoration:line-through;color:var(--muted);font-weight:400}
+.arrow{color:var(--accent);font-weight:700}
+.sourcetag{display:inline-flex;gap:6px;align-items:center;font-size:11px;font-weight:700;color:var(--teal);border:1px solid currentColor;border-radius:999px;padding:3px 8px}
+/* live */
+.live .scroll{padding:0 18px 160px}
+.live-top{display:flex;justify-content:space-between;align-items:center;margin:4px 0 6px}
+.live .count{font:700 13px var(--ui);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.live h1{font:700 64px/0.95 var(--display);letter-spacing:-.04em;margin:6px 0 4px}
+.live .bar{display:flex;gap:4px;margin:10px 0 18px}.live .bar i{flex:1;height:6px;border-radius:3px;background:var(--line)}.live .bar i.done{background:var(--muted)}.live .bar i.cur{background:var(--accent)}
+.act{display:flex;gap:14px;align-items:center;background:var(--raised);border-radius:18px;padding:16px;margin-bottom:10px;border-left:6px solid var(--accent)}
+.act .verb{font:700 13px var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.act b{display:block;font-size:26px;line-height:1.1}
+.act.off{border-left-color:var(--muted)}.act.off .verb{color:var(--muted)}
+.leds{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}
+.ledtile{border-radius:14px;padding:10px 6px;text-align:center;background:var(--surface);border:1px solid var(--line);font-weight:700;font-size:14px}
+.ledtile i{display:block;width:16px;height:16px;border-radius:50%;margin:0 auto 6px;background:var(--led-off)}
+.ledtile.on{border-color:var(--led-on)}.ledtile.on i{background:var(--led-on);box-shadow:0 0 14px 2px var(--led-on)}
+.next{border:1px dashed var(--line);border-radius:18px;padding:14px;color:var(--muted)}
+.next b{color:var(--ink);font-size:18px}
+.livefoot{position:absolute;left:0;right:0;bottom:0;padding:12px 14px 34px;display:grid;grid-template-columns:1fr 2fr;gap:10px;background:linear-gradient(transparent,var(--bg) 25%)}
+.livefoot .btn{height:76px;border-radius:20px;font-size:20px}
+.lock{display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:700;color:var(--mustard);border:1px solid currentColor;border-radius:999px;padding:5px 10px}
+.notes{max-width:1700px;margin-top:34px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.notes div{background:#F7F1E6;border-radius:14px;padding:16px;line-height:1.5;font-size:14px}
+.notes b{font-family:var(--display);font-size:17px}
+</style>
+</head>
+<body>
+<h1 class="page">ToneBook v2 · Proposition visuelle</h1>
+<p class="lead">Direction « studio analogique » : papier crème et encre chaude le jour, salle de répète tamisée la nuit. Les titres en Fraunces rappellent les pochettes des années 70. Les étiquettes en petites capitales espacées imitent la sérigraphie des façades. Chaque appareil garde sa couleur réelle. Le vermillon est réservé à une seule chose : <b>ce qui change</b>.</p>
+
+<div class="board">
+ <!-- 1. Répertoire -->
+ <div><p class="cap">1 · Répertoire — clair</p>
+ <div class="phone light">
+  <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+  <div class="scroll">
+   <div class="spread"><div class="logo"><span data-logo></span>ToneBook</div><span class="pill"><span class="dot" style="background:var(--teal)"></span>Maison · Vox</span></div>
+   <div class="search">⌕ <span>Titre, artiste, son…</span></div>
+   <div class="chips"><span class="chip on">Tous · 8</span><span class="chip">★ Favoris</span><span class="chip">À apprendre</span><span class="chip">En travail</span><span class="chip">Prêts</span></div>
+   <div class="hero">
+    <div class="sleeve"><div class="rec"></div><div class="cov" data-cover="0"></div></div>
+    <div style="flex:1;min-width:0"><span class="label" style="color:#E6A98F">Reprendre</span><h2>Selfless</h2><small>The Strokes · 6 parties</small><div style="margin-top:10px"><span class="btn primary" style="height:40px">▶ Live</span></div></div>
+   </div>
+   <div class="spread" style="margin-bottom:8px"><span class="label">Morceaux</span><span class="label">Récents ▾</span></div>
+   <div class="list">
+    <div class="song"><div class="cov" data-cover="1"></div><div><b>Mad Sounds</b><small>Arctic Monkeys</small></div><div class="play">▶</div></div>
+    <div class="song"><div class="cov" data-cover="7"></div><div><b>Heaven Knows I'm Miserable Now</b><small>The Smiths · <span class="status-tag">À apprendre</span></small></div><div class="play">▶</div></div>
+    <div class="song"><div class="cov" data-cover="2"></div><div><b>The Importance of Being Idle</b><small>Oasis</small></div><div class="play">▶</div></div>
+    <div class="song"><div class="cov" data-cover="4"></div><div><b>Jacqueline</b><small>Franz Ferdinand</small></div><div class="play">▶</div></div>
+    <div class="song"><div class="cov" data-cover="5"></div><div><b>Holiday</b><small>Green Day</small></div><div class="play">▶</div></div>
+   </div>
+  </div>
+  <div class="tabbar" data-tabs="0"></div>
+ </div></div>
+
+ <!-- 2. Fiche réglages -->
+ <div><p class="cap">2 · Fiche chanson — Réglages du Solo</p>
+ <div class="phone light">
+  <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+  <div class="scroll">
+   <div class="top"><span class="icon-btn">‹</span><div class="row"><span class="btn primary" style="height:42px">▶ Live</span><span class="icon-btn">•••</span></div></div>
+   <div class="title"><div class="cov" data-cover="0"></div><div><h1>Selfless</h1><span style="color:var(--muted)">The Strokes</span></div></div>
+   <div class="seg"><div class="on">🏠 Maison · Vox</div><div>🎸 Répète · Roland</div></div>
+   <div class="rail">
+    <div class="part"><i class="k-base"></i><b>Base</b><small>commun</small></div>
+    <div class="part"><i class="k-intro"></i><b>Intro</b><small>= base</small></div>
+    <div class="part"><i class="k-verse"></i><b>Couplet</b><small>= base</small></div>
+    <div class="part"><i class="k-chorus"></i><b>Refrain</b><small>1 écart</small></div>
+    <div class="part on"><i class="k-solo"></i><b>Solo</b><small style="color:var(--accent)">● 3 écarts</small></div>
+   </div>
+   <div class="seg" style="margin-bottom:12px"><div class="on">Réglages</div><div>Changements</div></div>
+   <div class="chain" data-chain></div>
+   <div class="card">
+    <div class="spread"><div><span class="label">Squier CV '70s HSS</span><h3>Strat HSS</h3></div><span class="sourcetag">● Mon réglage</span></div>
+    <div class="sel" style="margin-top:8px"><svg class="diag" data-strat="1"></svg>
+     <div class="ways"><div class="way on"><i>1</i>Chevalet · humbucker <span class="dot" style="margin-left:auto"></span></div><div class="way"><i>2</i>Chevalet + milieu</div><div class="way"><i>3</i>Milieu</div><div class="way"><i>4</i>Milieu + manche</div><div class="way"><i>5</i>Manche</div></div></div>
+    <div class="knobs"><span data-knob='{"n":"Volume","v":10,"max":10,"mod":1}'></span><span data-knob='{"n":"Tone 1","v":8,"max":10}'></span><span data-knob='{"n":"Tone 2","v":10,"max":10}'></span></div>
+   </div>
+   <div class="pedal rat">
+    <div class="spread"><div><div class="brand">Pro Co</div><div class="name">RAT</div></div><span class="ledbig on"></span></div>
+    <div class="knobs"><span data-knob='{"n":"Distortion","v":11,"u":"h","skin":"dark"}'></span><span data-knob='{"n":"Filter","v":12.5,"u":"h","skin":"dark"}'></span><span data-knob='{"n":"Volume","v":13,"u":"h","skin":"dark"}'></span></div>
+   </div>
+  </div>
+  <div class="tabbar" data-tabs="0"></div>
+ </div></div>
+
+ <!-- 3. Changements -->
+ <div><p class="cap">3 · Fiche chanson — vue Changements</p>
+ <div class="phone light">
+  <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+  <div class="scroll">
+   <div class="top"><span class="icon-btn">‹</span><div class="row"><span class="btn primary" style="height:42px">▶ Live</span><span class="icon-btn">•••</span></div></div>
+   <div class="title"><div class="cov" data-cover="0"></div><div><h1>Selfless</h1><span style="color:var(--muted)">The Strokes</span></div></div>
+   <div class="seg" style="margin-bottom:12px"><div>Réglages</div><div class="on">Changements</div></div>
+   <div class="card" style="padding:12px 14px">
+    <div class="spread"><span class="label">Comparer</span></div>
+    <div class="row" style="margin-top:8px"><span class="pill"><i class="dot" style="background:#C2462A"></i>Refrain</span><span class="arrow">→</span><span class="pill"><i class="dot" style="background:#D69A2D"></i>Solo</span><span style="margin-left:auto;color:var(--muted);font-size:13px">3 actions</span></div>
+   </div>
+   <div class="card">
+    <div class="chg"><div class="ic" style="background:#1A1A1A">RAT</div><div><b>Allumer la RAT</b><small>Distortion 11 h · Filter 12 h 30 · Volume 13 h</small></div></div>
+    <div class="chg"><div class="ic" style="background:var(--ink);color:var(--bg)">⇄</div><div><b>Micro <span class="from">4 · Milieu + manche</span> <span class="arrow">→</span> 1 · Chevalet</b><small>Strat HSS · sélecteur</small></div></div>
+    <div class="chg"><div class="ic" style="background:var(--mustard)">◐</div><div><b>Volume guitare <span class="from">8</span> <span class="arrow">→</span> 10</b><small>Strat HSS</small></div></div>
+   </div>
+   <p class="label" style="margin:16px 4px 8px">Inchangé</p>
+   <div class="card" style="color:var(--muted);font-size:14px;line-height:1.6">TS9 allumée · Zoom « SELF A » (Detune, Analog Delay, Plate) · Vox BLACK 2×12, Gain 2 · RC-5 à l'arrêt</div>
+   <div class="amp">
+    <div class="tolex"><span>VOX</span><span>AD30VT · BLACK 2×12</span></div>
+    <div class="panel"><div class="knobs"><span data-knob='{"n":"Gain","v":2,"max":10,"skin":"chrome","s":46}'></span><span data-knob='{"n":"Treble","v":6,"max":10,"skin":"chrome","s":46}'></span><span data-knob='{"n":"Middle","v":5,"max":10,"skin":"chrome","s":46}'></span><span data-knob='{"n":"Bass","v":4,"max":10,"skin":"chrome","s":46}'></span><span data-knob='{"n":"Master","v":2,"max":10,"skin":"chrome","s":46}'></span></div></div>
+   </div>
+  </div>
+  <div class="tabbar" data-tabs="0"></div>
+ </div></div>
+
+ <!-- 4. Live -->
+ <div><p class="cap">4 · Live — sombre « salle de répète »</p>
+ <div class="phone dark live">
+  <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+  <div class="scroll">
+   <div class="live-top"><span class="count">Selfless · 2/5 setlist</span><span class="lock">🔒 Verrouillé</span></div>
+   <span class="count">Partie 4 / 6 · 2:10</span>
+   <h1>Solo</h1>
+   <div class="bar"><i class="done"></i><i class="done"></i><i class="done"></i><i class="cur"></i><i></i><i></i></div>
+   <div class="act"><div><span class="verb">Allumer</span><b>RAT</b></div></div>
+   <div class="act"><div><span class="verb">Micro</span><b>1 · Chevalet</b></div></div>
+   <div class="act"><div><span class="verb">Volume guitare</span><b>10</b></div></div>
+   <div class="leds"><div class="ledtile on"><i></i>TS9</div><div class="ledtile on"><i></i>RAT</div><div class="ledtile on"><i></i>Zoom</div><div class="ledtile"><i></i>RC-5</div></div>
+   <div class="next"><span class="count">Ensuite · Retour au refrain</span><br><b>Éteindre RAT · Micro → 4</b></div>
+  </div>
+  <div class="livefoot"><span class="btn ghost" style="background:var(--surface)">‹</span><span class="btn primary">Suivant ›</span></div>
+ </div></div>
+
+ <!-- 5. Fiche sombre -->
+ <div><p class="cap">5 · Fiche — sombre, Roland en répète</p>
+ <div class="phone dark">
+  <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+  <div class="scroll">
+   <div class="top"><span class="icon-btn">‹</span><div class="row"><span class="btn primary" style="height:42px">▶ Live</span><span class="icon-btn">•••</span></div></div>
+   <div class="title"><div class="cov" data-cover="8"></div><div><h1>Somewhere Else</h1><span style="color:var(--muted)">Razorlight</span></div></div>
+   <div class="seg"><div>🏠 Maison · Vox</div><div class="on">🎸 Répète · Roland</div></div>
+   <div class="rail">
+    <div class="part"><i class="k-base"></i><b>Base</b><small>commun</small></div>
+    <div class="part"><i class="k-intro"></i><b>Intro</b><small>2 écarts</small></div>
+    <div class="part on"><i class="k-chorus"></i><b>Refrain</b><small style="color:var(--accent)">● 3 écarts</small></div>
+    <div class="part"><i class="k-verse"></i><b>Relance</b><small>2 écarts</small></div>
+   </div>
+   <div class="pedal ts9">
+    <div class="spread"><div><div class="brand">Ibanez · Tube Screamer</div><div class="name">TS9</div></div><span class="ledbig on"></span></div>
+    <div class="knobs"><span data-knob='{"n":"Drive","v":9,"u":"h","skin":"cream"}'></span><span data-knob='{"n":"Tone","v":11.5,"u":"h","skin":"cream"}'></span><span data-knob='{"n":"Level","v":12.5,"u":"h","skin":"cream"}'></span></div>
+   </div>
+   <div class="amp" style="border-color:#333">
+    <div class="tolex"><span>ROLAND</span><span>CUBE-40GX · LEAD</span></div>
+    <div class="panel" style="background:linear-gradient(#2a2a2a,#1c1c1c);color:#eee"><div class="knobs"><span data-knob='{"n":"Gain","v":2,"max":10,"skin":"dark","s":46}'></span><span data-knob='{"n":"Bass","v":4,"max":10,"skin":"dark","s":46}'></span><span data-knob='{"n":"Middle","v":6,"max":10,"skin":"dark","s":46}'></span><span data-knob='{"n":"Treble","v":5,"max":10,"skin":"dark","s":46}'></span><span data-knob='{"n":"Master","v":1,"max":10,"skin":"dark","s":46}'></span></div></div>
+   </div>
+   <div class="card"><span class="label">Indication de jeu</span><p style="margin:6px 0 0;line-height:1.45">Active la TS9 et ouvre les accords. Garde le micro milieu.</p></div>
+  </div>
+  <div class="tabbar" data-tabs="0"></div>
+ </div></div>
+</div>
+
+<div class="notes">
+ <div><b>Une couleur = un sens</b><br>Vermillon : ce qui change ou diffère de la base. Teal : la source d'une information. Couleurs réelles pour le matériel (TS9 verte, RAT noire, Vox chromé, Roland noir).</div>
+ <div><b>Héritage lisible</b><br>Une valeur héritée reste sobre. Une valeur modifiée porte une pastille vermillon. Chaque partie affiche son nombre d'écarts dans la frise.</div>
+ <div><b>Potards</b><br>Glisser vers le haut ou le bas pour tourner, toucher pour une saisie exacte. Pédales lues en heures (« 12 h 30 »), amplis sur 10. Cible tactile de 72 px.</div>
+ <div><b>Live</b><br>Lisible à 1,5 m : nom de la partie en 64 pt, trois actions maximum en 26 pt, LED des pédales, aperçu de la suite. Verrou contre les modifications, glissement de doigt pour changer de partie.</div>
+</div>
+
+<script>
+// Rendu des éléments graphiques de la maquette (même code que l'app)
+const logo='<svg viewBox="0 0 24 24"><path fill="#C2462A" d="M12 23C8 23-1 8 2 4Q4 0 12 1Q22 1 22 6C22 11 16 23 12 23"/><path stroke="#fff" stroke-width="1.8" stroke-linecap="round" d="M6 10v1m3-4v7m3-9v11m3-9v6m3-4v1"/></svg>'
+document.querySelectorAll('[data-logo]').forEach(e=>e.innerHTML=logo)
+const pal=[['#18344e','#f56636','#ffe4a3'],['#e6bca9','#243c56','#fbf1d0'],['#214e4a','#f7dda4','#de622e'],['#533d64','#ed9487','#ffe8b3'],['#d9492a','#20272b','#f4e3b8'],['#151f27','#e44942','#f2e7c9'],['#436277','#f9d49b','#f48363'],['#2b3a2f','#e9c46a','#f4efe1'],['#1d1a2f','#ff7a4d','#f2e7c9']]
+function cover(i){const [a,b,c]=pal[i%pal.length];const seq=(n,f)=>Array.from({length:n},(_,j)=>f(j)).join('')
+const art=[`<circle cx="60" cy="40" r="31" fill="${b}"/>`+seq(13,j=>`<path d="M-5 ${42+j*4} Q28 ${18+j*5} 52 ${49+j*4} T110 ${35+j*5}" stroke="${j%3?c:a}" stroke-width="2.6" fill="none"/>`),
+`<circle cx="32" cy="32" r="20" fill="${c}"/>`+seq(6,j=>`<path fill="${j%2?a:b}" d="M0 ${72+j*7} Q48 ${12+j*10} 100 ${24+j*11}V100H0Z"/>`),
+seq(16,j=>`<circle cx="50" cy="50" r="${46-j*2.7}" stroke="${j<9?b:c}" stroke-width="1.6" fill="none"/>`)+`<circle cx="50" cy="50" r="10" fill="${c}"/>`,
+seq(9,j=>`<circle cx="50" cy="50" r="${47-j*4}" stroke="${b}" fill="none"/>`)+`<path fill="${c}" d="M60 4L24 56h24L37 96l40-53H53Z"/>`,
+seq(7,j=>`<path d="M${j*18-18} 0l-30 55 30 45" stroke="${j%2?b:c}" stroke-width="9" fill="none"/>`),
+`<path d="M50 85L12 44Q0 3 50 24Q97 3 87 44Z" fill="${b}"/><path d="M59 12L37 48h16L36 89l31-47H52Z" fill="${c}"/>`,
+seq(10,j=>{const h=Math.abs(Math.sin(j*2)*28);return `<rect x="${6+j*9}" y="${12+h}" height="${76-2*h}" width="5" fill="${j%2?b:c}"/>`}),
+seq(6,j=>`<rect x="${j*17}" y="0" width="9" height="100" fill="${j%2?b:c}"/>`)+`<circle cx="50" cy="50" r="22" fill="${a}"/>`,
+seq(5,j=>`<circle cx="${20+j*15}" cy="${30+j*10}" r="${18-j*2}" fill="${j%2?b:c}"/>`)+`<rect y="78" width="100" height="22" fill="${b}"/>`][i%9]
+return `<svg viewBox="0 0 100 100" width="100%" height="100%"><rect width="100" height="100" fill="${a}"/>${art}</svg>`}
+document.querySelectorAll('[data-cover]').forEach(e=>e.innerHTML=cover(+e.dataset.cover))
+function knob(o){const s=o.s||60,min=o.u==='h'?7:0,max=o.u==='h'?17:o.max,t=(o.v-min)/(max-min),ang=-150+300*t
+const skins={cream:['#F1E6CF','#C9B993','#1E1A16'],dark:['#2E2E2E','#0E0E0E','#F4EADA'],chrome:['#F4F4F2','#9A9A96','#111'],std:['var(--raised)','var(--line)','var(--ink)']}
+const [cap,edge,ptr]=skins[o.skin||'std']
+let ticks='';const n=o.u==='h'?11:11;for(let i=0;i<n;i++){const a=(-150+300*i/(n-1))*Math.PI/180;ticks+=`<line x1="${50+40*Math.sin(a)}" y1="${50-40*Math.cos(a)}" x2="${50+45*Math.sin(a)}" y2="${50-45*Math.cos(a)}" stroke="currentColor" stroke-width="${i%5?1.5:2.5}" opacity=".55"/>`}
+const a0=-150*Math.PI/180,a1=ang*Math.PI/180,large=(ang+150)>180?1:0
+const arc=`<path d="M${50+36*Math.sin(a0)} ${50-36*Math.cos(a0)} A36 36 0 ${large} 1 ${50+36*Math.sin(a1)} ${50-36*Math.cos(a1)}" stroke="${o.mod?'var(--accent)':'currentColor'}" stroke-width="3" fill="none" opacity="${o.mod?1:.35}" stroke-linecap="round"/>`
+const val=o.u==='h'?Math.floor(o.v)+' h'+(o.v%1?' 30':''):o.v
+return `<div class="kn">${o.mod?'<span class="mod"></span>':''}<svg width="${s}" height="${s}" viewBox="0 0 100 100">${ticks}${arc}<circle cx="50" cy="50" r="31" fill="${edge}"/><circle cx="50" cy="50" r="27" fill="${cap}"/><line x1="50" y1="50" x2="50" y2="27" stroke="${ptr}" stroke-width="5" stroke-linecap="round" transform="rotate(${ang} 50 50)"/></svg><span class="v">${val}</span><span class="n">${o.n}</span></div>`}
+document.querySelectorAll('[data-knob]').forEach(e=>e.outerHTML=knob(JSON.parse(e.dataset.knob)))
+const chain=[['Strat','#6E6357',null],['TS9','#2F8146',1],['RAT','#151515',1],['Zoom','#3B3F8F',1],['RC-5','#4A4A4A',0],['Vox','#9A9A96',null]]
+document.querySelectorAll('[data-chain]').forEach(e=>e.innerHTML=chain.map(([n,c,l],i)=>(i?'<span class="wire"></span>':'')+`<span class="node"><span class="box" style="background:${c}">${l===null?'':`<span class="led" style="background:${l?'var(--led-on)':'var(--led-off)'}"></span>`}</span>${n}</span>`).join(''))
+document.querySelectorAll('[data-strat]').forEach(e=>{const p=+e.dataset.strat;const on=[[0,1,0,0],[1,1,0,0],[0,0,1,0],[0,0,1,1],[0,0,0,1]][p-1]
+e.setAttribute('viewBox','0 0 84 120');e.innerHTML=`<path d="M20 4h44q14 0 16 20l-4 80q-2 12-14 12H22q-12 0-14-12L4 24Q6 4 20 4Z" fill="#F4EFE6" stroke="var(--line)"/><rect x="28" y="16" width="28" height="9" rx="4.5" fill="${on[3]?'var(--accent)':'#2a2a2a'}"/><rect x="28" y="46" width="28" height="9" rx="4.5" fill="${on[2]?'var(--accent)':'#2a2a2a'}"/><rect x="26" y="80" width="32" height="7" rx="3" fill="${on[0]?'var(--accent)':'#2a2a2a'}"/><rect x="26" y="89" width="32" height="7" rx="3" fill="${on[0]||on[1]?'var(--accent)':'#2a2a2a'}"/>`})
+const tabs=[['Morceaux','M9 17V5l12-3v12M9 8l12-3'],['Setlists','M3 5h18M3 11h10M3 17h8M16 11v9l6-4.5z'],['Matériel','M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10'],['Apprendre','M4 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-7v15'],['Réglages','M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 2v3M12 19v3M2 12h3M19 12h3']]
+document.querySelectorAll('[data-tabs]').forEach(e=>e.innerHTML=tabs.map(([n,d],i)=>`<span class="tab ${i==+e.dataset.tabs?'on':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="${d}"/></svg>${n}</span>`).join(''))
+</script>
+</body>
+</html>

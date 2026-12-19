@@ -1,0 +1,1364 @@
+                                                                                                               Reference Manual
+
+                            Getting Ready .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .                   2
+                            Panel Descriptions .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .                 2
+                            How the RC-5 Is Organized. .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .                                 3
+                            Connecting the Equipment .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .                                   4
+                            Turning the Power On/Off .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .                                4
+
+                            Creating a Loop Phrase. .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .                                        5
+                            Recording.  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .    5
+                            Record While Listening to the Rhythm Sound.  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .                                                                   6
+                            Sounding a Rhythm. .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .                     6
+                            Setting the Tempo of Rhythm .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .                                    6
+
+                            Saving a Memory.  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .                           7
+                            Saving a Memory (WRITE) .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .                                 7
+                            Erasing Data from a Memory (CLEAR) .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .                                                    7
+
+                            Editing a Memory. .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .                            8
+                            Editing the Settings of a Memory.  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .                                            8
+                            Editing the Rhythm Settings .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .                                    8
+                            MEMORY parameters. .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .                           9
+
+                            Settings for the Entire RC-5 (SETUP).  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 12
+                            SETUP parameters .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 12
+
+                            Connecting a Computer via USB.  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 16
+                            Connecting the RC-5 and Computer .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 16
+                            Backing-Up or Recovering Data .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 16
+
+                            Controlling Devices via MIDI.  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 17
+                            MIDI Settings.  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .        17
+                            Controlling an External MIDI Device from the RC-5. .  .  .  .  .  .  .  .  .  .  .  .  .                                                                     17
+                            Controlling the RC-5 from an External MIDI Device. .  .  .  .  .  .  .  .  .  .  .  .  .                                                                     18
+                            Connecting Two RC-5 Units .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .                                  18
+
+                            Appendix .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .         19
+                            Troubleshooting.  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .               19
+                            Error Message List .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .                 20
+                            Restoring the Factory Default Settings (Factory Reset). .  .  .  .  .  .  .  .                                                                               21
+                            Changing the Battery .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .                        21
+                            Main Specifications .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .                   22
+
+                            IMPORTANT NOTES.  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 23
+
+
+
+
+© 2020 Roland Corporation
+                                                                                                                                                                                              02
+    Getting Ready
+Panel Descriptions
+
+          1                    2
+                                                                           8             12
+
+                                         7                                  9
+    3     4    5      6                                                                                13    14
+
+
+
+                                                          10
+
+
+
+                                                          11
+Name                                Explanation
+                                    Shows various information of the RC-5.
+                                    During recording/playback/overdubbing, the color of the screen changes according to the status.
+                                    Lit blue      No phrase
+1    Display                        Lit red       Recording
+                                    Lit green     Playing
+                                    Lit yellow    Overdubbing
+                                    Lit white     Phrase exists
+
+                                           Turning Selects a memory (01–99) or adjusts the volume of the track (LOOP LEVEL).
+                                    Play screen     Switches between selecting a memory and adjusting the volume of the
+                                           Pressing
+                                                    track (LOOP LEVEL).
+2    [MEMORY/LOOP LEVEL] knob              Turning Selects a parameter or changes a value.
+                              When editing
+                                           Pressing Specifies the parameter to edit. Alternatively, confirms an operation.
+                                    Turn while pressing        Changes a value in larger steps.
+                                    Press to specify the tempo of the rhythm.
+3    RHYTHM [TEMPO] button
+                                    You can also set the tempo by pressing the button at the desired interval (tap tempo).
+                                    The rhythm switches on (lit)/off (unlit)/ready to play rhythm (blink) each time you press the button.
+4    RHYTHM [ON/OFF] button         You can record while listening to a rhythm at the tempo you specify.
+                                    Long press the button (two seconds or longer) to select rhythm settings mode.
+                                    Lets you make settings that affect the entire RC-5 (the function of a footswitch or expression pedal
+5    [SETUP] button
+                                    connected to this unit, and system settings).
+                                    Lets you make settings related to loop playback and recording, rhythm settings, and memory name
+6    [MEMORY] button                settings.
+                                    If the track of the selected memory is already recorded, the button is lit green.
+By pressing the [SETUP] button and [MEMORY] button simultaneously, you can save a memory (write) or erase (clear) memory data.
+                                    Connect these jacks to your amp or monitor speakers.
+                                    If you’re using a mono setup, use only the A (MONO) jack. Even sound that is input in stereo is
+                                    output in mono.
+7    OUTPUT jacks A (MONO), B
+                                    * The OUTPUT A (MONO) jack doubles as the power switch. Power to the unit is turned on when you
+                                      plug into the OUTPUT A (MONO) jack; the power is turned off when the cable is unplugged. When
+                                      you are not using the unit, pull the plug out of the OUTPUT A (MONO) jack.
+                                    Connect a separately sold footswitch or expression pedal to this jack.
+                                    This lets you control a variety of functions: you can use a footswitch to stop recording/playback/
+8    STOP/MEMORY SHIFT jack         overdubbing or to switch memories, and you can use an expression pedal to operate various
+                                    parameters.
+                                    &&“Settings for the Entire RC-5 / CONTROL” (p. 13)
+                                    Connect your guitar/bass or effect unit to these jacks.
+9    INPUT jacks A (MONO), B        * Use the A (MONO) jack and B jack when connecting a stereo-output effects unit. Use only the A
+                                      (MONO) jack if you’re using a mono source.
+
+
+
+2
+                                                                                                                            Getting Ready
+
+Name                                   Explanation
+                                       This pedal switches you between phrase recording, playback, and overdubbing. Press the pedal
+                                       twice in succession to stop playback.
+                                       55Hold down the pedal two seconds or longer during playback or overdubbing to Undo (cancel the
+                                         recording or the last overdubbing). Hold down the switch once again for two seconds or longer to
+                                         Redo (cancel the Undo).
+10 Pedal switch                        55Hold down the pedal two seconds or longer while stopped, the recorded phrase is cleared.
+                                         MEMO
+                                        You can assign other functions to the pedal switch.
+                                       &&“Settings for the Entire RC-5 / CONTROL” (p. 13)
+                                       When this screw is loosened, the pedal will open, allowing you to change the battery.
+11 Thumbscrew
+                                       &&“Changing the Battery” (p. 21)
+                                       Connect an external MIDI device here.
+12 MIDI IN, OUT connectors             To make these connections, use TRS/MIDI connecting cables (sold separately: BMIDI-5-35).
+                                       This lets you control an external MIDI device from this unit via MIDI.
+                                       Accepts connection of an AC Adaptor (PSA series; sold separately). By using an AC Adaptor, you can
+                                       play without being concerned about how much battery power you have left.
+13 DC IN jack                          * Use only the specified AC adaptor (PSA-series).
+                                       * If the AC adaptor is connected while a battery is installed, the power supply is drawn from the AC
+                                         adaptor.
+14 USB port                            You can connect your computer here and use it to back up or recover data.
+
+
+
+
+How the RC-5 Is Organized
+
+                Memory 99
+                                                                           “Recording” versus “Overdubbing”
+                                                                           In this manual, we refer to the act of recording to an empty
+            Memory 01                                                      track for the first time as “recording.”
+                                                                           Any subsequent recordings that are made, which are added on
+             Track
+                                                                           top of the existing recording, we refer to as “overdubbing.”
+             Rhythm
+
+
+                      System                                               Play screen
+                                                                           The screen that appears after you turn
+                                                                           on the power is called the “Play screen.”
+Track
+Record and play back audio from an instrument such as guitar.
+
+Rhythm
+In addition to the track, the RC-5 can also play a “Rhythm.”
+You can record while listening to a rhythm at the tempo you
+specify.
+
+Memory
+The one track, together with the “rhythm” settings, are collectively
+called a “memory.”
+The RC-5 can store up to 99 memories.
+
+System
+Settings that are common to the entire RC-5, such as the display
+contrast adjustment and MIDI settings, are called “system settings.”
+
+
+
+                                                                                                                                          3
+Getting Ready
+
+
+Connecting the Equipment
+             AC adaptor
+
+
+
+
+                                                                                      Footswitch
+
+                                                                                                      Expression pedal
+
+
+
+                                                                            Guitar
+
+
+
+
+                                                                                                    External MIDI device                   Computer
+
+
+      Guitar amplifier
+
+    55 To prevent malfunction and equipment failure, always turn down the volume, and turn off all the units before making any connections.
+    55 Use only the specified expression pedal (FV-500H, FV-500L, EV-30, and Roland EV-5; sold separately). By connecting any other
+       expression pedals, you risk causing malfunction and/or damage to the unit.
+NOTE
+     When connecting an external pedal, you must turn off the power before connecting or disconnecting cables. Failure to observe this precaution
+     will cause malfunctions.
+
+
+Connecting a footswitch
+Connect a footswitch or switches and set their mode/polarity switches by referring to the illustrations below.
+
+
+
+          FS-5U x 2              FS-5U x 1                   FS-6                            FS-7
+
+    Stereo 1/4” phone type    1/4” phone type       Stereo 1/4” phone type           Stereo 1/4” phone type         Mode/Polarity switch
+                                                                                                                    FS-5U
+      1/4” phone type x 2     1/4” phone type       Stereo 1/4” phone type           Stereo 1/4” phone type
+
+                                                                                                                    FS-6
+
+
+       TIP          RING
+
+
+                                                                                                    CTL 2
+                                                                                                                    FS-7
+
+
+      CTL 1        CTL 2          CTL 1              CTL 2          CTL 1                           CTL 1
+
+
+
+
+Turning the Power On/Off
+The OUTPUT A (MONO) jack doubles as the power switch. Power to the unit is turned on when you plug into the OUTPUT A (MONO) jack;
+the power is turned off when the cable is unplugged. When you are not using the unit, pull the plug out of the OUTPUT A (MONO) jack.
+* Before turning the unit on/off, always be sure to turn the volume down. Even with the volume turned down, you might hear some
+  sound when switching the unit on/off. However, this is normal and does not indicate a malfunction.
+
+When powering up:            Turn on the power to your amp last.
+When powering down:          Turn off the power to your amp first.
+
+
+
+4
+    Creating a Loop Phrase
+Recording
+Getting ready to record
+Turn the [MEMORY/LOOP LEVEL] knob to select a memory.
+
+
+
+01 01    Memory                                  Screen Status
+                         Memory name             Blue   Empty track
+                                                 White Track contains data
+Memory number
+
+
+
+
+Basic operation
+
+                    Recording                                  Playback                                          Overdubbing
+                Screen: Lit red                       Screen: Lit green                                 Screen: Lit yellow
+                Record your guitar                    Play back a phrase as a loop.                     Layer your performances while
+                performance.                          Pressing the pedal switches                       the phrase plays as a loop.
+ Press                                   Press                                              Press
+                                                      the unit to overdubbing.                          Pressing the pedal switches the
+                                                                                                        unit to playback.
+
+
+
+
+  Technique for stopping                                                                                              Stop
+  Example: When you want to stop at the end of                                Stop                      Screen: Lit white
+           a measure with a 4/4 time signature                                                          During overdubbing or loop
+                                                           1   2   3    4      1
+  Press the pedal one time at the beginning of he                                                       playback, you can stop by
+  fourth beat, then press it again at the beginning                                                     pressing the pedal twice in
+  of the first beat of the next measure.                                                  Press twice   succession.
+                                                                        1st        2nd                  * Press the pedal twice within one
+                                                                       time        time
+                                                                                                          second.
+
+
+NOTE
+The maximum recording time is approximately 1.5 hours for one track, and approximately 13 hours total for all memories. If you exceed
+the maximum recording time, recording or overdubbing ends at that point, and the unit switches to loop playback.
+
+
+
+
+Undo/Redo
+Hold down the pedal two seconds or longer during playback or overdubbing to Undo (cancel the recording or the last overdubbing).
+Hold down the switch once again for two seconds or longer to Redo (cancel the Undo).
+
+
+
+
+Clear
+Hold down the pedal two seconds or longer while stopped, the recorded phrase is cleared.
+
+
+
+
+                                                                                                                                             5
+Creating a Loop Phrase
+
+
+Record While Listening to the Rhythm Sound
+In addition to the track, the RC-5 can also play a “Rhythm.”
+By recording while you listen to a rhythm at the tempo you’ve specified, you can record at an
+accurate tempo.
+
+
+
+
+Sounding a Rhythm                                                         55 The specified tempo can be saved as a setting in memory.
+                                                                            &&“Saving a Memory (WRITE)” (p. 7)
+
+1.	 Press the RHYTHM [ON/OFF] button.                                     55 You can specify the volume and type of rhythm, and how the
+    The rhythm switches on (lit)/off (unlit)/ready to play rhythm            rhythm plays.
+    (blink) each time you press the button.                                 &&“Editing the Rhythm Settings” (p. 8)
+
+
+
+
+Setting the Tempo of Rhythm
+1.	 Press the RHYTHM [TEMPO] button.
+    The tempo setting screen appears.
+
+        TEMPO
+    J              120.0
+
+2.	 While the tempo setting screen is shown, turn the
+    [MEMORY/LOOP LEVEL] knob to set the tempo.
+    Value        40.0–300.0
+
+
+
+
+Tap tempo
+You can set the tempo by pressing a button at the desired interval.
+
+
+
+1.	 Press the RHYTHM [TEMPO] button several times in
+    time with the desired tempo.
+
+
+MEMO
+If you long press the RHYTHM [TEMPO] button (two seconds or
+longer), the tempo returns to the default value.
+
+
+
+
+6
+    Saving a Memory
+Saving a Memory (WRITE)                                                  Erasing Data from a Memory (CLEAR)
+If you select a different memory or turn off the power after             You can erase the data that is saved in a memory, clearing that
+recording or editing the settings, the recorded content or edited        memory to an empty state.
+settings will be lost. If you want to keep the data, you must save it.
+
+
+
+
+1.	 Press the [SETUP] button and [MEMORY] button                         1.	 Press the [SETUP] button and [MEMORY] button
+    simultaneously.                                                          simultaneously.
+   The UTILITY screen appears.                                              The UTILITY screen appears.
+
+       UTILITY                                                                  UTILITY
+   J              WRITE                                                     J              WRITE
+
+2.	 Turn the [MEMORY/LOOP LEVEL] knob to select                          2.	 Turn the [MEMORY/LOOP LEVEL] knob to select
+    “WRITE,” and press the [MEMORY/LOOP LEVEL]                               “CLEAR,” and press the [MEMORY/LOOP LEVEL]
+    knob.                                                                    knob.
+   JWRITE:01                  Save-destination memory                       JCLEAR:01                  Memory to be cleared
+
+           Memory01           Memory name                                           Memory01           Memory name
+
+
+
+
+3.	 Turn the [MEMORY/LOOP LEVEL] knob to select the                      3.	 Turn the [MEMORY/LOOP LEVEL] knob to select the
+    save-destination memory.                                                 memory that you want to clear.
+ 55 You can skip this step if you want to save to the currently           55 You can skip this step if you want to clear to the currently
+    selected memory.                                                         selected memory.
+ 55 If you decide to cancel, press one of the RHYTHM [TEMPO]–             55 If you decide to cancel, press one of the RHYTHM [TEMPO]–
+    [MEMORY] buttons.                                                        [MEMORY] buttons.
+
+
+4.	 Press the [MEMORY/LOOP LEVEL] knob.                                  4.	 Press the [MEMORY/LOOP LEVEL] knob.
+   The memory will be saved.                                                The memory will be cleared.
+ * Do not turn off the power while the “EXECUTING...” message is          * Do not turn off the power while the “EXECUTING...” message is
+   shown.                                                                   shown.
+
+
+MEMO
+You can assign a name to the memory. For details, refer to p. 11.
+
+
+
+
+                                                                                                                                            7
+     Editing a Memory
+Editing the Settings of a Memory                           Editing the Rhythm Settings
+Here’s how to edit the settings of each memory.            * Rhythm parameters can also be edited from the edit screens for
+                                                             a memory.
+
+
+
+
+1.	 Select the memory that you want to edit.               1.	 Select the memory for which you want to edit the
+                                                               rhythm settings.
+2.	 Press the [MEMORY] button.
+    The memory settings screen appears.                    2.	 Long press the RHYTHM [ON/OFF] button.
+        MEMORY                                                The rhythm settings screen appears.
+
+    J             LOOP      Item                              JLEVEL                   Parameter
+
+                                                                               100     Value
+
+
+3.	 Turn the [MEMORY/LOOP LEVEL] knob to select the
+    item that you want to edit, and press the [MEMORY/     3.	 Turn the [MEMORY/LOOP LEVEL] knob to select
+    LOOP LEVEL] knob.                                          the parameter that you want to edit, and press the
+    JLEVEL                  Parameter                          [MEMORY/LOOP LEVEL] knob.
+                    100     Value                                 REVERB
+                                                              J                  50
+4.	 Turn the [MEMORY/LOOP LEVEL] knob to select
+    the parameter that you want to edit, and press the     4.	 Turn the [MEMORY/LOOP LEVEL] knob to change
+    [MEMORY/LOOP LEVEL] knob.                                  the value, and press the [MEMORY/LOOP LEVEL]
+        START                                                  knob.
+    J      IMMEDIATE
+                                                           5.	 Repeat steps 3–4 to edit the parameter that you
+                                                               want.
+5.	 Turn the [MEMORY/LOOP LEVEL] knob to change
+    the value.                                             6.	 Long press the RHYTHM [ON/OFF] button to return
+                                                               to the play screen.
+6.	 Press the [MEMORY] button to return to the play
+    screen.                                                7.	 If you want to save the edited settings, execute the
+                                                               Write operation (p. 7).
+7.	 If you want to save the edited settings, execute the
+    Write operation (p. 7).                                MEMO
+                                                           By executing the Write operation while in the rhythm play-standby
+                                                           or rhythm play condition, you can save/recall the memory as a
+                                                           “rhythm: on” memory.
+
+
+
+
+8
+                                                                                                              Editing a Memory
+
+
+MEMORY Parameters
+LOOP
+Parameter    Value (Bold: default)      Explanation
+                                        Specifies conventional playback (OFF) or reverse playback (ON).
+REVERSE      OFF, ON                    * When REVERSE is set to “ON,” you won’t be able to switch to overdubbing after a
+                                          recording has been completed.
+             Specifies whether the track playback will be one-shot or not one-shot (conventional loop playback).
+             OFF                        Conventional loop playback.
+1SHOT                                   The phrase will play only once from the beginning to the end of the track, and then
+                                        stop automatically (One-Shot Playback).
+             ON
+                                        If you press the pedal switch during playback, playback will begin again from the
+                                        beginning of the track (Retrigger Playback). Overdubbing cannot be carried out.
+                                        Adjusts the playback level of the track.
+LEVEL        0–100–200
+                                        * You can also use the [MEMORY/LOOP LEVEL] knob to adjust the playback level.
+             Specifies the order in which record/playback/overdub are switched when you press the pedal switch.
+REC ACTION   REC->DUB                   Operation will switch in the order of Recording 0 Overdubbing 0 Playback.
+             REC->PLAY                  Operation will switch in the order of Recording 0 Playback 0 Overdubbing.
+             Specifies the overdubbing method.
+                                        The new performance is layered onto the prerecorded track.
+             OVERDUB                    If overdub is repeated, the next performance is layered on top of the previous material,
+DUB MODE                                allowing you to create an ensemble in a single track.
+                                        Track with existing recordings is overwritten as new track is recorded over them.
+             REPLACE                    Overwriting takes places while the previously recorded track is played back, allowing
+                                        you to achieve a kind of delay effect similar to that obtained from an effects processor.
+             “AUTO REC” (auto record) starts recording when there is audio input from your guitar performance.
+             OFF                        Recording will begin the instant you press the pedal switch.
+AUTO REC                                The display shows that you have entered record standby mode when you press the
+             ON                         pedal switch. Once you start playing, the display shows that you are now in recording
+                                        mode, and recording begins.
+             Specifies whether playback starts with a fade-in or immediately when the track plays.
+             IMMEDIATE                  Playback starts immediately.
+START
+                                        Playback starts while fading in.
+             FADE IN
+                                        * You can use “FADE TIME” to specify the length of the fade-in.
+             Specifies how the track will stop when you press the pedal switch.
+             * You can’t overdub during the time until playback stops.
+             IMMEDIATE                  Playback will stop immediately.
+STOP
+                                        Playback will fade out and then stop.
+             FADE OUT
+                                        * You can use “FADE TIME” to specify the length of the fade-out.
+             LOOP END                   Playback will continue to the end of the loop, and then stop.
+
+             ˜, ˙, ¸, ˇ, 1MEAS–2MEAS– Specifies the fade-in/out time as a number of measures when START is set to “FADE IN”
+FADE TIME
+             64MEAS                   or STOP is set to “FADE OUT.”
+
+             You can specify the number of measures for a track.
+             When recording along with rhythm sounds, it’s convenient to specify the number of measures before you record,
+             so that looping will occur at the specified measure length, even if you don’t operate the switch when you’ve
+MEASURE      finished recording.
+                                        The number of measures will be set automatically, corresponding to the length of the
+             FREE
+                                        recording.
+             1MEAS–                     The number of measures will be set manually.
+
+
+
+
+                                                                                                                                9
+Editing a Memory
+
+RHYTHM
+Parameter          Value (Bold: default)         Explanation
+LEVEL              0–100–200                     Adjusts the volume of the rhythm.
+REVERB             0–30–100                      Adjusts the depth of the reverb applied to the rhythm.
+                   Selects the rhythm pattern.
+PATTERN            SimpleBeat1–4, GrooveBeat1–7, Rock1–4, Funk1–4, Shuffle1–5, Swing1–5, SideStick1–5, PercusBeat1–4,
+                   LatinBeat1–4, Conga1–3, Bossa1–2, Samba1–2, DanceBeat1–4, Metronome1–4, Blank
+VARIATION          A, B                          Selects the rhythm pattern variation (A or B).
+                   Specifies the timing at which the rhythm pattern variation is switched.
+VAR.CHANGE         MEASURE                       Play to the end of the measure and then switch.
+                   LOOP END                      Play to the end of the loop and then switch.
+                   Selects the drum kit that is used for rhythm playback.
+KIT
+                   Studio, Rock, Jazz, Brush, Cajon, R&B, 808+909
+                                                 Selects the rhythm beat.
+BEAT               2/4–4/4–7/4, 5/8–15/8         * You cannot change the beat after the track is recorded. Be sure to set this before
+                                                   recording.
+                   Specifies how rhythm playback starts.
+                   LOOP START                    The rhythm plays when loop recording or playback starts.
+                                                 The rhythm plays when loop recording ends and switches to playback.
+START              REC END                       This is useful if you want to perform without specifying a tempo, then start recording,
+                                                 and then play the loop in time with the rhythm when playback starts.
+                                                 The rhythm plays before loop recording or playback.
+                   BEFORE LOOP                   The rhythm starts playing when you press the switch once, and recording/playback
+                                                 starts in time with the rhythm when you press the switch once again.
+                   Specifies how rhythm playback stops.
+                                                 The rhythm always continues playing.
+                   OFF                           If you are performing in synchronization with an external MIDI device, you can keep
+STOP                                             the rhythm playing continuously to allow synchronized playback.
+                   LOOP STOP                     The rhythm stops when the loop stops.
+                                                 The rhythm stops when loop recording ends.
+                   REC END
+                                                 This is useful when you want to use the rhythm as a guide during recording.
+                   Specifies whether a count-in is heard for recording.
+                   * A count-in won’t be sounded when a track or rhythm is being played back.
+REC COUNT
+                   OFF                           No count-in is played.
+                   1MEAS                         Recording starts after a one-measure count-in is played.
+                   Specifies whether a count-in is heard for playback.
+PLAY COUNT         OFF                           No count-in is played.
+                   1MEAS                         Playback starts after a one-measure count-in is played.
+FILL               OFF, ON                       Specifies whether the rhythm plays with a fill-in (ON) or without a fill-in (OFF).
+                   OFF, ON (PART1–3)             For each of the four drum parts (PART 1–4) that make up the drum kit, these settings
+PART1–4
+                   OFF, ON (PART4)               specify whether the drum sound is heard (ON) or not heard (OFF).
+TONE LOW           -10–0–10                      Adjusts the low-frequency tonal character of the rhythm sound.
+TONE HIGH          -10–0–10                      Adjusts the high-frequency tonal character of the rhythm sound.
+
+
+
+
+10
+                                                                                                   Editing a Memory
+
+NAME
+Parameter   Value (Bold: default)    Explanation
+            Specifies the memory name.
+            * Maximum of 12 characters
+
+            1.	 Turn the [MEMORY/LOOP LEVEL] knob to move the cursor to the position at which you want to enter a
+                character, and then press the [MEMORY/LOOP LEVEL] knob.
+
+
+
+NAME
+
+
+            2.	 Turn the [MEMORY/LOOP LEVEL] knob to select a character, and then press the [MEMORY/LOOP LEVEL]
+                knob.
+
+
+
+
+                                                                                                                    11
+      Settings for the Entire RC-5 (SETUP)
+                                                                         3.	 Turn the [MEMORY/LOOP LEVEL] knob to select
+                                                                             the parameter that you want to edit, and press the
+                                                                             [MEMORY/LOOP LEVEL] knob.
+                                                                                DISP CONT
+                                                                            J                    5
+
+                                                                         4.	 Turn the [MEMORY/LOOP LEVEL] knob to change
+1.	 Press the [SETUP] button.                                                the value.
+     The SETUP screen appears.
+                                                                         5.	 Press the [SETUP] button to return to the play
+       SETUP                                                                 screen.
+     J     GENERAL             Item
+
+
+
+
+2.	 Turn the [MEMORY/LOOP LEVEL] knob to select the
+    item that you want to edit, and press the [MEMORY/
+    LOOP LEVEL] knob.
+     JDISP MODE                Parameter
+
+                   LOOP        Value
+
+
+
+
+SETUP Parameters
+GENERAL
+Parameter               Value (Bold: default)      Explanation
+DISP CONT               1–5–10                     Adjusts the display contrast.
+                        Specify what is shown in the screen during recording, playback, and overdubbing.
+                        STATUS                     Show “REC” during recording, “PLAY” during playback, and “DUB” during overdubbing
+                        POSITION                   Show the progress of recording/playback/overdubbing
+                                                   Upper line: STATUS indication
+                        STATUS+POS
+                                                   Lower line: POSITION indication
+                                                   Upper line: Show the memory number
+DISP MODE               NUMBER+POS
+                                                   Lower line: POSITION indication
+                                                   Upper line: Show the memory name
+                        NAME+POS
+                                                   Lower line: POSITION indication
+                                                   Upper line: Show the time signature of the rhythm
+                        BEAT+POS
+                                                   Lower line: POSITION indication
+                        BEAT                       Show the time signature of the rhythm
+M.EXT MIN               01–99                      Specify the extent in which memories can be switched (lower limit: MIN / upper limit:
+M.EXT MAX               01–99                      MAX).
+                        Specify the timing at which undo/redo is executed.
+                        * This parameter is valid if a function that allows undo/redo by long pressing the switch is assigned as the PEDAL
+UNDO/REDO                 FUNC or CTL1–2 FUNC (p. 13) setting.
+                        HOLD                       Execute undo/redo while you hold down the switch.
+                        RELEASE                    Execute undo/redo the moment you release the switch.
+
+
+
+
+12
+                                                                                         Settings for the Entire RC-5 (SETUP)
+
+CONTROL
+Parameter    Value (Bold: default)   Explanation
+             Specify the functions of the pedal switch, and a footswitch (CTL1, CTL2) connected to the STOP/MEMORY SHIFT
+             jack.
+                                     Switch between record/play/overdubbing for track.
+             TRK REC/PLY             Long press (two seconds or longer) the switch during playback or overdubbing to Undo,
+                                     long press the switch once again to Redo.
+                                     Switch between record/play/stop (press the switch twice) for track.
+             TRK R/P/S               Long press (two seconds or longer) the switch during recording or playback to Undo, long
+                                     press the switch once again to Redo.
+                                    Switch between record/play/stop (press the switch twice) for track.
+                                    Long press (two seconds or longer) the switch during recording or playback to Undo, long
+             TRK R/P/S(C (PEDAL)
+                                    press the switch once again to Redo.
+                                    Long press (two seconds or longer) the switch during stopped, the track is cleared.
+             TRK MOM R/P            Put track in record/play only while you hold down the switch.
+             TRK PLY/STP            Switch between play/stop for track.
+                                    Switch between play/stop for track.
+                                    Long press (two seconds or longer) the switch during recording or playback to Undo, long
+             TRK P/S(CLR
+                                    press the switch once again to Redo.
+                                    Long press (two seconds or longer) the switch during stopped, the track is cleared.
+PEDAL FUNC
+             TRK STOP               Stop record/play for track.
+CTL1 FUNC                           Stop record/play for track.
+             TRK STOP(TAP           Specify the tempo (tap tempo) by pressing the switch several times at the desired interval
+CTL2 FUNC
+                                    while stopped.
+                                    Stop record/play for track.
+             TRK STOP(CLR (CTL1)
+                                    Long press (two seconds or longer) the switch during stopped, the track is cleared.
+                                    Stop record/play for track.
+                                    Specify the tempo (tap tempo) by pressing the switch several times at the desired interval
+             TRK STOP(T/C
+                                    while stopped.
+                                    Long press (two seconds or longer) the switch during stopped, the track is cleared.
+             TRK CLEAR              Clear the track.
+             TRK UND/RED            Undo/redo recording or the most recent overdubbing for track.
+             TRK REVERSE            Turn reverse play on/off for track.
+                                    Press the switch several times at the desired interval to specify the tempo.
+             TAP TEMPO
+                                    Long press the switch (two seconds or longer) to return to the previous tempo.
+             RHYHTM P/S             Switch the rhythm between play/stop.
+             RHYTHM PLAY            Play the rhythm.
+             RHYTHM STOP            Stop playing the rhythm.
+             MEMORY INC (CTL2)       Switch to the next memory.
+             MEMORY DEC              Switch to the previous memory.
+             Specifies the function of a expression pedal connected to the STOP/MEMORY SHIFT jack.
+             TRK LEVEL1              Control the volume of track (LOOP LEVEL) in the range of 0–200.
+                                     Control the level in the range of 0–“maximum value,” with the LOOP LEVEL setting of track
+             TRK LEVEL2
+                                     as the maximum value.
+             TEMPO UP                Press the pedal to make the tempo faster.
+             TEMPO DOWN              Press the pedal to make the tempo slower.
+EXP FUNC
+             RHYTHM LEV1             Control the “LEVEL” (p. 10) of memory/RHYTHM in the range of 0–200.
+                                     Control the level in the range of 0–“maximum value,” with the “LEVEL” setting of memory/
+             RHYTHM LEV2
+                                     RHYTHM as the maximum value.
+             MEMORY LEV1             Control the “LEVEL” (p. 9) of memory/LOOP in the range of 0–200.
+                                     Control the level in the range of 0–“maximum value,” with the “LEVEL” setting of memory/
+             MEMORY LEV2
+                                     LOOP as the maximum value.
+
+
+
+
+                                                                                                                            13
+Settings for the Entire RC-5 (SETUP)
+
+Parameter             Value (Bold: default)   Explanation
+                      This sets the functions that are controlled when a control change message (controller numbers 80–87) is received
+                      from an external MIDI device.
+                      OFF                     No function is assigned.
+                      TRK PLY/STP             Switch between play/stop for track.
+                      TRK CLEAR               Clear the track.
+                      TRK UND/RED             Undo/redo recording or the most recent overdubbing for track.
+                      TRK REVERSE             Turn reverse play on/off for track.
+                      TRK LEVEL1              Control the volume of track (LOOP LEVEL) in the range of 0–200.
+                                              Control the level in the range of 0–“maximum value,” with the LOOP LEVEL setting of track
+                      TRK LEVEL2
+                                              as the maximum value.
+                                              Press the switch several times at the desired interval to specify the tempo.
+                      TAP TEMPO
+                                              Long press the switch (two seconds or longer) to return to the previous tempo.
+                      TEMPO UP                Press the pedal to make the tempo faster.
+                      TEMPO DOWN              Press the pedal to make the tempo slower.
+                      RHYHTM P/S              Switch the rhythm between play/stop.
+                      RHYTHM PLAY             Play the rhythm.
+                      RHYTHM STOP             Stop playing the rhythm.
+                      RHYTHM LEV1             Control the “LEVEL” (p. 10) of memory/RHYTHM in the range of 0–200.
+                                              Control the level in the range of 0–“maximum value,” with the “LEVEL” setting of memory/
+                      RHYTHM LEV2
+                                              RHYTHM as the maximum value.
+CC#80 FUNC            MEMORY INC              Switch to the next memory.
+CC#81 FUNC            MEMORY DEC              Switch to the previous memory.
+CC#82 FUNC
+                      MEMORY LEV1             Control the “LEVEL” (p. 9) of memory/LOOP in the range of 0–200.
+CC#83 FUNC
+CC#84 FUNC                                    Control the level in the range of 0–“maximum value,” with the “LEVEL” setting of memory/
+                      MEMORY LEV2
+                                              LOOP as the maximum value.
+CC#85 FUNC
+CC#86 FUNC            TRK REVERSE             Control “REVERSE” of memory/LOOP.
+CC#87 FUNC            TRK 1SHOT               Control “1SHOT” of memory/LOOP.
+                      REC ACTION              Control “REC ACTION” of memory/LOOP.
+                      DUB MODE                Control “DUB MODE” of memory/LOOP.
+                      AUTO REC                Control “AUTO REC” of memory/LOOP.
+                      TRK START               Control “START” of memory/LOOP.
+                      TRK STOP                Control “STOP” of memory/LOOP.
+                      FADE TIME               Control “FADE TIME” of memory/LOOP.
+                      REVERB                  Control “REVERB” of memory/RHYTHM.
+                      PATTERN                 Control “PATTERN” of memory/RHYTHM.
+                      VARIATION               Control “VARIATION” of memory/RHYTHM.
+                      VAR.CHANGE              Control “VAR.CHANGE” of memory/RHYTHM.
+                      KIT                     Control “KIT” of memory/RHYTHM.
+                      RHY START               Control “START” of memory/RHYTHM.
+                      RHY STOP                Control “STOP” of memory/RHYTHM.
+                      REC COUNT               Control “REC COUNT” of memory/RHYTHM.
+                      PLAY COUNT              Control “PLAY COUNT” of memory/RHYTHM.
+                      RHY FILL                Control “FILL” of memory/RHYTHM.
+                      RHY PART1–4             Control “PART1”–“PART4” of memory/RHYTHM.
+                      TONE LOW                Control “TONE LOW” of memory/RHYTHM.
+                      TONE HIGH               Control “TONE HIGH” of memory/RHYTHM.
+
+
+
+
+14
+                                                                                             Settings for the Entire RC-5 (SETUP)
+
+MIDI
+Parameter    Value (Bold: default)      Explanation
+                                        Specifies the receive channel for messages (control changes) that switch memories or
+RX CTL CH    1–16
+                                        control the RC-5.
+             Specifies MIDI omni mode.
+OMNI         OFF                        Messages will be received only on the channel specified by the RX CTL CH setting.
+             ON                         Messages are received via all MIDI channels, regardless of the RX CTL CH settings.
+RX NOTE CH   1–10–16                    Specifies the receive channel for note messages that play the RC-5’s drum sounds.
+                                        Specifies the MIDI transmit channel.
+TX CH        1–16, RX CTL
+                                        If this is “RX CTL,” the channel will be the same as the RX CTL CH.
+             Specifies the input to which the tempo clock is synchronized.
+                                        The RC-5 will normally operate using its internal tempo, but will synchronize the tempo
+                                        to MIDI clock if MIDI clock data is being input via the MIDI IN connector or the USB port.
+             AUTO
+                                        Choose the “AUTO” setting if using the RC-5 as a slave device.
+                                        The priority order is MIDI>USB>internal clock.
+SYNC CLOCK
+                                        The clock uses the tempo specified by the memory.
+             INTERNAL                   Choose the “INTERNAL” setting if you don’t want to synchronize the RC-5 to an external
+                                        device.
+             USB                        Synchronize to the tempo from the USB port.
+             MIDI                       Synchronize to the tempo from the MIDI IN connector.
+CLOCK OUT    OFF, ON                    Specifies whether MIDI clock is transmitted (ON) or not transmitted (OFF).
+             Specifies what starts in synchronization when a MIDI start message is received.
+             OFF                        Synchronized start does not occur.
+SYNC START
+             ALL                        Track + rhythm
+             RHYTHM                     Rhythm
+                                        Specifies whether program change messages are transmitted (ON) or not transmitted
+PC OUT       OFF, ON
+                                        (OFF).
+             Specifies the connector(s) from which MIDI messages received at the MIDI IN connector or the USB port are output.
+             OFF                        MIDI messages are not output.
+MIDI THRU
+             MIDI OUT                   Output from the MIDI OUT connector.
+USB THRU
+             USB OUT                    Output from the USB port.
+             USB/MIDI                   Output from the USB port and the MIDI OUT connector.
+
+
+
+
+STORAGE
+Parameter    Value (Bold: default)      Explanation
+                                        Change this from the OFF setting when connecting the RC-5 via USB to your computer.
+STORAGE      OFF, CONNECT               When a connection with the computer is established, the message “CONNECTING...”
+                                        appears.
+
+
+
+
+F.RESET
+Parameter    Value (Bold: default)       Explanation
+             Specifies the settings that will be returned to their factory-set state.
+             MEMORY                      Memory 01–99
+F.RESET
+             SYSTEM                      System settings
+             MEM+SYS                     Memory 01–99 and system settings
+
+
+
+
+                                                                                                                                15
+     Connecting a Computer via USB
+If the RC-5 is connected via USB to your computer, you’ll be able to
+do the following.                                                      Backing-Up or Recovering Data
+55 Back up the RC-5’s data to your computer.
+55 Restore (recover) backed-up data from your computer to the          1.	 Press the [SETUP] button.
+   RC-5.                                                                 The SETUP screen appears.
+55 Use BOSS TONE STUDIO to import or back-up loop phrases
+   (audio files).
+                                                                              SETUP
+                                                                          J       GENERAL
+ To use BOSS TONE STUDIO
+                                                                       2.	 Turn the [MEMORY/LOOP LEVEL] knob to select
+ Access the following URL, and download BOSS TONE STUDIO.
+                                                                           “STORAGE,” and press the [MEMORY/LOOP LEVEL]
+ &&https://www.boss.info/support/                                          knob.
+                                                                              STORAGE
+                                                                          J                 OFF
+
+                                                                       3.	 Turn the [MEMORY/LOOP LEVEL] knob to set
+                                                                           “PREPARING...”.
+Connecting the RC-5 and Computer                                       4.	 Use a USB cable to connect the RC-5’s USB port to
+                                                                           your computer’s USB port.
+                                                                         When a connection with the computer is established, the
+1.	 Use a commercially available USB cable to connect                    message “CONNECTING...” appears.
+    the RC-5’s O (USB) port to your computer’s USB                      * USB connection is not possible if the unit is not stopped, or if
+    port.                                                                 there is a phrase that has not been saved.
+
+
+                                                                       5.	 Open the BOSS RC-5 drive.
+                                                                          Windows
+                                                                         Within My Computer (or Computer), open “BOSS RC-5” (or
+                                                                         Removable Disk).
+                                                                          Mac OS
+                                                                         On the desktop, open the “BOSS RC-5” icon.
+
+
+                                                                       6.	 Back-up or recover the data.
+                                                                              Backup
+NOTE                                                                     Copy the entire “ROLAND” folder from the BOSS RC-5 drive to
+ 55 Use a USB cable that supports USB 2.0 Hi-Speed.                      your computer.
+
+ 55 This might not work correctly for some models of computer.                Recover
+    Refer to the BOSS website for details on the operating systems
+    that are supported.                                                 * When you execute this operation, the memory currently saved
+                                                                          in the RC-5 disappears. Back up in advance.
+
+                                                                         In the BOSS RC-5 drive, delete the “ROLAND” folder, and then
+                                                                         copy the backed-up “ROLAND” folder from the computer into
+                                                                         the BOSS RC-5 drive.
+                                                                       NOTE
+                                                                         Do not delete the folders in the BOSS RC-5 drive other than
+                                                                         when executing the recovery operation.
+
+                                                                       7.	 Eject the USB drive.
+                                                                          Windows
+                                                                         In the lower right of your screen, click the [    ] icon 0 [ ]
+                                                                         icon, and then click “Eject BOSS RC-5.”
+                                                                          Mac OS
+                                                                         Drag the “BOSS RC-5” icon to the trash (“Eject” icon).
+
+
+16
+    Controlling Devices via MIDI
+Connection
+MIDI cables are connected to these connectors as needed.
+Connector      Explanation
+MIDI IN        Receives messages from another MIDI device.
+MIDI OUT       Transmits messages from this device.
+
+
+To make these connections, use TRS/MIDI connecting cables (sold
+separately: BMIDI-5-35).
+
+
+
+
+MIDI Settings
+Use of MIDI requires that the MIDI channels be matched with those of the connected device. Data cannot be transmitted to, nor received
+from another MIDI device unless the MIDI channels are set properly.
+For details on each of the MIDI setting parameters, refer to p. 15.
+
+
+
+Controlling an External MIDI Device from the RC-5
+Overview                                 Explanation
+
+Transmitting tempo data and data for starting and stopping playback
+                                         Setting an external MIDI device to the same tempo as the RC-5
+The RC-5’s performance tempo             MIDI Clock messages are output from the RC-5 at all times.
+data is transmitted to external          Set the external MIDI device beforehand so it is ready to receive MIDI Clock and MIDI Start and
+MIDI devices as MIDI Clock.              Stop messages.
+                                         For details, refer to the owner’s manual that came with the device.
+                                         Transmitting Start/Stop
+                                         A MIDI Start message is transmitted at the moment that recording or playback of the track begins,
+                                         when tracks had been stopped.
+Playback start and stop
+                                         This message is also transmitted when an All Start is carried out.
+operations with the RC-5’s
+                                         A MIDI Stop message is transmitted when tracks have stopped. This is also transmitted when All
+switches can be transmitted as
+                                         Stop is in carried out.
+MIDI Start and Stop messages.
+                                         * If you want MIDI synchronized performance to continue even after the track stops, set the
+                                           RHYTHM parameter STOP (p. 10) to “OFF.”
+                                         * Track whose 1SHOT setting (p. 9) is “ON” will not transmit Start/Stop data.
+
+Transmitting Program Change messages
+                                         Transmitting Program Change messages
+                                         When memories are switched on the RC-5, a MIDI Program Change message is transmitted to the
+When a memory is selected with connected external MIDI device.
+the RC-5, a Program Change
+                               You can transmit Program Change messages numbered 01 through 99, corresponding to the 99
+message corresponding to the individual memories 1–99.
+selected memory number is      55Set PC OUT (p. 15) to “ON” beforehand.
+transmitted simultaneously.    55Program Change messages 100–128 cannot be transmitted.
+                                         55Bank Select MIDI messages (Control Change #0, #32) cannot be transmitted.
+
+
+
+
+                                                                                                                                           17
+Controlling Devices via MIDI
+
+Controlling the RC-5 from an External MIDI Device
+Overview                                Explanation
+
+Receiving tempo data and data for starting and stopping playback
+                                        Setting the RC-5 to the same tempo as an external MIDI device
+The RC-5 will synchronize to            Make settings on your external MIDI device so that it will transmit MIDI Clock and MIDI Start/Stop
+the tempo of MIDI Clock data            data. For details, refer to the owner’s manual of your device.
+from an external MIDI device.           Set the RC-5’s SYNC CLOCK to “AUTO” (p. 15).
+                                        * You can’t switch the tempo during recording.
+
+Start/stop data will be received Receiving MIDI Start
+from an external MIDI device to When MIDI Start (FA) is received, all tracks will play (All Start).
+play/stop the RC-5.
+
+Switching memories
+                                        Switching memories
+The RC-5’s memories switch
+                                        You can switch the RC-5’s memories with Program change messages from external MIDI devices.
+simultaneously upon receipt
+                                        The RC-5 can receive program change messages numbered 01 through 99, corresponding to the
+of corresponding Program
+                                        99 individual memories 1–99.
+Change messages from
+                                        * Program Change messages 100–128 cannot be received.
+external MIDI devices.
+                                        * Even if received, Bank Select MIDI messages (Control Change #0, #32) are disregarded.
+Receiving Control Change messages
+                                        Receiving Control Change messages
+The RC-5 can be controlled
+                                        You can use Control Change messages from an external MIDI device to control functions that
+using Control Change
+                                        would be difficult to control using the RC-5’s own controllers.
+messages from external MIDI
+                                        Select the parameter you wish to control using the CONTROL settings from “CC#80 FUNC” to
+devices.
+                                        “CC#87 FUNC” (p. 14).
+
+
+
+
+Connecting Two RC-5 Units
+Two RC-5 units can be synchronized after connecting them together using a MIDI cable.
+* To make this connection, use a stereo mini-plug , stereo mini-plug cable.
+
+
+
+
+     MIDI OUT                                           MIDI IN
+
+
+
+
+      Master unit                          Slave unit
+
+
+ 55 Begin recording on the master RC-5 unit’s tracks.
+ 55 The slave RC-5 unit starts in synchronization when the master RC-5 unit’s track starts playing.
+ 55 The track on the slave unit plays back at the tempo set in the master unit’s memory.
+
+
+
+
+18
+    Appendix
+Troubleshooting
+Problem                     Items to Check                              Action
+Problems with sound
+                            Is the RC-5 properly connected to other
+                                                                        Check the connections to other devices (p. 4).
+                            devices?
+                            Is the power to the connected amp or
+                            mixer not turned on, or is the volume       Check the settings for connected devices.
+                            turned down?
+                            Are the connection cables shorted?          Try replacing the connection cable.
+No sound/low volume                                                     Use the [MEMORY/LOOP LEVEL] knob to adjust the level.
+                                                                        Check the “LEVEL” of memory/LOOP setting (p. 9).
+                            Is the track level set correctly?
+                                                                        Check whether an external expression pedal might have been
+                                                                        used to adjust the level (p. 13).
+                                                                     Check the [MEMORY] button to see whether the track has been
+                            Has anything been recorded to the track? recorded. If the [MEMORY] button is unlit, nothing has been
+                                                                     recorded.
+No rhythm sound             Is RHYTHM LEVEL set correctly?              Check the “LEVEL” of memory/RHYTHM setting (p. 10).
+Sound is missing from the
+                            To prevent noise, a fade-in and a fade-out are applied at the beginning and end of a recording. In some
+beginning and end of the
+                            cases, it may sound as if some of the sound has been left out.
+recorded track
+Problems with operation
+                                                                        You cannot switch memories while any screen other than the
+                            Is something other than the Play screen
+Memories not switching                                                  Play screen is displayed. Press the [MEMORY] button to return to
+                            appearing in the display?
+                                                                        the Play screen.
+Recording/overdubbing                                                   If memory is insufficient, clear any unneeded memories (p. 7)
+                            Is there insufficient memory remaining?
+stops before finishing                                                  before recording or overdubbing.
+                                                                        You cannot change the memory tempo during recording or
+                            Is recording or overdubbing in progress?    overdubbing. Change the tempo while the performance is
+                                                                        stopped or being played back.
+Playback tempo not
+changing                                                                If MIDI clock is being received via the MIDI IN connector or the
+                                                                        USB port, the RC-5 will synchronize its tempo to MIDI clock.
+                            Is the RC-5 synchronized via MIDI?
+                                                                        If you don’t want to synchronize with an external device, set
+                                                                        SYNC CLOCK to “INTERNAL” (p. 15).
+                            Could there be a short in the MIDI cable?   Try replacing the MIDI cable.
+                            Is the external MIDI device properly
+                                                                        Check the connections to the external MIDI device.
+                            connected?
+MIDI messages not being     Are the MIDI channels matched to those
+transmitted/received                                                    Confirm that both devices are set to the same MIDI channels.
+                            of the external MIDI device?
+                            If transmitting from the RC-5, have
+                                                                        Check the TX CH (transmit channel) setting and the PC OUT
+                            you made the necessary settings for
+                                                                        (program change message transmit) on/off setting (p. 15).
+                            transmission?
+Problems with USB
+                            Is the USB cable properly connected?        Check the connection (p. 16).
+                            (If exchanging files via USB with your      In the procedure “Backing-Up or Recovering Data” (p. 16), set
+Unable to communicate       computer) Could “STORAGE” be OFF?           STORAGE to “PREPARING...”.
+with computer
+                                                                        USB connection is not possible if there is an unsaved memory.
+                            Could you be editing a memory?
+                                                                        Save the memory (p. 7), and then try USB connection again.
+
+
+
+
+                                                                                                                                        19
+Appendix
+
+
+Error Message List
+Message              Meaning                                                     Action
+LOOPER
+                                                                                 In the factory reset function (p. 21), choose
+DATA DAMAGED         Data may have been damaged.
+                                                                                 “SYS+MEM” to return the RC-5 to its factory settings.
+DATA READ ERR        A problem has occurred with the content of the RC-5’s
+                                                                                  Consult your Roland dealer or local Roland Service.
+DATA WRITE ERR       memory.
+                     Playback is not possible because the recording time or       The recording time or audio file length must not
+DATA TOO LONG        audio file is too long.                                      exceed 1.5 hours.
+                     Playback is not possible because the recording time or       The recording time or audio file length must be at
+DATA TOO SHORT       audio file is too short.                                     least 0.1 seconds.
+EVENT FULL           Further overdubbing is not possible.                         Save the memory (p. 7).
+                     The recorded time of one track exceeded 1.5 hours
+                                                                                  Save the memory (p. 7). If you want to continue
+                     (approximately).
+                                                                                  recording, select a different memory.
+                     No further recording is possible on the current track.
+MEMORY FULL
+                     The total recording time of all memories exceeded 13 hours
+                     (approximately).                                             Clear unneeded memories (p. 7).
+                     No further recording is possible.
+                     You are attempting to overwrite-save onto a memory in        Either clear the currently selected memory (p. 7),
+NOT EMPTY            which a phrase is already recorded.                          or select an empty memory.
+                     Since the track is being played at a much faster tempo than
+TEMPO TOO FAST       when it was recorded, it might not play back correctly.
+                                                                                  Adjust the tempo.
+                     Since the track is being played at a much slower tempo
+TEMPO TOO SLOW       than when it was recorded, it might not play back correctly.
+                                                                                  Lower the performance tempo.
+                     The RC-5 could not process the data completely.
+                                                                                  In the case of “TOO BUSY OMSG,” return to the
+TOO BUSY                                                                          tempo that was used during recording.
+                     For “TOO BUSY OMSG”:
+                                                                                  Save the current content to a memory.
+                     Since you attempted to apply the loop FX to a phrase that
+TOO BUSY OMSG                                                                     If this appears frequently, back up the data to your
+                     was set to a significantly slower tempo than when it was
+                                                                                  computer, then execute factory reset “SYS+MEM,” and
+                     recorded, the data could not be processed quickly enough.
+                                                                                  then recover the data (p. 21, p. 16).
+                     An error of unknown cause has occurred during recording,
+UNDEFINED ERR        playback, or overdubbing.                                    Consult your Roland dealer or local Roland Service.
+
+MIDI
+                     An excessive volume of messages were received and could     Reduce the number or size of MIDI messages
+BUFFER FULL          not be processed properly.                                  transmitted to the RC-5.
+                                                                                 Check to make sure the cable has not been
+OFFLINE              There is a problem with the MIDI cable connection.
+                                                                                 disconnected and that there is no short in the cable.
+Others
+BATTERY LOW      The battery has run down.
+                 Because the battery has run down, the unit cannot function
+BATTERY LOW!!                                                                 Replace the batteries, or use an AC adaptor.
+                 correctly.
+STOP ALL
+                 All operations of the RC-5 have stopped.
+                 This unit’s memory is insufficient. If this message appears, Clear unneeded memories (p. 7), and then try
+MEMORY FULL      recording or overdubbing might end mid-way.                  recording again.
+                 The operation is not possible during recording, playback, or
+STOP LOOPER                                                                   Stop before performing the operation.
+                 overdubbing.
+                 The operation is not possible during recording, playback,
+STOP ALL                                                                      Stop all of these before performing the operation.
+                 overdubbing, or rhythm playback.
+                 The operation is not possible during recording, playback,
+STOP ALL&SAVE    overdubbing, or rhythm playback when there is also           Stop all of these, and then save the memory (p. 7).
+                 unsaved data.
+                                                                              Check the format of the audio file.
+UNSUPPORTED FILE This audio file is unplayable.                               To import an audio file into the RC-5, use “BOSS TONE
+                                                                              STUDIO.”
+
+
+
+
+20
+                                                                                                                                Appendix
+
+
+Restoring the Factory Default Settings                                Changing the Battery
+(Factory Reset)
+Not only can you return all of the settings to the values in effect
+when the RC-5 was shipped from the factory, you can also specify
+the items to be reset.
+* When you execute “Factory Reset,” the settings you made will
+  be lost. In advance, back up important data to your computer.
+
+
+
+1.	 Press the [SETUP] button.
+   The SETUP screen appears.
+                                                                          9 V Battery
+       SETUP
+   J       GENERAL
+                                                                      1.	 Hold down the pedal and loosen the thumbscrew                     ,
+                                                                          then open the pedal upward.
+2.	 Turn the [MEMORY/LOOP LEVEL] knob to select                       * The pedal can be opened without detaching the thumbscrew
+    “F.RESET,” and press the [MEMORY/LOOP LEVEL]                        completely.
+    knob.
+                                                                      2.	 Remove the old battery from the battery housing                   ,
+     F.RESET
+   J      MEMORY                                                          and remove the battery snap connected to it.
+
+
+                                                                      3.	 Connect the battery snap to the new battery, and
+3.	 Turn the [MEMORY/LOOP LEVEL] knob to specify the                      place the battery inside the battery housing.
+    settings that will be returned to their factory-set state,        * Be sure to carefully observe the battery’s polarity (+ versus -).
+    and press the [MEMORY/LOOP LEVEL] knob.
+   Value          Explanation                                         4.	 Slip the coil spring onto the spring base on
+   MEMORY         Memory 1–99                                             the back of the pedal, and then close the pedal.
+   SYSTEM         System settings                                     * Carefully avoid getting the battery snap cord       caught in the
+   MEM+SYS        Memory 1–99 and system settings                       pedal, coil spring, and battery housing.
+
+
+                                                                      5.	 Insert the thumbscrew into the guide bush hole
+   A confirmation message “ARE YOU OK?” appears.
+                                                                          and tighten it securely.
+ * If you decide not to execute the factory reset, select “CANCEL”
+   and press the [MEMORY/LOOP LEVEL] knob.
+
+
+4.	 Turn the [MEMORY/LOOP LEVEL] knob to select “OK,”
+    and press the [MEMORY/LOOP LEVEL] knob.
+   The factory reset is executed.
+
+ * Do not turn off the power while the “EXECUTING...” message is
+   shown.
+
+   Once the factory reset is complete, you are returned to the Play
+   screen.
+
+
+
+
+                                                                                                                                        21
+Appendix
+
+
+Main Specifications
+Sampling Frequency                  44.1 kHz
+AD/DA Conversion                    32 bits
+Processing                          32-bit floating point
+                                    Number of Tracks: 1
+Recording/Playback                  Data Format: WAV (44.1 kHz, 32-bit float, stereo)
+                                    Maximum Recording Time: Approx. 1.5 hours (1 track), Approx.13 hours (total of All memories)
+Rhythm Type                         57 Patterns x 2 Variations
+Rhythm Kit                          7 types
+Effect                              Reverb (only for rhythm part)
+Memory                              99
+Nominal Input Level                 INPUT A/MONO, B: -20 dBu
+Input Impedance                     INPUT A/MONO, B: 1 MΩ
+Nominal Output Level                OUTPUT A/MONO, B:-20 dBu
+Output Impedance                    OUTPUT A/MONO, B: 1 kΩ
+Recommended Load Impedance OUTPUT A/MONO, B: 10 kΩ or greater
+Bypass                              Buffered bypass
+Display                             Graphic LCD (96 x 32 dots, RGB backlit LCD)
+                                    NPUT A/MONO, B jacks: 1/4-inch phone type
+                                    OUTPUT A/MONO, B jacks: 1/4-inch phone type
+                                    STOP/MEMORY jack: 1/4-inch TRS phone type
+Connectors
+                                    USB port: USB B type
+                                    MIDI (IN, OUT) jacks: stereo miniature type
+                                    DC IN jack
+                                    Alkaline battery (9 V, 6LR61 or 6LF22)
+Power Supply
+                                    AC adaptor (PSA series: sold separately)
+Current Draw                        170 mA
+Expected battery life under         These figures will vary depending on the actual conditions of use.
+continuous use                      Alkaline: Approx. 2 hours
+                                    73 (W) x 129 (D) x 56 (H) mm
+Dimensions
+                                    2-7/8 (W) x 5-1/8 (D) x 2-1/4 (H) inches
+                                    (excluding battery)                           (including battery)
+Weight
+                                    405 g/15 oz                                   450 g/1 lb
+                                    Leaflet (“USING THE UNIT SAFELY,” “IMPORTANT NOTES,” and “Information”)
+Accessories
+                                    Alkaline battery (9 V, 6LR61 or 6LF22)
+                                    AC adaptor: PSA-S series
+                                    Footswitch: FS-5U
+Options (sold separately)           Dual Footswitch: FS-6, FS-7
+                                    Expression Pedal: FV-500H, FV-500L, EV-30, Roland EV-5
+                                    TRS/MIDI connecting cable: BMIDI-5-35, BMIDI-1-35, BMIDI-2-35, BCC-1-3535, BCC-2-3535
+
+
+* 0 dBu = 0.775 Vrms
+
+* This document explains the specifications of the product at the time that the document was issued. For the latest information, refer to the
+  Roland website.
+
+
+
+
+22
+     IMPORTANT NOTES
+Power Supply: Use of Batteries                                                  Intellectual Property Right
+• Batteries should always be installed or replaced before connecting any        • It is forbidden by law to make an audio recording, video recording, copy
+  other devices. This way, you can prevent malfunction and damage.                or revision of a third party’s copyrighted work (musical work, video
+                                                                                  work, broadcast, live performance, or other work), whether in whole or
+• If operating this unit on batteries, please use alkaline batteries.             in part, and distribute, sell, lease, perform or broadcast it without the
+                                                                                  permission of the copyright owner.
+• Even if batteries are installed, the unit will turn off if you connect or
+  disconnect the power cord from the AC outlet while the unit is turned         • Do not use this product for purposes that could infringe on a copyright
+  on, or if you connect or disconnect the AC adaptor from the unit. When          held by a third party. We assume no responsibility whatsoever with
+  this occurs, unsaved data may be lost. You must turn off the power              regard to any infringements of third-party copyrights arising through
+  before you connect or disconnect the power cord or AC adaptor.                  your use of this product.
+
+                                                                                • The copyright of content in this product (the sound waveform data,
+Repairs and Data                                                                  style data, accompaniment patterns, phrase data, audio loops and
+• Before sending the unit away for repairs, be sure to make a backup of           image data) is reserved by Roland Corporation.
+  the data stored within it; or you may prefer to write down the needed
+  information. Although we will do our utmost to preserve the data              • Purchasers of this product are permitted to utilize said content (except
+  stored in your unit when we carry out repairs, in some cases, such              song data such as Demo Songs) for the creating, performing, recording
+  as when the memory section is physically damaged, restoration of                and distributing original musical works.
+  the stored content may be impossible. Roland assumes no liability
+                                                                                • Purchasers of this product are NOT permitted to extract said content
+  concerning the restoration of any stored content that has been lost.
+                                                                                  in original or modified form, for the purpose of distributing recorded
+                                                                                  medium of said content or making them available on a computer
+Additional Precautions                                                            network.
+• Any data stored within the unit can be lost as the result of equipment        • This product contains eParts integrated software platform of eSOL Co.,
+  failure, incorrect operation, etc. To protect yourself against the              Ltd. eParts is a trademark of eSOL Co., Ltd. in Japan.
+  irretrievable loss of data, try to make a habit of creating regular backups
+                                                                                • This product includes third party open source software.
+  of the data you’ve stored in the unit.
+                                                                                  Copyright © 2009-2019 ARM Limited. All rights reserved.
+• Roland assumes no liability concerning the restoration of any stored            Licensed under the Apache License, Version 2.0 (the “License”);
+  content that has been lost.                                                     You may obtain a copy of the License at
+                                                                                  http://www.apache.org/licenses/LICENSE-2.0
+• Never strike or apply strong pressure to the display.                           Copyright © 2016, Freescale Semiconductor, Inc.
+                                                                                  Copyright 2016-2019 NXP
+• When disposing of the packing carton or cushioning material in which
+                                                                                  All rights reserved.
+  this unit was packed, you must observe the waste disposal regulations
+                                                                                  Licensed under the BSD-3-Clause
+  that apply to your locality.
+                                                                                  You may obtain a copy of the License at
+                                                                                  https://opensource.org/licenses/BSD-3-Clause
+• Do not use connection cables that contain a built-in resistor.
+                                                                                • Roland, BOSS, and LOOP STATION are either registered trademarks or
+                                                                                  trademarks of Roland Corporation in the United States and/or other
+                                                                                  countries.
+                                                                                • Company names and product names appearing in this document are
+                                                                                  registered trademarks or trademarks of their respective owners.
+
+
+
+
+                                                                                                                                                           23
+
