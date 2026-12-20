@@ -18,9 +18,6 @@ const LEVEL = {
   practice: ['Usage courant', 'approx'],
   unverified: ['À confirmer', 'approx'],
 };
-// Fond des en-têtes : les appareils clairs (Strat crème, Vox argent) reçoivent une teinte
-// foncée qui évoque leur finition, pour garder un texte blanc lisible en clair comme en sombre.
-const HERO = { strat_hss: '#7A4B2A', vox_ad30vt: '#5A2A27' };
 
 const srcTag = (level) => { const [l, c] = LEVEL[level] || LEVEL.practice; return `<span class="src ${c}">${l}</span>`; };
 
@@ -46,7 +43,7 @@ function index(app) {
     <p class="eyebrow mt">Ton matériel</p>
     <div class="list mt-sm">${Object.keys(DOCS).map((k) => {
       const m = MODELS[k];
-      return `<button class="item" data-act="nav" data-hash="#/learn/${k}"><span class="chain-node" style="width:auto"><span class="nbox" style="${tileStyle(m.color)}">${deviceIcon({ cat: m.cat })}</span></span><span class="grow"><b>${esc(m.brand)} ${esc(m.model)}</b><small>${esc(m.type)}</small></span>${srcTag(m.source.level)}</button>`;
+      return `<button class="item" data-act="nav" data-hash="#/learn/${k}"><span class="chain-node" style="width:auto"><span class="nbox" style="${tileStyle(m.tile || m.color)}">${deviceIcon({ kind: m.key, cat: m.cat })}</span></span><span class="grow"><b>${esc(m.brand)} ${esc(m.model)}</b><small>${esc(m.type)}</small></span>${srcTag(m.source.level)}</button>`;
     }).join('')}</div>
     <p class="eyebrow mt">Guides</p>
     <div class="list mt-sm">${Object.entries(GUIDES).map(([k, g]) => `<button class="item" data-act="nav" data-hash="#/learn/guide-${k}">${icon('learn')}<span class="grow"><b>${esc(g.title)}</b><small>${esc(g.points[0])}</small></span>${icon('chev', 'chev')}</button>`).join('')}
@@ -97,7 +94,7 @@ function device(app, kind) {
   }).join('');
   const mods = m.mods ? `<p class="tiny muted mt-sm">Option : ${Object.values(m.mods).map((x) => esc(x.label)).join(', ')} — à ajouter dans la chaîne d’un morceau si ta pédale est moddée.</p>` : '';
   return `${back()}
-    <div class="doc-hero" style="--dev:${HERO[kind] || m.color}"><p class="eyebrow" style="color:inherit;opacity:.75">${esc(m.brand)} · ${esc(m.type)}</p><h1 class="h2">${esc(d.title)}</h1><p class="small" style="margin:8px 0 0;line-height:1.5">${esc(d.intro)}</p></div>
+    <div class="doc-hero" style="${tileStyle(m.tile || m.color)}"><p class="eyebrow" style="color:inherit;opacity:.75">${esc(m.brand)} · ${esc(m.type)}</p><h1 class="h2">${esc(d.title)}</h1><p class="small" style="margin:8px 0 0;line-height:1.5">${esc(d.intro)}</p></div>
     <p class="tiny muted mt-sm">${src ? `<b>${src.label}</b> · ` : ''}${esc(d.source.label)}${d.source.url ? ` · <a href="${d.source.url}" target="_blank" rel="noopener">document</a>` : ''}</p>${mods}
     ${(d.notes || []).length ? `<div class="callout mt-sm"><ul class="small" style="margin:0;padding-left:18px">${d.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul></div>` : ''}
     <div class="card mt-sm">${controls}</div>

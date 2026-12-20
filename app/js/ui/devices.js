@@ -9,7 +9,7 @@ import { val, isOverridden, effectsOf, patchOf } from '../core/model.js';
 import { MODELS, PICKUPS } from '../data/gear-models.js';
 import { ZOOM_FAMILIES, findEffect, ZOOM_MAX_EFFECTS } from '../data/zoom.js';
 import { knobHTML } from './knob.js';
-import { icon } from './icons.js';
+import { icon, deviceIcon } from './icons.js';
 
 const ids = (d, g, f) => `data-dev="${d.id}" data-grp="${g.id}" data-fid="${f.id}"`;
 
@@ -176,6 +176,9 @@ export function renderDevice(d, ctx) {
   return ({ guitar, pedal, multi, looper, amp }[skin] || generic)(d, ctx);
 }
 
+/** Couleur du pictogramme d'un appareil (peut différer de sa façade). */
+export const tileColor = (d) => MODELS[d.kind]?.tile || deviceColor(d);
+
 /** Style d'une pastille d'appareil : icône foncée sur les couleurs claires (Strat crème, Vox argent). */
 export const tileStyle = (hex) => `--dev:${hex};${isLight(hex) ? 'color:#2A2520;box-shadow:inset 0 0 0 1px #0003' : ''}`;
 
@@ -193,11 +196,8 @@ export function chainStrip(devices, part) {
       const pw = powerField(d);
       const on = pw ? !!val(pw, part) : null;
       const led = on === null ? '' : `<span class="led ${on ? 'on' : ''}"></span>`;
-      return `${i ? '<span class="chain-wire" aria-hidden="true"></span>' : ''}<button type="button" class="chain-node ${on === false ? 'off' : ''}" role="listitem" data-act="scroll-dev" data-dev="${d.id}" aria-label="${esc(d.n)}${on === null ? '' : on ? ' allumé' : ' éteint'}"><span class="nbox" style="${tileStyle(deviceColor(d))}">${deviceIconFor(d)}${led}</span>${esc(d.n)}</button>`;
+      return `${i ? '<span class="chain-wire" aria-hidden="true"></span>' : ''}<button type="button" class="chain-node ${on === false ? 'off' : ''}" role="listitem" data-act="scroll-dev" data-dev="${d.id}" aria-label="${esc(d.n)}${on === null ? '' : on ? ' allumé' : ' éteint'}"><span class="nbox" style="${tileStyle(tileColor(d))}">${deviceIcon(d)}${led}</span>${esc(d.n)}</button>`;
     })
     .join('')}</div>`;
 }
 
-function deviceIconFor(d) {
-  return icon({ Guitare: 'guitar', Pédale: 'pedal', 'Multi-effets': 'multi', Looper: 'loop', Ampli: 'amp' }[d.cat] || 'knob');
-}

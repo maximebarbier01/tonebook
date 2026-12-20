@@ -127,6 +127,7 @@ img { max-width: 100%; }
   background: var(--surface); border-top: 1px solid var(--line);
   padding: 6px 4px calc(6px + var(--safe-b));
 }
+body.kbd .tabbar { display: none; }
 .tabbar button { flex: 1; max-width: 96px; min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 700; color: var(--muted); border-radius: 12px; }
 .tabbar button svg { width: 24px; height: 24px; }
 .tabbar button[aria-current='page'] { color: var(--accent); }

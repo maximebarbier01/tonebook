@@ -248,6 +248,7 @@ export async function start(root) {
     },
   });
   addEventListener('hashchange', () => app.onRoute());
+  keyboardGuard();
   // Raccourci clavier d'annulation (ordinateur)
   addEventListener('keydown', (e) => {
     if ((e.metaKey || e.ctrlKey) && e.key === 'z' && !sheetOpen() && !/input|textarea/i.test(e.target.tagName)) { e.preventDefault(); app.undo(); }
@@ -256,6 +257,36 @@ export async function start(root) {
   app.onRoute();
   if (origin === 'v1') app.toast(`Données v1 migrées : ${report.songs} morceaux, ${report.patches} patchs Zoom.`);
   registerServiceWorker();
+}
+
+/**
+ * iOS (Safari et app installée) : quand le clavier s'ouvre puis se ferme, les éléments
+ * « position: fixed » en bas (barre d'onglets) peuvent rester bloqués à mi-écran.
+ * On masque la barre pendant la saisie et on force un recalcul à la fermeture du clavier.
+ */
+function keyboardGuard() {
+  const typing = (el) => el?.matches?.('input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]), textarea, select');
+  let t = null;
+  const relayout = () => {
+    const bar = document.querySelector('.tabbar');
+    if (bar) { bar.style.display = 'none'; void bar.offsetHeight; bar.style.display = ''; }
+    scrollTo(scrollX, scrollY);
+  };
+  document.addEventListener('focusin', (e) => { if (typing(e.target)) { clearTimeout(t); document.body.classList.add('kbd'); } });
+  document.addEventListener('focusout', (e) => {
+    if (!typing(e.target)) return;
+    clearTimeout(t);
+    t = setTimeout(() => { if (!typing(document.activeElement)) { document.body.classList.remove('kbd'); relayout(); } }, 120);
+  });
+  // le clavier se ferme sans perte de focus (bouton « OK » d'iOS) : la zone visible redevient haute
+  const vv = window.visualViewport;
+  if (vv) {
+    let last = vv.height;
+    vv.addEventListener('resize', () => {
+      if (vv.height > last + 100) relayout();
+      last = vv.height;
+    });
+  }
 }
 
 function registerServiceWorker() {

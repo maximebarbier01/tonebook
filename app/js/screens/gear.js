@@ -7,7 +7,7 @@ import { deviceFromModel } from '../core/model.js';
 import { MODELS, CATS, SOURCE_LEVELS } from '../data/gear-models.js';
 import { ZOOM_FAMILIES, ZOOM_DOC_URL, ZOOM_MAX_EFFECTS, findEffect, makeEffect, searchEffects, helpFr } from '../data/zoom.js';
 import { PRESETS } from '../data/presets.js';
-import { renderDevice, deviceColor, controlsBlock, ctl, tileStyle } from '../ui/devices.js';
+import { renderDevice, deviceColor, controlsBlock, ctl, tileStyle, tileColor } from '../ui/devices.js';
 import { icon, deviceIcon } from '../ui/icons.js';
 import { openSheet, closeSheet, confirmSheet, sheetEl } from '../ui/sheet.js';
 import { newSongSheet } from './library.js';
@@ -37,7 +37,7 @@ function devices(app) {
     const open = u.open === d.id;
     const src = SOURCE_LEVELS[MODELS[d.kind]?.source?.level];
     const head = `<button type="button" class="item" data-act="gear-open" data-id="${d.id}" aria-expanded="${open}">
-      <span class="chain-node" style="width:auto"><span class="nbox" style="${tileStyle(deviceColor(d))}">${deviceIcon(d)}</span></span>
+      <span class="chain-node" style="width:auto"><span class="nbox" style="${tileStyle(tileColor(d))}">${deviceIcon(d)}</span></span>
       <span class="grow"><b>${esc(d.n)}</b><small>${esc([d.brand, d.model].filter(Boolean).join(' '))}${d.mods?.length ? ' · moddée' : ''}</small></span>
       ${src ? `<span class="src ${src.tone === 'warn' ? 'approx' : ''}">${src.label}</span>` : '<span class="src">Perso</span>'}${icon('chev', 'chev')}</button>`;
     if (!open) return head;
@@ -60,7 +60,7 @@ function addModelSheet(app) {
   const items = Object.values(MODELS).map((m) => {
     const have = app.book.gear.filter((d) => d.kind === m.key).length;
     const src = SOURCE_LEVELS[m.source.level];
-    return `<button class="item" data-model="${m.key}"><span class="chain-node" style="width:auto"><span class="nbox" style="${tileStyle(m.color)}">${deviceIcon({ cat: m.cat })}</span></span><span class="grow"><b>${esc(m.brand)} ${esc(m.model)}</b><small>${esc(m.type)} · ${src.label}${have ? ` · déjà ${have}×` : ''}</small></span>${icon('add')}</button>`;
+    return `<button class="item" data-model="${m.key}"><span class="chain-node" style="width:auto"><span class="nbox" style="${tileStyle(m.tile || m.color)}">${deviceIcon({ kind: m.key, cat: m.cat })}</span></span><span class="grow"><b>${esc(m.brand)} ${esc(m.model)}</b><small>${esc(m.type)} · ${src.label}${have ? ` · déjà ${have}×` : ''}</small></span>${icon('add')}</button>`;
   }).join('');
   openSheet({ title: 'Ajouter un modèle', body: `<p class="small muted">Modèles dont les commandes ont été relevées dans la documentation. Pour un autre appareil, crée un « Appareil perso ».</p><div class="list mt-sm">${items}</div>` });
   sheetEl().querySelectorAll('[data-model]').forEach((b) => (b.onclick = () => {

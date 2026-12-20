@@ -35,6 +35,10 @@ const P = {
   knob: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 12l3.5-5',
   guitar: 'M14.5 9.5l5-5M18 3l3 3M10.5 8.5c-2-1-4.5-.5-5.8 1.6-1 1.6-.6 2.6-1.7 3.6-1.4 1.4-1.1 4.1.8 6 2 2 4.6 2.2 6 .8 1-1 2-.6 3.6-1.7 2.1-1.3 2.6-3.8 1.6-5.8zM9 15l-1.5-1.5',
   pedal: 'M6 3h12v18H6zM12 17a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM9 7h.01M15 7h.01',
+  // RAT : boîtier carré à trois potards
+  pedalSquare: 'M4 4h16v16H4zM12 17.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 8.5h.01M12 8.5h.01M16 8.5h.01',
+  // tête de guitare, mécaniques en ligne (d'après le pictogramme fourni)
+  headstock: 'M1.5 16.6L9 14.1M1.5 20.2L9 17.7M9 14.1V11a3 3 0 0 1 3-3h7.5a3 3 0 0 1 3 3v.5a3 3 0 0 1-3 3h-2c-1 0-1.5-1-2.6-1-1.5 0-2.3 2-3.9 2.8L9 17.7M12.6 8V5.4M16.1 8V5.4M19.6 8V5.4M12.6 11.2h.01M16.1 11.2h.01M19.6 11.2h.01',
   amp: 'M3 6h18v14H3zM3 10h18M7 8h.01M10 8h.01M13 8h.01M12 17a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z',
   loop: 'M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3',
   multi: 'M4 4h16v16H4zM8 8h8v4H8zM8 16h.01M12 16h.01M16 16h.01',
@@ -58,6 +62,6 @@ export function icon(name, cls = '') {
 export const logo = (accent = 'var(--accent)') =>
   `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="${accent}" d="M12 23C8 23-1 8 2 4Q4 0 12 1Q22 1 22 6C22 11 16 23 12 23"/><path stroke="#fff" stroke-width="1.8" stroke-linecap="round" fill="none" d="M6 10v1m3-4v7m3-9v11m3-9v6m3-4v1"/></svg>`;
 
-/** Icône d'un appareil selon sa catégorie. */
+/** Icône d'un appareil : selon son modèle, sinon sa catégorie. */
 export const deviceIcon = (d) =>
-  icon({ Guitare: 'guitar', Pédale: 'pedal', 'Multi-effets': 'multi', Looper: 'loop', Ampli: 'amp' }[d.cat] || 'knob');
+  icon({ rat2: 'pedalSquare' }[d.kind] || { Guitare: 'headstock', Pédale: 'pedal', 'Multi-effets': 'multi', Looper: 'loop', Ampli: 'amp' }[d.cat] || 'knob');

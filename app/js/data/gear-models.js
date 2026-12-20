@@ -61,6 +61,7 @@ export const MODELS = {
     type: 'Électrique HSS',
     skin: 'guitar',
     color: '#E9E2D4',
+    tile: '#0E7C86', // couleur du pictogramme (listes, chaîne de signal)
     match: ['stratocaster', 'strat'],
     source: { level: 'official', label: 'Fiche produit Fender/Squier : sélecteur 5 positions, Master Volume, Tone 1 (micros manche et milieu), Tone 2 (micro chevalet)' },
     controls: [
@@ -148,6 +149,7 @@ export const MODELS = {
     type: 'Looper',
     skin: 'looper',
     color: '#2B2E33',
+    tile: '#C8102E', // couleur du pictogramme (listes, chaîne de signal)
     match: ['rc5', 'loopstation'],
     source: { level: 'official', label: 'BOSS RC-5 Reference Manual (2020), p. 6 et 9-11' },
     controls: [
@@ -174,6 +176,7 @@ export const MODELS = {
     type: 'Modélisation à lampe Valve Reactor',
     skin: 'amp',
     color: '#BDB8AE',
+    tile: '#E3B23C', // couleur du pictogramme (listes, chaîne de signal)
     panel: 'chrome',
     match: ['ad30vt', 'valvetronix', 'vox'],
     source: { level: 'guide', label: 'Guide pratique AD30VT (d’après le manuel Vox, p. 4-26)' },

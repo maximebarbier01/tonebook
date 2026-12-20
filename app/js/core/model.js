@@ -42,6 +42,16 @@ export function isOn(device, part) {
   return p ? !!val(p, part) : true;
 }
 
+/**
+ * Appareil inutilisé dans un morceau : il a un interrupteur et reste éteint
+ * dans la base ET dans toutes les parties. (Guitare, amplis, looper sans interrupteur : jamais.)
+ */
+export function isUnused(device, song) {
+  const p = powerField(device);
+  if (!p) return false;
+  return !val(p, null) && song.parts.every((part) => !val(p, part));
+}
+
 // ------------------------------------------------------------------ profils
 
 export const DEFAULT_PROFILES = [

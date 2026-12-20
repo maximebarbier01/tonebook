@@ -8,12 +8,12 @@ import { esc, uid, move, clone, plural } from '../core/util.js';
 import { fmt } from '../core/fields.js';
 import {
   devicesFor, diff, actionOf, overrideCount, PART_KINDS, inferKind, newPart, freshCopy, deviceFromModel,
-  STATUSES, val, missingCount, effectsOf,
+  STATUSES, val, missingCount, effectsOf, isUnused,
 } from '../core/model.js';
 import { MODELS, SOURCE_LEVELS } from '../data/gear-models.js';
-import { renderDevice, chainStrip, deviceColor, tileStyle } from '../ui/devices.js';
+import { renderDevice, chainStrip, deviceColor, tileStyle, tileColor } from '../ui/devices.js';
 import { cover, COVER_COUNT } from '../ui/covers.js';
-import { icon } from '../ui/icons.js';
+import { icon, deviceIcon } from '../ui/icons.js';
 import { openSheet, closeSheet, confirmSheet } from '../ui/sheet.js';
 import { capturePreset } from '../data/presets.js';
 import { patchSheet } from './gear.js';
@@ -82,8 +82,15 @@ function partPanel(p, s) {
 }
 
 function settingsView(app, s, part, devices) {
-  const ctx = { song: s, part, book: app.book, editable: true, openFx: app.songUI().openFx };
-  return `${chainStrip(devices, part)}<div class="mt-sm">${devices.map((d) => `<div id="dev-${d.id}">${renderDevice(d, ctx)}</div>`).join('')}</div>
+  const u = app.songUI();
+  const ctx = { song: s, part, book: app.book, editable: true, openFx: u.openFx };
+  // pédales éteintes partout : repliées dans une ligne discrète, dépliables pour les allumer
+  const unused = devices.filter((d) => isUnused(d, s));
+  const shown = u.showUnused ? devices : devices.filter((d) => !unused.includes(d));
+  const fold = unused.length
+    ? `<div class="card-flat mt-sm spread"><span class="small"><b>${u.showUnused ? 'Affichées' : 'Pas utilisées'} dans ce morceau</b><br><span class="muted">${unused.map((d) => esc(d.n)).join(' · ')}</span></span><button type="button" class="btn btn-sm" data-act="toggle-unused">${u.showUnused ? 'Masquer' : 'Afficher'}</button></div>`
+    : '';
+  return `${chainStrip(shown, part)}${fold}<div class="mt-sm">${shown.map((d) => `<div id="dev-${d.id}">${renderDevice(d, ctx)}</div>`).join('')}</div>
     <button type="button" class="btn btn-block" data-act="chain-edit">${icon('gear')}Modifier la chaîne de ce morceau</button>`;
 }
 
@@ -149,6 +156,7 @@ export const actions = {
     document.querySelector('.part-chip[aria-pressed="true"]')?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
   },
   view: (el, e, app) => { app.songUI().view = el.dataset.v; app.render(); },
+  'toggle-unused': (el, e, app) => { const u = app.songUI(); u.showUnused = !u.showUnused; app.render(); },
   compare: (el, e, app) => { app.songUI().compare = el.value; app.render(); },
   'profile-set': (el, e, app) => app.commit(`Profil : ${app.book.profiles.find((p) => p.id === el.dataset.id).name}`, (b) => (b.settings.profileId = el.dataset.id), { quiet: true }),
   'scroll-dev': (el) => document.getElementById('dev-' + el.dataset.dev)?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
@@ -300,7 +308,7 @@ export function chainSheet(app) {
     <div class="list mt-sm">${s.chain.map((d, i) => {
       const m = MODELS[d.kind];
       const modBtns = m?.mods ? Object.entries(m.mods).map(([k, mod]) => `<button class="btn btn-sm" data-c="mod" data-i="${i}" data-k="${k}">${(d.mods || []).includes(k) ? 'Retirer' : 'Ajouter'} : ${esc(mod.label)}</button>`).join('') : '';
-      return `<div class="item" style="flex-wrap:wrap"><span class="chain-node" style="width:auto"><span class="nbox" style="${tileStyle(deviceColor(d))}">${icon(d.cat === 'Ampli' ? 'amp' : d.cat === 'Guitare' ? 'guitar' : d.cat === 'Looper' ? 'loop' : d.cat === 'Multi-effets' ? 'multi' : 'pedal')}</span></span><span class="grow"><b>${esc(d.n)}</b><small>${esc(d.brand || '')} ${esc(d.model || '')}</small></span>
+      return `<div class="item" style="flex-wrap:wrap"><span class="chain-node" style="width:auto"><span class="nbox" style="${tileStyle(tileColor(d))}">${deviceIcon(d)}</span></span><span class="grow"><b>${esc(d.n)}</b><small>${esc(d.brand || '')} ${esc(d.model || '')}</small></span>
         <button class="icon-btn" data-c="up" data-i="${i}" ${i ? '' : 'disabled'} aria-label="Monter">${icon('up')}</button><button class="icon-btn" data-c="down" data-i="${i}" ${i < s.chain.length - 1 ? '' : 'disabled'} aria-label="Descendre">${icon('down')}</button><button class="icon-btn btn-danger" data-c="del" data-i="${i}" aria-label="Retirer">${icon('trash')}</button>
         ${modBtns ? `<div class="row wrap" style="width:100%">${modBtns}</div>` : ''}</div>`;
     }).join('')}</div>

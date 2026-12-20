@@ -128,3 +128,16 @@ test('carnet migré : profil actif et validation', () => {
   assert.equal(currentProfile(book).id, 'home');
   assert.equal(validate(book), true);
 });
+
+test('pédale inutilisée : éteinte dans la base et toutes les parties', async () => {
+  const { isUnused } = await import('../app/js/core/model.js');
+  const s = songWith(['strat_hss', 'ts9', 'rat2']);
+  const [strat, ts, rat] = s.chain;
+  const on = (d) => d.f.find((f) => f.key === 'on');
+  assert.equal(isUnused(strat, s), false, 'pas d’interrupteur : toujours visible');
+  assert.equal(isUnused(ts, s), true);
+  s.parts[1].o[on(rat).id] = true;
+  assert.equal(isUnused(rat, s), false, 'allumée dans une partie');
+  on(ts).v = true;
+  assert.equal(isUnused(ts, s), false, 'allumée dans la base');
+});
