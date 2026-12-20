@@ -165,3 +165,19 @@ test('matériel inutilisé : RC-5 à l’arrêt partout, absent des changements,
   const t = transition(a, a.parts.at(-1), s, s.parts[0]).filter((c) => c.device.kind === 'rat2').map((c) => c.type);
   assert.deepEqual(t, ['off']);
 });
+
+test('matériel éteint dans une partie', async () => {
+  const { isOff } = await import('../app/js/core/model.js');
+  const s = songWith(['strat_hss', 'ts9', 'rc5']);
+  const [strat, ts, rc] = s.chain;
+  const f = (d, k) => d.f.find((x) => x.key === k);
+  const [a, b] = s.parts;
+  b.o[f(ts, 'on').id] = true;
+  assert.equal(isOff(ts, null), true, 'éteinte dans la base');
+  assert.equal(isOff(ts, a), true, 'éteinte dans la partie A');
+  assert.equal(isOff(ts, b), false, 'allumée dans la partie B');
+  assert.equal(isOff(strat, a), false, 'la guitare est toujours en service');
+  b.o[f(rc, 'state').id] = 'Lecture';
+  assert.equal(isOff(rc, a), true);
+  assert.equal(isOff(rc, b), false);
+});

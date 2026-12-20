@@ -7,7 +7,7 @@
 
 import { esc, plural } from '../core/util.js';
 import { fmt, powerField } from '../core/fields.js';
-import { diff, actionOf, devicesFor, transition, val, PART_KINDS, isUnused } from '../core/model.js';
+import { diff, actionOf, devicesFor, transition, val, PART_KINDS, isUnused, isOff } from '../core/model.js';
 import { MODELS } from '../data/gear-models.js';
 import { renderDevice, deviceColor } from '../ui/devices.js';
 import { icon } from '../ui/icons.js';
@@ -119,7 +119,7 @@ export function render(app) {
       ${nextBlock}
       <p class="tiny muted mt center" id="wake">${wakeLabel()}</p>
       <button type="button" class="btn btn-block mt" data-act="live-details">${icon(L.details ? 'up' : 'down')}${L.details ? 'Masquer' : 'Voir'} tous les réglages</button>
-      ${L.details ? `<div class="live-details mt">${devs.filter((d) => !isUnused(d, s)).map((d) => renderDevice(d, { song: s, part, book, editable: false })).join('')}</div>` : ''}
+      ${L.details ? `<div class="live-details mt">${devs.filter((d) => !isOff(d, part)).map((d) => renderDevice(d, { song: s, part, book, editable: false })).join('')}</div>` : ''}
     </div>
     <div class="live-foot">${prevBtn}<button type="button" class="btn btn-primary" data-act="live-next">${esc(nextLabel)}${icon('next')}</button></div>
   </div>`;

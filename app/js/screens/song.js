@@ -8,7 +8,7 @@ import { esc, uid, move, clone, plural } from '../core/util.js';
 import { fmt } from '../core/fields.js';
 import {
   devicesFor, diff, actionOf, overrideCount, PART_KINDS, inferKind, newPart, freshCopy, deviceFromModel,
-  STATUSES, val, missingCount, effectsOf, isUnused,
+  STATUSES, val, missingCount, effectsOf, isUnused, isOff,
 } from '../core/model.js';
 import { MODELS, SOURCE_LEVELS } from '../data/gear-models.js';
 import { renderDevice, chainStrip, deviceColor, tileStyle, tileColor } from '../ui/devices.js';
@@ -84,11 +84,12 @@ function partPanel(p, s) {
 function settingsView(app, s, part, devices) {
   const u = app.songUI();
   const ctx = { song: s, part, book: app.book, editable: true, openFx: u.openFx };
-  // le matériel inutilisé dans ce morceau n'apparaît pas (réaffichable depuis « Modifier la chaîne »)
-  const unused = devices.filter((d) => isUnused(d, s));
-  const shown = u.showUnused ? devices : devices.filter((d) => !unused.includes(d));
+  // seul le matériel en service dans la partie affichée apparaît
+  // (le reste se réaffiche depuis « Modifier la chaîne » pour l'allumer)
+  const off = devices.filter((d) => isOff(d, part));
+  const shown = u.showUnused ? devices : devices.filter((d) => !off.includes(d));
   return `${chainStrip(shown, part)}<div class="mt-sm">${shown.map((d) => `<div id="dev-${d.id}">${renderDevice(d, ctx)}</div>`).join('')}</div>
-    ${u.showUnused && unused.length ? `<button type="button" class="btn btn-block btn-ghost" data-act="toggle-unused">Masquer le matériel non utilisé (${unused.map((d) => esc(d.n)).join(', ')})</button>` : ''}
+    ${u.showUnused && off.length ? `<button type="button" class="btn btn-block btn-ghost" data-act="toggle-unused">Masquer le matériel éteint ici (${off.map((d) => esc(d.n)).join(', ')})</button>` : ''}
     <button type="button" class="btn btn-block" data-act="chain-edit">${icon('gear')}Modifier la chaîne de ce morceau</button>`;
 }
 
@@ -133,7 +134,7 @@ function actionLine(c) {
 
 function unchangedSummary(s, part, profile, book, changes) {
   const touched = new Set(changes.map((c) => c.device.id));
-  const same = devicesFor(s, profile).filter((d) => !touched.has(d.id) && !isUnused(d, s));
+  const same = devicesFor(s, profile).filter((d) => !touched.has(d.id) && !isOff(d, part));
   if (!same.length) return '';
   const desc = same.map((d) => {
     const pw = d.f.find((f) => f.key === 'on' || f.n === 'Actif');
@@ -306,7 +307,7 @@ export function chainSheet(app) {
     const unused = s.chain.filter((d) => isUnused(d, s));
     const u = app.songUI();
     return `<p class="small muted">Dans le sens du signal : guitare → pédales → ampli. Les deux amplis restent dans la chaîne ; le profil choisit lequel s’affiche.</p>
-    ${unused.length ? `<div class="card-flat mt-sm"><p class="small"><b>Non utilisé dans ce morceau :</b> ${unused.map((d) => esc(d.n)).join(', ')}. Ce matériel est masqué dans la fiche et en Live tant qu’il reste éteint (ou à l’arrêt pour le RC-5).</p><button class="btn btn-sm mt-sm" data-c="show-unused">${u.showUnused ? 'Masquer dans la fiche' : 'Afficher dans la fiche pour le régler'}</button></div>` : ''}
+    <div class="card-flat mt-sm"><p class="small">Dans la fiche, chaque partie n’affiche que le matériel allumé (le RC-5 : en lecture ou avec rythme).${unused.length ? ` <b>Jamais utilisé dans ce morceau :</b> ${unused.map((d) => esc(d.n)).join(', ')}.` : ''} Pour allumer une pédale masquée, affichez tout le matériel.</p><button class="btn btn-sm mt-sm" data-c="show-unused">${u.showUnused ? 'N’afficher que le matériel allumé' : 'Afficher tout le matériel'}</button></div>
     <div class="list mt-sm">${s.chain.map((d, i) => {
       const m = MODELS[d.kind];
       const modBtns = m?.mods ? Object.entries(m.mods).map(([k, mod]) => `<button class="btn btn-sm" data-c="mod" data-i="${i}" data-k="${k}">${(d.mods || []).includes(k) ? 'Retirer' : 'Ajouter'} : ${esc(mod.label)}</button>`).join('') : '';

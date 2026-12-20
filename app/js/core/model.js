@@ -43,22 +43,26 @@ export function isOn(device, part) {
 }
 
 /**
- * Appareil inutilisé dans un morceau (masqué dans la fiche et le Live) :
- * - pédale / multi-effets : interrupteur éteint dans la base ET dans toutes les parties ;
- * - looper : boucle à l'arrêt (ou non renseignée) et rythme coupé partout.
- * La guitare et les amplis sont toujours considérés comme utilisés.
+ * Appareil éteint dans une partie (part = null : la base du morceau) :
+ * - pédale / multi-effets : interrupteur éteint ;
+ * - looper : boucle à l'arrêt (ou non renseignée) et rythme coupé.
+ * La guitare et les amplis ne sont jamais considérés comme éteints.
  */
-export function isUnused(device, song) {
-  const everywhere = (f, test) => test(val(f, null)) && song.parts.every((part) => test(val(f, part)));
+export function isOff(device, part) {
   if (device.cat === CATS.looper) {
     const state = device.f.find((f) => f.key === 'state');
     const rhythm = device.f.find((f) => f.key === 'rhythm');
     if (!state) return false;
-    return everywhere(state, (v) => !v || v === 'Arrêt') && (!rhythm || everywhere(rhythm, (v) => !v));
+    const v = val(state, part);
+    return (!v || v === 'Arrêt') && (!rhythm || !val(rhythm, part));
   }
   const p = powerField(device);
-  if (!p) return false;
-  return everywhere(p, (v) => !v);
+  return p ? !val(p, part) : false;
+}
+
+/** Appareil inutilisé dans tout le morceau : éteint dans la base ET dans toutes les parties. */
+export function isUnused(device, song) {
+  return isOff(device, null) && song.parts.every((part) => isOff(device, part));
 }
 
 // ------------------------------------------------------------------ profils
