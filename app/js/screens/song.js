@@ -84,13 +84,11 @@ function partPanel(p, s) {
 function settingsView(app, s, part, devices) {
   const u = app.songUI();
   const ctx = { song: s, part, book: app.book, editable: true, openFx: u.openFx };
-  // pédales éteintes partout : repliées dans une ligne discrète, dépliables pour les allumer
+  // le matériel inutilisé dans ce morceau n'apparaît pas (réaffichable depuis « Modifier la chaîne »)
   const unused = devices.filter((d) => isUnused(d, s));
   const shown = u.showUnused ? devices : devices.filter((d) => !unused.includes(d));
-  const fold = unused.length
-    ? `<div class="card-flat mt-sm spread"><span class="small"><b>${u.showUnused ? 'Affichées' : 'Pas utilisées'} dans ce morceau</b><br><span class="muted">${unused.map((d) => esc(d.n)).join(' · ')}</span></span><button type="button" class="btn btn-sm" data-act="toggle-unused">${u.showUnused ? 'Masquer' : 'Afficher'}</button></div>`
-    : '';
-  return `${chainStrip(shown, part)}${fold}<div class="mt-sm">${shown.map((d) => `<div id="dev-${d.id}">${renderDevice(d, ctx)}</div>`).join('')}</div>
+  return `${chainStrip(shown, part)}<div class="mt-sm">${shown.map((d) => `<div id="dev-${d.id}">${renderDevice(d, ctx)}</div>`).join('')}</div>
+    ${u.showUnused && unused.length ? `<button type="button" class="btn btn-block btn-ghost" data-act="toggle-unused">Masquer le matériel non utilisé (${unused.map((d) => esc(d.n)).join(', ')})</button>` : ''}
     <button type="button" class="btn btn-block" data-act="chain-edit">${icon('gear')}Modifier la chaîne de ce morceau</button>`;
 }
 
@@ -135,7 +133,7 @@ function actionLine(c) {
 
 function unchangedSummary(s, part, profile, book, changes) {
   const touched = new Set(changes.map((c) => c.device.id));
-  const same = devicesFor(s, profile).filter((d) => !touched.has(d.id));
+  const same = devicesFor(s, profile).filter((d) => !touched.has(d.id) && !isUnused(d, s));
   if (!same.length) return '';
   const desc = same.map((d) => {
     const pw = d.f.find((f) => f.key === 'on' || f.n === 'Actif');
@@ -304,16 +302,21 @@ export function songInfoSheet(app) {
 /** Chaîne du morceau : ordre du signal, ajout depuis la bibliothèque, options de modèle. */
 export function chainSheet(app) {
   const s = app.song();
-  const body = () => `<p class="small muted">Dans le sens du signal : guitare → pédales → ampli. Les deux amplis restent dans la chaîne ; le profil choisit lequel s’affiche.</p>
+  const body = () => {
+    const unused = s.chain.filter((d) => isUnused(d, s));
+    const u = app.songUI();
+    return `<p class="small muted">Dans le sens du signal : guitare → pédales → ampli. Les deux amplis restent dans la chaîne ; le profil choisit lequel s’affiche.</p>
+    ${unused.length ? `<div class="card-flat mt-sm"><p class="small"><b>Non utilisé dans ce morceau :</b> ${unused.map((d) => esc(d.n)).join(', ')}. Ce matériel est masqué dans la fiche et en Live tant qu’il reste éteint (ou à l’arrêt pour le RC-5).</p><button class="btn btn-sm mt-sm" data-c="show-unused">${u.showUnused ? 'Masquer dans la fiche' : 'Afficher dans la fiche pour le régler'}</button></div>` : ''}
     <div class="list mt-sm">${s.chain.map((d, i) => {
       const m = MODELS[d.kind];
       const modBtns = m?.mods ? Object.entries(m.mods).map(([k, mod]) => `<button class="btn btn-sm" data-c="mod" data-i="${i}" data-k="${k}">${(d.mods || []).includes(k) ? 'Retirer' : 'Ajouter'} : ${esc(mod.label)}</button>`).join('') : '';
-      return `<div class="item" style="flex-wrap:wrap"><span class="chain-node" style="width:auto"><span class="nbox" style="${tileStyle(tileColor(d))}">${deviceIcon(d)}</span></span><span class="grow"><b>${esc(d.n)}</b><small>${esc(d.brand || '')} ${esc(d.model || '')}</small></span>
+      return `<div class="item" style="flex-wrap:wrap"><span class="chain-node" style="width:auto"><span class="nbox" style="${tileStyle(tileColor(d))}">${deviceIcon(d)}</span></span><span class="grow"><b>${esc(d.n)}</b><small>${esc(d.brand || '')} ${esc(d.model || '')}${isUnused(d, s) ? ' · non utilisé' : ''}</small></span>
         <button class="icon-btn" data-c="up" data-i="${i}" ${i ? '' : 'disabled'} aria-label="Monter">${icon('up')}</button><button class="icon-btn" data-c="down" data-i="${i}" ${i < s.chain.length - 1 ? '' : 'disabled'} aria-label="Descendre">${icon('down')}</button><button class="icon-btn btn-danger" data-c="del" data-i="${i}" aria-label="Retirer">${icon('trash')}</button>
         ${modBtns ? `<div class="row wrap" style="width:100%">${modBtns}</div>` : ''}</div>`;
     }).join('')}</div>
     <p class="eyebrow mt">Ajouter</p>
     <div class="row wrap mt-sm">${app.book.gear.map((d) => `<button class="btn btn-sm" data-c="add" data-id="${d.id}">${icon('add')}${esc(d.n)}</button>`).join('')}</div>`;
+  };
   openSheet({ title: 'Chaîne de signal', body: body() });
   const el = document.querySelector('dialog.sheet');
   el.addEventListener('click', async (e) => {
@@ -321,6 +324,13 @@ export function chainSheet(app) {
     if (!b) return;
     const i = +b.dataset.i;
     const c = b.dataset.c;
+    if (c === 'show-unused') {
+      const u = app.songUI();
+      u.showUnused = !u.showUnused;
+      closeSheet();
+      app.render();
+      return;
+    }
     if (c === 'del') {
       const d = s.chain[i];
       if (!(await confirmSheet('Retirer cet appareil ?', `« ${esc(d.n)} » et ses réglages dans ce morceau seront retirés. Tu peux annuler juste après.`, { ok: 'Retirer', danger: true }))) return chainSheet(app);

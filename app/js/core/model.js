@@ -43,13 +43,22 @@ export function isOn(device, part) {
 }
 
 /**
- * Appareil inutilisé dans un morceau : il a un interrupteur et reste éteint
- * dans la base ET dans toutes les parties. (Guitare, amplis, looper sans interrupteur : jamais.)
+ * Appareil inutilisé dans un morceau (masqué dans la fiche et le Live) :
+ * - pédale / multi-effets : interrupteur éteint dans la base ET dans toutes les parties ;
+ * - looper : boucle à l'arrêt (ou non renseignée) et rythme coupé partout.
+ * La guitare et les amplis sont toujours considérés comme utilisés.
  */
 export function isUnused(device, song) {
+  const everywhere = (f, test) => test(val(f, null)) && song.parts.every((part) => test(val(f, part)));
+  if (device.cat === CATS.looper) {
+    const state = device.f.find((f) => f.key === 'state');
+    const rhythm = device.f.find((f) => f.key === 'rhythm');
+    if (!state) return false;
+    return everywhere(state, (v) => !v || v === 'Arrêt') && (!rhythm || everywhere(rhythm, (v) => !v));
+  }
   const p = powerField(device);
   if (!p) return false;
-  return !val(p, null) && song.parts.every((part) => !val(p, part));
+  return everywhere(p, (v) => !v);
 }
 
 // ------------------------------------------------------------------ profils
@@ -111,6 +120,7 @@ export function missingCount(song, profile, book) {
 export function diff(song, a, b, { profile = null, book = null } = {}) {
   const off = [], set = [], on = [];
   for (const d of devicesFor(song, profile)) {
+    if (isUnused(d, song)) continue; // éteint partout : rien à faire ni à préparer
     const pw = powerField(d);
     const onB = pw ? !!val(pw, b) : true;
     const onA = pw ? !!val(pw, a) : true;
@@ -170,6 +180,7 @@ export function transition(songA, partA, songB, partB, { profile = null, book = 
   const out = [];
   const devA = devicesFor(songA, profile);
   for (const dB of devicesFor(songB, profile)) {
+    const unusedB = isUnused(dB, songB);
     const dA = devA.find((x) => (dB.kind && x.kind === dB.kind) || x.n === dB.n);
     for (const f of dB.f) {
       const fa = dA?.f.find((x) => (f.key && x.key === f.key) || x.n === f.n);
@@ -178,6 +189,8 @@ export function transition(songA, partA, songB, partB, { profile = null, book = 
       if (from === to || isBlank(to)) continue;
       const pw = powerField(dB);
       const type = f === pw ? (to ? 'on' : 'off') : f.key === 'patch' ? 'patch' : 'set';
+      // matériel inutilisé dans le morceau suivant : seulement l'éteindre s'il était allumé
+      if (unusedB && type !== 'off') continue;
       out.push({ type, device: dB, group: dB, field: f, from, to, isDevice: true });
     }
   }

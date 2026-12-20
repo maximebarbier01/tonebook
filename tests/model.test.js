@@ -141,3 +141,27 @@ test('pédale inutilisée : éteinte dans la base et toutes les parties', async 
   on(ts).v = true;
   assert.equal(isUnused(ts, s), false, 'allumée dans la base');
 });
+
+test('matériel inutilisé : RC-5 à l’arrêt partout, absent des changements, éteint en transition', async () => {
+  const { isUnused, transition } = await import('../app/js/core/model.js');
+  const s = songWith(['rc5', 'rat2']);
+  const [rc, rat] = s.chain;
+  const f = (d, k) => d.f.find((x) => x.key === k);
+  assert.equal(isUnused(rc, s), true, 'RC-5 à l’arrêt partout');
+  s.parts[1].o[f(rc, 'state').id] = 'Lecture';
+  assert.equal(isUnused(rc, s), false, 'RC-5 en lecture dans une partie');
+  delete s.parts[1].o[f(rc, 'state').id];
+  f(rc, 'rhythm').v = true;
+  assert.equal(isUnused(rc, s), false, 'rythme actif');
+  f(rc, 'rhythm').v = false;
+  // RAT éteint partout : ses réglages ne sont ni urgents ni « à préparer »
+  s.parts[1].o[f(rat, 'distortion').id] = 14;
+  assert.deepEqual(diff(s, s.parts[0], s.parts[1]), []);
+  // transition : RAT allumé à la fin du morceau A, inutilisé dans B → seulement « Éteindre »
+  const a = songWith(['rat2']);
+  f(a.chain[0], 'on').v = true;
+  f(a.chain[0], 'distortion').v = 10;
+  f(rat, 'distortion').v = 15;
+  const t = transition(a, a.parts.at(-1), s, s.parts[0]).filter((c) => c.device.kind === 'rat2').map((c) => c.type);
+  assert.deepEqual(t, ['off']);
+});
