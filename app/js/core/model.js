@@ -125,10 +125,13 @@ export function insertDevice(chain, device, gear = []) {
   return device;
 }
 
-/** Ajoute au morceau un appareil de la bibliothèque, en service dans la seule partie `part`. */
-export function addToPart(song, part, template, gear = []) {
+/** Parties dans lesquelles l'appareil est en service. */
+export const partsUsing = (device, song) => song.parts.filter((p) => !isOff(device, p));
+
+/** Ajoute au morceau un appareil de la bibliothèque, en service dans les seules parties `parts`. */
+export function addToParts(song, parts, template, gear = []) {
   const d = insertDevice(song.chain, powerDown(freshCopy(template)), gear);
-  setPower(d, part, true);
+  for (const p of parts) setPower(d, p, true);
   return d;
 }
 

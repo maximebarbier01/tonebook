@@ -19,7 +19,7 @@ Application web installable (PWA), **hors ligne**, pensée pour l’iPhone (Safa
 Gestes utiles :
 - **Glisser verticalement sur un potard** pour le tourner ; **toucher** pour saisir la valeur exacte.
 - Dans une fiche, tu règles la partie affichée. Pour changer une valeur partout, choisis « Toutes les parties » dans l’éditeur. La pastille ● signale ce qui change depuis la partie précédente.
-- « Ajouter ou retirer une pédale » agit sur la partie affichée seulement ; « Chaîne du morceau » gère l’ordre et la suppression.
+- « Ajouter ou retirer une pédale » agit au choix sur la partie affichée ou sur tout le morceau ; « Chaîne du morceau » gère l’ordre et la suppression.
 - En Live : balaye à gauche/droite ou touche **Suivant** ; **Verrou** empêche les touches accidentelles (appui long pour déverrouiller). Une pédale tourne-page Bluetooth (flèches du clavier) fonctionne aussi.
 - Toute modification affiche **Annuler** quelques secondes.
 

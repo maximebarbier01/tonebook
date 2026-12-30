@@ -8,7 +8,7 @@ import { esc, uid, move, clone, plural } from '../core/util.js';
 import { fmt } from '../core/fields.js';
 import {
   devicesFor, diff, actionOf, startActions, PART_KINDS, inferKind, newPart, deviceFromModel, STATUSES, val,
-  missingCount, isUnused, isOff, switchable, sameGear, setPower, addToPart, duplicatesOf,
+  missingCount, isOff, partsUsing, switchable, sameGear, setPower, addToParts, duplicatesOf,
 } from '../core/model.js';
 import { MODELS, SOURCE_LEVELS } from '../data/gear-models.js';
 import { renderDevice, chainStrip, deviceColor, tileStyle, tileColor } from '../ui/devices.js';
@@ -295,31 +295,49 @@ export function songInfoSheet(app) {
   }));
 }
 
-/** Matériel d'une partie : un appui met l'appareil en service (ou le coupe) dans cette partie seulement. */
+/** « Utilisé dans Intro, Solo », « dans tout le morceau »… */
+function usageText(d, s) {
+  const used = partsUsing(d, s);
+  if (!used.length) return 'non utilisé';
+  return used.length === s.parts.length ? 'dans tout le morceau' : `dans ${used.map((p) => p.n).join(', ')}`;
+}
+
+/**
+ * Ajouter ou retirer une pédale, dans la partie affichée ou dans tout le morceau.
+ * Seul endroit où l'on ajoute une pédale : un appareil déjà utilisé ailleurs reste proposé.
+ */
 export function partGearSheet(app) {
   const s = app.song();
   const part = app.currentPart();
-  const profile = app.profile;
-  const row = (d, on, attrs) => `<button type="button" class="item" ${attrs} aria-pressed="${on}"><span class="chain-node" style="width:auto"><span class="nbox" style="${tileStyle(tileColor(d))}">${deviceIcon(d)}</span></span><span class="grow"><b>${esc(d.n)}</b><small>${esc([d.brand, d.model].filter(Boolean).join(' '))}</small></span><span class="row" style="gap:7px"><span class="led ${on ? 'on' : ''}"></span>${on ? 'Utilisé' : 'Ajouter'}</span></button>`;
+  let all = false;
+  const targets = () => (all ? s.parts : [part]);
+  const where = () => (all ? 'tout le morceau' : part.n);
+  const row = (d, on, info, attrs) => `<button type="button" class="item" ${attrs} aria-pressed="${on}"><span class="chain-node" style="width:auto"><span class="nbox" style="${tileStyle(tileColor(d))}">${deviceIcon(d)}</span></span><span class="grow"><b>${esc(d.n)}</b><small>${esc(info)}</small></span><span class="row" style="gap:7px"><span class="led ${on ? 'on' : ''}"></span>${on ? 'Retirer' : 'Ajouter'}</span></button>`;
   const body = () => {
-    const mine = devicesFor(s, profile).filter(switchable);
+    const mine = devicesFor(s, app.profile).filter(switchable);
     const library = app.book.gear.filter((d) => switchable(d) && !s.chain.some((x) => sameGear(x, d)));
-    return `<p class="small muted">Touche un appareil pour l’ajouter à « ${esc(part.n)} » ou l’en retirer. Les autres parties ne changent pas.</p>
-      <div class="list mt-sm">${mine.map((d) => row(d, !isOff(d, part), `data-g="chain" data-id="${d.id}"`)).join('')}${library.map((d) => row(d, false, `data-g="gear" data-id="${d.id}"`)).join('')}</div>
+    const scope = s.parts.length > 1
+      ? `<div class="seg" role="group" aria-label="Où ajouter"><button type="button" data-g="scope" data-all="" aria-pressed="${!all}">Cette partie : ${esc(part.n)}</button><button type="button" data-g="scope" data-all="1" aria-pressed="${all}">Tout le morceau</button></div>`
+      : '';
+    return `${scope}<p class="small muted mt-sm">${all ? `S’applique aux ${s.parts.length} parties d’un coup.` : `Ne change que « ${esc(part.n)} ».`}</p>
+      <div class="list mt-sm">${mine.map((d) => row(d, targets().every((p) => !isOff(d, p)), usageText(d, s), `data-g="chain" data-id="${d.id}"`)).join('')}${library.map((d) => row(d, false, 'non utilisé', `data-g="gear" data-id="${d.id}"`)).join('')}</div>
       <button type="button" class="btn btn-primary btn-block mt" data-g="close">Terminé</button>`;
   };
-  openSheet({ title: `Pédales · ${part.n}`, body: body() });
+  openSheet({ title: 'Ajouter ou retirer une pédale', body: body() });
   sheetEl().addEventListener('click', (e) => {
     const b = e.target.closest('[data-g]');
     if (!b) return;
-    if (b.dataset.g === 'close') return closeSheet();
-    if (b.dataset.g === 'gear') {
-      const tpl = app.book.gear.find((d) => d.id === b.dataset.id);
-      app.commit(`${tpl.n} ajouté · ${part.n}`, () => addToPart(s, part, tpl, app.book.gear));
-    } else {
-      const d = s.chain.find((x) => x.id === b.dataset.id);
-      const on = isOff(d, part);
-      app.commit(`${d.n} ${on ? 'ajouté' : 'retiré'} · ${part.n}`, () => setPower(d, part, on));
+    const { g, id } = b.dataset;
+    if (g === 'close') return closeSheet();
+    if (g === 'scope') all = !!b.dataset.all;
+    if (g === 'gear') {
+      const tpl = app.book.gear.find((d) => d.id === id);
+      app.commit(`${tpl.n} ajouté · ${where()}`, () => addToParts(s, targets(), tpl, app.book.gear));
+    }
+    if (g === 'chain') {
+      const d = s.chain.find((x) => x.id === id);
+      const on = targets().some((p) => isOff(d, p));
+      app.commit(`${d.n} ${on ? 'ajouté' : 'retiré'} · ${where()}`, () => targets().forEach((p) => setPower(d, p, on)));
     }
     updateSheet(body());
   });
@@ -328,30 +346,31 @@ export function partGearSheet(app) {
 /** Chaîne du morceau : ordre du signal, ajout depuis la bibliothèque, options de modèle. */
 export function chainSheet(app) {
   const s = app.song();
-  const part = app.currentPart();
   const body = () => {
     const dup = duplicatesOf(s);
-    const library = app.book.gear.filter((d) => !s.chain.some((x) => sameGear(x, d)));
-    return `<p class="small muted">Dans le sens du signal : guitare → pédales → ampli. Cette liste vaut pour tout le morceau ; le profil choisit l’ampli affiché.</p>
+    // guitare ou ampli absent du morceau ; les pédales s'ajoutent dans partGearSheet
+    const library = app.book.gear.filter((d) => !switchable(d) && !s.chain.some((x) => sameGear(x, d)));
+    return `<p class="small muted">Dans le sens du signal : guitare → pédales → ampli. Ici, tu changes l’ordre ou tu retires un appareil de tout le morceau.</p>
+    <button type="button" class="btn btn-block mt-sm" data-c="pedals">${icon('add')}Ajouter ou retirer une pédale</button>
     ${dup.length ? `<div class="callout mt-sm">${plural(dup.length, 'appareil')} en double dans la chaîne.<br><button class="btn btn-sm mt-sm" data-c="dedupe">Retirer les doublons</button></div>` : ''}
     <div class="list mt-sm">${s.chain.map((d, i) => {
       const m = MODELS[d.kind];
       const modBtns = m?.mods ? Object.entries(m.mods).map(([k, mod]) => `<button class="btn btn-sm" data-c="mod" data-id="${d.id}" data-k="${k}">${(d.mods || []).includes(k) ? 'Retirer' : 'Ajouter'} : ${esc(mod.label)}</button>`).join('') : '';
-      return `<div class="item" style="flex-wrap:wrap"><span class="chain-node" style="width:auto"><span class="nbox" style="${tileStyle(tileColor(d))}">${deviceIcon(d)}</span></span><span class="grow"><b>${esc(d.n)}</b><small>${esc(d.brand || '')} ${esc(d.model || '')}${isUnused(d, s) ? ' · non utilisé' : ''}</small></span>
+      return `<div class="item" style="flex-wrap:wrap"><span class="chain-node" style="width:auto"><span class="nbox" style="${tileStyle(tileColor(d))}">${deviceIcon(d)}</span></span><span class="grow"><b>${esc(d.n)}</b><small>${esc(d.brand || '')} ${esc(d.model || '')}${switchable(d) ? `<br>${esc(usageText(d, s))}` : ''}</small></span>
         <button class="icon-btn" data-c="up" data-id="${d.id}" ${i ? '' : 'disabled'} aria-label="Monter">${icon('up')}</button><button class="icon-btn" data-c="down" data-id="${d.id}" ${i < s.chain.length - 1 ? '' : 'disabled'} aria-label="Descendre">${icon('down')}</button><button class="icon-btn btn-danger" data-c="del" data-id="${d.id}" aria-label="Retirer">${icon('trash')}</button>
         ${modBtns ? `<div class="row wrap" style="width:100%">${modBtns}</div>` : ''}</div>`;
     }).join('')}</div>
-    ${library.length ? `<p class="eyebrow mt">Ajouter</p><p class="small muted">Une pédale ajoutée est allumée dans « ${esc(part.n)} » seulement.</p>
-    <div class="row wrap mt-sm">${library.map((d) => `<button class="btn btn-sm" data-c="add" data-id="${d.id}">${icon('add')}${esc(d.n)}</button>`).join('')}</div>` : ''}`;
+    ${library.length ? `<p class="eyebrow mt">Ajouter</p>    <div class="row wrap mt-sm">${library.map((d) => `<button class="btn btn-sm" data-c="add" data-id="${d.id}">${icon('add')}${esc(d.n)}</button>`).join('')}</div>` : ''}`;
   };
   openSheet({ title: 'Chaîne du morceau', body: body() });
   sheetEl().addEventListener('click', async (e) => {
     const b = e.target.closest('[data-c]');
     if (!b) return;
     const { c, id } = b.dataset;
+    if (c === 'pedals') return partGearSheet(app);
     if (c === 'add') {
       const tpl = app.book.gear.find((d) => d.id === id);
-      app.commit(`${tpl.n} ajouté · ${part.n}`, () => addToPart(s, part, tpl, app.book.gear));
+      app.commit(`${tpl.n} ajouté au morceau`, () => addToParts(s, s.parts, tpl, app.book.gear));
       return updateSheet(body());
     }
     if (c === 'dedupe') {

@@ -182,21 +182,25 @@ test('matériel éteint dans une partie', async () => {
 });
 
 test('ajout à une partie : allumée ici seulement, une seule fois, à sa place dans la chaîne', async () => {
-  const { addToPart, isOff, setPower, setInAllParts, changedFromPrev } = await import('../app/js/core/model.js');
+  const { addToParts, partsUsing, isOff, setPower, setInAllParts, changedFromPrev } = await import('../app/js/core/model.js');
   const gear = ['strat_hss', 'ts9', 'rat2', 'zoom_ms70', 'rc5', 'vox_ad30vt'].map((k) => deviceFromModel(k));
   gear[2].f.find((f) => f.key === 'on').v = true; // même si elle est allumée dans la bibliothèque
   const s = songWith(['strat_hss', 'zoom_ms70', 'vox_ad30vt']);
   const [a, b] = s.parts;
-  const rat = addToPart(s, a, gear[2], gear);
+  const rat = addToParts(s, [a], gear[2], gear);
   assert.deepEqual(s.chain.map((d) => d.kind), ['strat_hss', 'rat2', 'zoom_ms70', 'vox_ad30vt']);
   assert.equal(isOff(rat, a), false);
   assert.equal(isOff(rat, b), true);
-  const rc = addToPart(s, b, gear[4], gear);
+  const rc = addToParts(s, [b], gear[4], gear);
   assert.equal(s.chain.indexOf(rc), 3, 'RC-5 avant l’ampli');
   assert.equal(isOff(rc, a), true);
   assert.equal(isOff(rc, b), false);
   setPower(rc, b, false);
   assert.equal(isOff(rc, b), true);
+  setPower(rat, b, true); // déjà dans la chaîne grâce à la partie A : on peut l'ajouter à B
+  assert.deepEqual(partsUsing(rat, s), [a, b]);
+  assert.deepEqual(partsUsing(addToParts(s, s.parts, gear[1], gear), s), [a, b], 'tout le morceau');
+  assert.equal(s.chain.filter((d) => d.kind === 'rat2').length, 1);
   const vol = rat.f.find((f) => f.key === 'volume');
   b.o[vol.id] = 9;
   assert.ok(changedFromPrev(vol, s, b) && !changedFromPrev(vol, s, a));
