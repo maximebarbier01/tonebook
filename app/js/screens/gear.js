@@ -261,7 +261,7 @@ function assignSheet(app, p) {
   const zoomSongs = app.book.songs.filter((s) => s.chain.some((d) => d.kind === 'zoom_ms70'));
   openSheet({
     title: `Assigner « ${p.name} »`,
-    body: `<p class="small muted">Le Zoom des morceaux cochés utilisera ce patch (valeurs de base). Leurs anciens effets sont gardés dans un patch à part, rien n’est perdu.</p>
+    body: `<p class="small muted">Le Zoom des morceaux cochés utilisera ce patch. Leurs anciens effets sont gardés dans un patch à part, rien n’est perdu.</p>
       <form><div class="list mt-sm">${zoomSongs.map((s) => {
         const on = s.chain.some((d) => d.patchId === p.id);
         return `<label class="item checkline"><input type="checkbox" name="s:${s.id}" ${on ? 'checked' : ''}><span class="grow"><b>${esc(s.title)}</b><small>${esc(s.artist)}</small></span></label>`;

@@ -5,7 +5,7 @@ import { esc, uid, move, plural } from '../core/util.js';
 import { transition, actionOf } from '../core/model.js';
 import { cover } from '../ui/covers.js';
 import { icon } from '../ui/icons.js';
-import { openSheet, closeSheet, confirmSheet } from '../ui/sheet.js';
+import { openSheet, closeSheet, confirmSheet, sheetEl } from '../ui/sheet.js';
 
 export function render(app) {
   return app.route.name === 'setlist' ? detail(app) : list(app);
@@ -89,7 +89,7 @@ export const actions = {
     const l = app.book.setlists.find((x) => x.id === app.route.id);
     const paint = () => `<p class="small muted">Touche un morceau pour l’ajouter à la fin. Un même titre peut apparaître plusieurs fois.</p><div class="list mt-sm">${app.book.songs.map((s) => `<button class="item" data-add="${s.id}"><span class="cover" style="width:40px;height:40px">${cover(s.cover)}</span><span class="grow"><b>${esc(s.title)}</b><small>${esc(s.artist)}</small></span>${l.songIds.includes(s.id) ? `<span class="badge">${l.songIds.filter((x) => x === s.id).length}×</span>` : icon('add')}</button>`).join('')}</div>`;
     openSheet({ title: 'Ajouter des morceaux', body: paint() });
-    const dlg = document.querySelector('dialog.sheet');
+    const dlg = sheetEl();
     dlg.onclick = (ev) => {
       const b = ev.target.closest('[data-add]');
       if (!b) return;

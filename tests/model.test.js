@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { migrateV1 } from '../app/js/core/migrate.js';
 import { validate, emptyBook } from '../app/js/core/schema.js';
-import { val, isOverridden, devicesFor, diff, deviceFromModel, newPart, overrideCount, currentProfile } from '../app/js/core/model.js';
+import { val, isOverridden, devicesFor, diff, deviceFromModel, newPart, currentProfile } from '../app/js/core/model.js';
 import { PRESETS, applyPreset, capturePreset } from '../app/js/data/presets.js';
 import { controlDoc, zoneText, searchDocs, DOCS } from '../app/js/data/docs.js';
 import { MODELS } from '../app/js/data/gear-models.js';
@@ -54,7 +54,6 @@ test('différences : ordre éteindre → régler → allumer, réglages dormants
   b.o[p(ts, 'drive').id] = 9; // TS9 éteint dans b : réglage à préparer
   const types = diff(s, a, b).map((c) => `${c.type}:${c.device.n}${c.dormant ? ':dormant' : ''}`);
   assert.deepEqual(types, ['off:TS9', 'set:RAT', 'on:RAT', 'set:TS9:dormant']);
-  assert.equal(overrideCount(s, b, null, null), 4);
 });
 
 test('sons proposés : 9 sons, valeurs dans les plages réelles des appareils', () => {
@@ -180,4 +179,62 @@ test('matériel éteint dans une partie', async () => {
   b.o[f(rc, 'state').id] = 'Lecture';
   assert.equal(isOff(rc, a), true);
   assert.equal(isOff(rc, b), false);
+});
+
+test('ajout à une partie : allumée ici seulement, une seule fois, à sa place dans la chaîne', async () => {
+  const { addToPart, isOff, setPower, setInAllParts, changedFromPrev } = await import('../app/js/core/model.js');
+  const gear = ['strat_hss', 'ts9', 'rat2', 'zoom_ms70', 'rc5', 'vox_ad30vt'].map((k) => deviceFromModel(k));
+  gear[2].f.find((f) => f.key === 'on').v = true; // même si elle est allumée dans la bibliothèque
+  const s = songWith(['strat_hss', 'zoom_ms70', 'vox_ad30vt']);
+  const [a, b] = s.parts;
+  const rat = addToPart(s, a, gear[2], gear);
+  assert.deepEqual(s.chain.map((d) => d.kind), ['strat_hss', 'rat2', 'zoom_ms70', 'vox_ad30vt']);
+  assert.equal(isOff(rat, a), false);
+  assert.equal(isOff(rat, b), true);
+  const rc = addToPart(s, b, gear[4], gear);
+  assert.equal(s.chain.indexOf(rc), 3, 'RC-5 avant l’ampli');
+  assert.equal(isOff(rc, a), true);
+  assert.equal(isOff(rc, b), false);
+  setPower(rc, b, false);
+  assert.equal(isOff(rc, b), true);
+  const vol = rat.f.find((f) => f.key === 'volume');
+  b.o[vol.id] = 9;
+  assert.ok(changedFromPrev(vol, s, b) && !changedFromPrev(vol, s, a));
+  setInAllParts(vol, s, 12);
+  assert.deepEqual([val(vol, a), val(vol, b)], [12, 12]);
+});
+
+test('doublons : on garde celui qui sert', async () => {
+  const { duplicatesOf } = await import('../app/js/core/model.js');
+  const s = songWith(['strat_hss', 'rat2', 'rat2', 'rat2']);
+  s.parts[1].o[s.chain[2].f.find((f) => f.key === 'on').id] = true;
+  assert.deepEqual(duplicatesOf(s), [s.chain[1], s.chain[3]]);
+});
+
+test('démarrage du morceau : pédales allumées et réglages principaux', async () => {
+  const { startActions } = await import('../app/js/core/model.js');
+  const s = songWith(['strat_hss', 'ts9', 'rat2']);
+  s.chain[0].f.find((f) => f.key === 'pickup').v = '5 · Manche';
+  s.parts[0].o[s.chain[2].f.find((f) => f.key === 'on').id] = true;
+  assert.deepEqual(startActions(s, s.parts[0]).map((c) => `${c.type}:${c.device.kind}`), ['set:strat_hss', 'on:rat2']);
+});
+
+test('nouveau morceau : guitare, Zoom et amplis ; un son ajoute ses pédales', async () => {
+  const { createSong } = await import('../app/js/screens/library.js');
+  const book = fresh();
+  const kinds = (from) => createSong(book, { title: 'X', artist: 'Y', from, structure: 'std' }).chain.map((d) => d.kind);
+  assert.deepEqual(kinds('gear'), ['strat_hss', 'zoom_ms70', 'vox_ad30vt', 'cube40gx']);
+  assert.ok(kinds('preset:garage-rock').includes('rat2') && !kinds('preset:garage-rock').includes('ts9'));
+});
+
+test('Ram’s Head : ajoutée une seule fois au matériel existant', async () => {
+  const { installNewModels } = await import('../app/js/core/model.js');
+  const book = fresh();
+  assert.equal(installNewModels(book), true);
+  assert.deepEqual(book.gear.slice(0, 5).map((d) => d.kind), ['strat_hss', 'ts9', 'rat2', 'rams_head', 'zoom_ms70']);
+  assert.equal(book.gear.filter((d) => d.kind === 'rams_head').length, 1);
+  validate(book);
+  book.gear = book.gear.filter((d) => d.kind !== 'rams_head');
+  assert.equal(installNewModels(book), false);
+  assert.ok(!book.gear.some((d) => d.kind === 'rams_head'), 'retirée : elle ne revient pas');
 });

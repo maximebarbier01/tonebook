@@ -1,26 +1,23 @@
 // Saisie précise d'une commande, dans une feuille modale.
-// Choix de la portée (cette partie / base), potard géant, curseur, ±, saisie numérique,
+// Choix de la portée (cette partie / toutes les parties), potard géant, curseur, ±, saisie numérique,
 // et l'explication du réglage (documentation intégrée).
 
 import { esc, clamp, snap } from '../core/util.js';
 import { fmt, isNumeric, fmtNum, UNIT_LABEL } from '../core/fields.js';
-import { val, isOverridden } from '../core/model.js';
+import { val, setInPart, setInAllParts } from '../core/model.js';
 import { openSheet, closeSheet, sheetEl } from './sheet.js';
 import { knobHTML } from './knob.js';
 import { controlDoc } from '../data/docs.js';
 import { paramHelp, helpFr } from '../data/zoom.js';
 import { icon } from './icons.js';
 
-/** Applique une valeur à la partie courante ou à la base. */
+/** Applique une valeur : 'part' = partie courante, 'all' = toutes les parties, 'base' = matériel ou patch. */
 export function setFieldValue(app, loc, value, scope, label, { quiet = false } = {}) {
   const part = loc.scope === 'song' ? app.currentPart() : null;
   app.commit(label, () => {
-    if (scope === 'part' && part) {
-      if (value === loc.field.v) delete part.o[loc.field.id];
-      else part.o[loc.field.id] = value;
-    } else {
-      loc.field.v = value;
-    }
+    if (part && scope === 'part') setInPart(loc.field, part, value);
+    else if (part) setInAllParts(loc.field, app.song(), value);
+    else loc.field.v = value;
   }, { quiet });
 }
 
@@ -28,8 +25,7 @@ export function openEditor(app, loc) {
   const { field: f, device, group } = loc;
   const part = loc.scope === 'song' ? app.currentPart() : null;
   let scope = part ? 'part' : 'base';
-  const current = () => (scope === 'part' ? val(f, part) : f.v);
-  let draft = current();
+  let draft = val(f, part);
   const kind = device?.kind;
   const doc = controlDoc(kind, f, device);
   const zoomHelp = !device || device.kind === 'zoom_ms70' ? paramHelp(group.zoom || group.n, f.n) : '';
@@ -38,11 +34,10 @@ export function openEditor(app, loc) {
   const title = `${f.n}`;
 
   function body() {
-    const overridden = isOverridden(f, part);
     const scopeSeg = part
-      ? `<div class="seg scope" role="group" aria-label="Appliquer à"><button type="button" data-scope="part" aria-pressed="${scope === 'part'}">Partie « ${esc(part.n)} »</button><button type="button" data-scope="base" aria-pressed="${scope === 'base'}">Base (toutes)</button></div>
-         <p class="base-hint">${scope === 'part' ? `Base : <b>${esc(fmt(f, f.v))}</b>${overridden ? ' · cette partie a sa propre valeur' : ' · la partie hérite de la base'}` : `Les parties sans valeur propre suivront ce réglage.`}</p>`
-      : `<p class="base-hint">${loc.scope === 'gear' ? 'Valeur de départ pour les nouvelles fiches' : loc.scope === 'patch' ? 'Valeur du patch (partagée par les morceaux qui l’utilisent)' : 'Base du morceau : valable pour toutes les parties'}</p>`;
+      ? `<div class="seg scope" role="group" aria-label="Appliquer à"><button type="button" data-scope="part" aria-pressed="${scope === 'part'}">Partie « ${esc(part.n)} »</button><button type="button" data-scope="all" aria-pressed="${scope === 'all'}">Toutes les parties</button></div>
+         <p class="base-hint">${scope === 'part' ? 'Les autres parties ne changent pas.' : `Remplace la valeur dans les ${app.song().parts.length} parties.${group !== device && device?.patchId ? ' Patch partagé : les autres morceaux qui l’utilisent changent aussi.' : ''}`}</p>`
+      : `<p class="base-hint">${loc.scope === 'gear' ? 'Valeur de départ pour les nouvelles fiches' : 'Valeur du patch (partagée par les morceaux qui l’utilisent)'}</p>`;
     let input = '';
     if (isNumeric(f)) {
       const v = draft ?? (f.u === 'h' ? 12 : null);
@@ -58,8 +53,7 @@ export function openEditor(app, loc) {
     } else {
       input = `<input class="input" data-text autocomplete="off" autocorrect="off" autocapitalize="${f.maxLength ? 'characters' : 'sentences'}" spellcheck="false" enterkeyhint="done" value="${esc(draft ?? '')}" ${f.maxLength ? `maxlength="${f.maxLength}"` : ''} aria-label="${esc(f.n)}">${f.maxLength ? `<p class="base-hint mt-sm">${f.maxLength} caractères maximum sur l’appareil</p>` : ''}<button type="button" class="btn btn-primary btn-block mt" data-save>Enregistrer</button>`;
     }
-    const reset = part && overridden && scope === 'part' ? `<button type="button" class="btn btn-block mt-sm" data-reset>${icon('undo')}Revenir à la base (${esc(fmt(f, f.v))})</button>` : '';
-    return `<p class="eyebrow">${esc(where)}</p>${scopeSeg}${input}${reset}${helpHTML(doc, zoomHelp, f)}`;
+    return `<p class="eyebrow">${esc(where)}</p>${scopeSeg}${input}${helpHTML(doc, zoomHelp, f)}`;
   }
 
   const apply = (v, label) => {
@@ -69,16 +63,12 @@ export function openEditor(app, loc) {
 
   function wire() {
     const el = sheetEl();
-    el.querySelectorAll('[data-scope]').forEach((b) => (b.onclick = () => { scope = b.dataset.scope; draft = current(); refresh(); }));
+    el.querySelectorAll('[data-scope]').forEach((b) => (b.onclick = () => { scope = b.dataset.scope; refresh(); }));
     el.querySelectorAll('[data-pick]').forEach((b) => (b.onclick = () => {
       const raw = b.dataset.pick;
       apply(f.u === 'on' ? raw === 'true' : raw);
     }));
     el.querySelector('[data-clear]')?.addEventListener('click', () => apply(null, `${f.n} : non renseigné`));
-    el.querySelector('[data-reset]')?.addEventListener('click', () => {
-      closeSheet();
-      app.commit(`${f.n} : retour à la base`, () => delete part.o[f.id]);
-    });
     const text = el.querySelector('[data-text]');
     if (text) {
       el.querySelector('[data-save]').onclick = () => apply(text.value);
@@ -106,7 +96,7 @@ export function openEditor(app, loc) {
     }));
     el.querySelector('[data-save]').onclick = () => apply(draft === undefined ? null : draft);
     // le potard géant : relâché → valeur provisoire (enregistrée avec « Enregistrer »)
-    el.addEventListener('knob-preview', (e) => show(e.detail));
+    el.querySelector('.editor-top').addEventListener('knob-preview', (e) => show(e.detail));
   }
 
   function refresh() {

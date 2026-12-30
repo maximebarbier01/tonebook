@@ -1,11 +1,13 @@
 // Écran « Morceaux » : recherche, filtres, reprise rapide, création d'une fiche.
 
 import { esc, norm, uid, plural } from '../core/util.js';
-import { STATUSES, newPart, freshCopy, deviceFromModel } from '../core/model.js';
+import { STATUSES, newPart, freshCopy, deviceFromModel, powerDown, isOff, val } from '../core/model.js';
 import { cover, COVER_COUNT } from '../ui/covers.js';
 import { icon, logo } from '../ui/icons.js';
 import { openSheet, closeSheet } from '../ui/sheet.js';
 import { PRESETS, applyPreset } from '../data/presets.js';
+import { CATS } from '../data/gear-models.js';
+import { powerField } from '../core/fields.js';
 import { profileSheet } from './settings.js';
 
 const FILTERS = [
@@ -118,15 +120,28 @@ export function newSongSheet(app, presetId = '') {
   });
 }
 
+/** Pédales et looper : présents dans une nouvelle fiche seulement si le son choisi les allume. */
+const onDemand = (d) => d.cat === CATS.pedal || d.cat === CATS.looper;
+
 export function createSong(book, d) {
   const names = { std: ['Intro', 'Couplet', 'Refrain', 'Solo', 'Outro'], vc: ['Couplet', 'Refrain'], one: ['Morceau'] }[d.structure] || ['Intro'];
-  let chain, notes = '', source = 'perso', presetId = null, basePart = null;
+  let chain, notes = '', source = 'perso', presetId = null;
   const [kind, ref] = String(d.from || 'gear').split(':');
   if (kind === 'song') {
     const src = book.songs.find((s) => s.id === ref);
-    chain = src.chain.map((x) => (x.patchId ? { ...freshCopy(x), patchId: x.patchId } : freshCopy(x)));
+    // les réglages de la première partie du morceau copié servent de départ
+    chain = src.chain.map((x) => {
+      const c = freshCopy(x);
+      c.f.forEach((f, i) => (f.v = val(x.f[i], src.parts[0])));
+      return c;
+    });
   } else {
     chain = book.gear.length ? book.gear.map(freshCopy) : ['strat_hss', 'ts9', 'rat2', 'zoom_ms70', 'rc5', 'vox_ad30vt', 'cube40gx'].map((k) => deviceFromModel(k));
+    // départ : guitare, Zoom et amplis ; les autres pédales s'ajoutent partie par partie
+    for (const x of chain) {
+      if (onDemand(x)) powerDown(x);
+      else if (x.cat === CATS.multi && powerField(x)) powerField(x).v = true;
+    }
     if (kind === 'preset' || kind === 'user') {
       const preset = kind === 'preset' ? PRESETS.find((p) => p.id === ref) : book.presets.find((p) => p.id === ref);
       if (preset) {
@@ -136,6 +151,7 @@ export function createSong(book, d) {
         presetId = preset.id;
       }
     }
+    chain = chain.filter((x) => !onDemand(x) || !isOff(x, null));
   }
   return {
     id: uid(),

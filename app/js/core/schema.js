@@ -1,7 +1,7 @@
 // Structure d'un carnet v2, création d'un carnet vide et validation.
 
 import { UNITS } from './fields.js';
-import { DEFAULT_PROFILES } from './model.js';
+import { DEFAULT_PROFILES, newPart } from './model.js';
 import { clone } from './util.js';
 
 export const SCHEMA = 2;
@@ -54,10 +54,12 @@ export function normalize(book) {
   for (const s of b.songs) {
     s.info ??= {};
     s.variants ??= [];
-    s.parts ??= [];
-    for (const p of s.parts) {
-      p.o ??= {};
-      p.kind ??= 'custom';
+    for (const v of [s, ...s.variants]) {
+      if (!v.parts?.length) v.parts = [newPart('Morceau', 'custom')]; // on règle toujours une partie
+      for (const p of v.parts) {
+        p.o ??= {};
+        p.kind ??= 'custom';
+      }
     }
   }
   return b;

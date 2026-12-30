@@ -1,5 +1,5 @@
 // Écran « Fiche chanson ».
-// - Frise des parties (Base + parties colorées par type, avec le nombre d'écarts)
+// - Frise des parties (colorées par type, avec le nombre de changements depuis la précédente)
 // - Vue Réglages : le matériel du profil, en représentation graphique
 // - Vue Changements : uniquement ce qui change entre deux parties
 // - Menu : infos, chaîne, versions, impression, son réutilisable, suppression
@@ -7,14 +7,14 @@
 import { esc, uid, move, clone, plural } from '../core/util.js';
 import { fmt } from '../core/fields.js';
 import {
-  devicesFor, diff, actionOf, overrideCount, PART_KINDS, inferKind, newPart, freshCopy, deviceFromModel,
-  STATUSES, val, missingCount, effectsOf, isUnused, isOff,
+  devicesFor, diff, actionOf, startActions, PART_KINDS, inferKind, newPart, deviceFromModel, STATUSES, val,
+  missingCount, isUnused, isOff, switchable, sameGear, setPower, addToPart, duplicatesOf,
 } from '../core/model.js';
 import { MODELS, SOURCE_LEVELS } from '../data/gear-models.js';
 import { renderDevice, chainStrip, deviceColor, tileStyle, tileColor } from '../ui/devices.js';
 import { cover, COVER_COUNT } from '../ui/covers.js';
 import { icon, deviceIcon } from '../ui/icons.js';
-import { openSheet, closeSheet, confirmSheet } from '../ui/sheet.js';
+import { openSheet, closeSheet, updateSheet, confirmSheet, sheetEl } from '../ui/sheet.js';
 import { capturePreset } from '../data/presets.js';
 import { patchSheet } from './gear.js';
 import { fxInfoSheet } from './gear.js';
@@ -54,15 +54,14 @@ export function render(app) {
     <div class="seg mt" role="group" aria-label="Profil de jeu">${app.book.profiles.map((p) => `<button type="button" data-act="profile-set" data-id="${p.id}" aria-pressed="${p.id === profile.id}">${icon(p.icon || 'user')}${esc(p.name)}</button>`).join('')}</div>
 
     <div class="parts-rail" role="group" aria-label="Parties du morceau">
-      <button type="button" class="part-chip" data-act="part-pick" data-id="" aria-pressed="${!part}" style="--kc:var(--ink)"><i></i><b>Base</b><small>commun</small></button>
-      ${s.parts.map((p) => {
-        const n = overrideCount(s, p, profile, app.book);
-        return `<button type="button" class="part-chip" data-act="part-pick" data-id="${p.id}" aria-pressed="${part?.id === p.id}" style="--kc:${PART_KINDS[p.kind]?.color || 'var(--k-custom)'}"><i></i><b>${esc(p.n)}</b>${n ? `<small class="n">● ${plural(n, 'écart')}</small>` : '<small>= base</small>'}</button>`;
+      ${s.parts.map((p, i) => {
+        const n = i ? diff(s, s.parts[i - 1], p, { profile, book: app.book }).filter((c) => !c.dormant).length : 0;
+        return `<button type="button" class="part-chip" data-act="part-pick" data-id="${p.id}" aria-pressed="${part === p}" style="--kc:${PART_KINDS[p.kind]?.color || 'var(--k-custom)'}"><i></i><b>${esc(p.n)}</b>${n ? `<small class="n">● ${plural(n, 'changement')}</small>` : `<small>${i ? 'même son' : 'départ'}</small>`}</button>`;
       }).join('')}
       <button type="button" class="part-chip add" data-act="part-new" aria-label="Ajouter une partie">${icon('add')}</button>
     </div>
 
-    ${part ? partPanel(part, s) : basePanel(s, profile, app)}
+    ${partPanel(part, s, profile)}
 
     <div class="seg mt" role="group" aria-label="Affichage"><button type="button" data-act="view" data-v="settings" aria-pressed="${u.view === 'settings'}">${icon('knob')}Réglages</button><button type="button" data-act="view" data-v="changes" aria-pressed="${u.view === 'changes'}">${icon('diff')}Changements</button></div>
 
@@ -70,52 +69,48 @@ export function render(app) {
   </main>`;
 }
 
-function basePanel(s, profile, app) {
-  const miss = missingCount(s, profile, app.book);
-  return `<div class="callout">${icon('info', '')} <b>Base du morceau</b> : ces réglages valent pour toutes les parties, sauf les valeurs qu’une partie remplace (pastille <span class="dot" style="vertical-align:middle"></span>).${miss ? `<br><span style="color:var(--warn)"><b>${plural(miss, 'réglage')} à renseigner</b> pour le profil ${esc(profile.name)}.</span>` : ''}</div>`;
-}
-
-function partPanel(p, s) {
+function partPanel(p, s, profile) {
+  const miss = missingCount(s, p, profile);
   const i = s.parts.indexOf(p);
-  return `<div class="card-flat part-panel"><div class="grow"><div class="row"><span class="dot" style="background:${PART_KINDS[p.kind]?.color}"></span><b>${esc(p.n)}</b><span class="badge">${esc(PART_KINDS[p.kind]?.label || 'Perso')}</span>${p.time ? `<span class="badge">${esc(p.time)}</span>` : ''}<span class="tiny muted">${i + 1}/${s.parts.length}</span></div>${p.note ? `<p class="note mt-sm">${esc(p.note)}</p>` : '<p class="tiny muted mt-sm">Touche un réglage : il ne changera que dans cette partie.</p>'}</div>
+  return `<div class="card-flat part-panel"><div class="grow"><div class="row"><span class="dot" style="background:${PART_KINDS[p.kind]?.color}"></span><b>${esc(p.n)}</b><span class="badge">${esc(PART_KINDS[p.kind]?.label || 'Perso')}</span>${p.time ? `<span class="badge">${esc(p.time)}</span>` : ''}<span class="tiny muted">${i + 1}/${s.parts.length}</span></div>${p.note ? `<p class="note mt-sm">${esc(p.note)}</p>` : '<p class="tiny muted mt-sm">Touche un réglage : il ne changera que dans cette partie.</p>'}${miss ? `<p class="tiny mt-sm" style="color:var(--warn)"><b>${plural(miss, 'réglage')} à renseigner</b></p>` : ''}</div>
     <button type="button" class="icon-btn" data-act="part-menu" data-id="${p.id}" aria-label="Options de la partie">${icon('more')}</button></div>`;
 }
 
 function settingsView(app, s, part, devices) {
-  const u = app.songUI();
-  const ctx = { song: s, part, book: app.book, editable: true, openFx: u.openFx };
+  const ctx = { song: s, part, book: app.book, editable: true, openFx: app.songUI().openFx };
   // seul le matériel en service dans la partie affichée apparaît
-  // (le reste se réaffiche depuis « Modifier la chaîne » pour l'allumer)
-  const off = devices.filter((d) => isOff(d, part));
-  const shown = u.showUnused ? devices : devices.filter((d) => !off.includes(d));
-  return `${chainStrip(shown, part)}<div class="mt-sm">${shown.map((d) => `<div id="dev-${d.id}">${renderDevice(d, ctx)}</div>`).join('')}</div>
-    ${u.showUnused && off.length ? `<button type="button" class="btn btn-block btn-ghost" data-act="toggle-unused">Masquer le matériel éteint ici (${off.map((d) => esc(d.n)).join(', ')})</button>` : ''}
-    <button type="button" class="btn btn-block" data-act="chain-edit">${icon('gear')}Modifier la chaîne de ce morceau</button>`;
+  const shown = devices.filter((d) => !isOff(d, part));
+  return `${chainStrip(shown, part)}
+    <button type="button" class="btn btn-block mt-sm" data-act="part-gear">${icon('add')}Ajouter ou retirer une pédale</button>
+    <div class="mt-sm">${shown.map((d) => `<div id="dev-${d.id}">${renderDevice(d, ctx)}</div>`).join('')}</div>
+    <button type="button" class="btn btn-block" data-act="chain-edit">${icon('gear')}Chaîne du morceau : ordre et matériel</button>`;
 }
 
-/** Vue Changements. Sur la base : feuille de route de toutes les parties. */
+/** Vue Changements : depuis la partie précédente, une autre partie, ou tout le morceau d'un coup. */
 function changesView(app, s, part, profile) {
   const book = app.book;
-  if (!part) {
-    return `<p class="eyebrow">Feuille de route · profil ${esc(profile.name)}</p><div class="card mt-sm">${s.parts.map((p, i) => {
-      const prev = i ? s.parts[i - 1] : null;
-      const list = diff(s, prev, p, { profile, book }).filter((c) => !c.dormant);
-      return `<div class="change" style="align-items:flex-start"><div class="cic" style="--dev:${PART_KINDS[p.kind]?.color}">${i + 1}</div><div class="grow"><b>${esc(p.n)}</b>${list.length ? list.map((c) => actionLine(c)).join('') : `<small>${i ? 'Même son que la partie précédente' : 'Son de base'}</small>`}</div><button class="btn btn-sm btn-ghost" data-act="part-pick" data-id="${p.id}">Voir</button></div>`;
-    }).join('')}</div>`;
-  }
   const u = app.songUI();
   const idx = s.parts.indexOf(part);
-  const fromId = u.compare === 'prev' ? (idx > 0 ? s.parts[idx - 1].id : 'base') : u.compare;
-  const from = fromId === 'base' ? null : s.parts.find((p) => p.id === fromId) || null;
-  const list = diff(s, from, part, { profile, book });
+  const others = s.parts.filter((p) => p !== part);
+  const mode = u.compare === 'all' || others.some((p) => p.id === u.compare) ? u.compare : 'prev';
+  const opts = [['prev', idx ? `Partie précédente (${s.parts[idx - 1].n})` : 'Début du morceau'], ['all', 'Feuille de route (tout le morceau)'], ...others.map((p) => [p.id, p.n])];
+  const select = `<select class="select grow" data-change="compare" aria-label="Partie de départ">${opts.map(([v, l]) => `<option value="${esc(v)}" ${mode === v ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
+  const actionsAt = (i) => (i ? diff(s, s.parts[i - 1], s.parts[i], { profile, book }).filter((c) => !c.dormant) : startActions(s, s.parts[0], { profile }));
+  if (mode === 'all') {
+    return `<div class="card-flat"><span class="eyebrow">Comparer</span><div class="row mt-sm">${select}</div></div><div class="card mt-sm">${s.parts.map((p, i) => {
+      const list = actionsAt(i);
+      return `<div class="change" style="align-items:flex-start"><div class="cic" style="--dev:${PART_KINDS[p.kind]?.color}">${i + 1}</div><div class="grow"><b>${esc(p.n)}</b>${list.length ? list.map((c) => actionLine(c)).join('') : `<small>${i ? 'Même son que la partie précédente' : 'Rien à préparer'}</small>`}</div><button class="btn btn-sm btn-ghost" data-act="part-pick" data-id="${p.id}">Voir</button></div>`;
+    }).join('')}</div>`;
+  }
+  const from = mode === 'prev' ? s.parts[idx - 1] : s.parts.find((p) => p.id === mode);
+  const list = from ? diff(s, from, part, { profile, book }) : startActions(s, part, { profile });
   const urgent = list.filter((c) => !c.dormant);
   const dormant = list.filter((c) => c.dormant);
-  const opts = [['prev', 'Partie précédente'], ['base', 'Base'], ...s.parts.filter((p) => p !== part).map((p) => [p.id, p.n])];
   return `<div class="card-flat"><div class="spread"><span class="eyebrow">Comparer</span><span class="tiny muted">${plural(urgent.length, 'action')}</span></div>
-      <div class="row mt-sm"><select class="select grow" data-change="compare" aria-label="Partie de départ">${opts.map(([v, l]) => `<option value="${esc(v)}" ${u.compare === v ? 'selected' : ''}>${esc(l)}${v === 'prev' && idx > 0 ? ` (${esc(s.parts[idx - 1].n)})` : ''}</option>`).join('')}</select><span class="accent" style="font-weight:700">→</span><span class="badge" style="font-size:14px">${esc(part.n)}</span></div></div>
-    <div class="card mt-sm changes">${urgent.length ? urgent.map(changeRow).join('') : `<div class="empty">Même son : rien à toucher.</div>`}</div>
+      <div class="row mt-sm">${select}<span class="accent" style="font-weight:700">→</span><span class="badge" style="font-size:14px">${esc(part.n)}</span></div></div>
+    <div class="card mt-sm changes">${urgent.length ? urgent.map(changeRow).join('') : `<div class="empty">${from ? 'Même son : rien à toucher.' : 'Rien à préparer.'}</div>`}</div>
     ${dormant.length ? `<p class="eyebrow mt">À préparer (pédale éteinte)</p><div class="card mt-sm changes">${dormant.map(changeRow).join('')}</div>` : ''}
-    ${unchangedSummary(s, part, profile, book, list)}`;
+    ${unchangedSummary(s, part, profile, list)}`;
 }
 
 function changeRow(c) {
@@ -132,7 +127,7 @@ function actionLine(c) {
   return `<small style="display:block;color:var(--ink-2)">• ${esc(txt)}</small>`;
 }
 
-function unchangedSummary(s, part, profile, book, changes) {
+function unchangedSummary(s, part, profile, changes) {
   const touched = new Set(changes.map((c) => c.device.id));
   const same = devicesFor(s, profile).filter((d) => !touched.has(d.id) && !isOff(d, part));
   if (!same.length) return '';
@@ -155,7 +150,6 @@ export const actions = {
     document.querySelector('.part-chip[aria-pressed="true"]')?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
   },
   view: (el, e, app) => { app.songUI().view = el.dataset.v; app.render(); },
-  'toggle-unused': (el, e, app) => { const u = app.songUI(); u.showUnused = !u.showUnused; app.render(); },
   compare: (el, e, app) => { app.songUI().compare = el.value; app.render(); },
   'profile-set': (el, e, app) => app.commit(`Profil : ${app.book.profiles.find((p) => p.id === el.dataset.id).name}`, (b) => (b.settings.profileId = el.dataset.id), { quiet: true }),
   'scroll-dev': (el) => document.getElementById('dev-' + el.dataset.dev)?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
@@ -166,6 +160,7 @@ export const actions = {
   'part-menu': (el, e, app) => partMenu(app, el.dataset.id),
   'song-menu': (el, e, app) => songMenu(app),
   'song-info': (el, e, app) => songInfoSheet(app),
+  'part-gear': (el, e, app) => partGearSheet(app),
   'chain-edit': (el, e, app) => chainSheet(app),
 };
 
@@ -181,7 +176,7 @@ export function partSheet(app, part) {
       <label class="field"><span>Type (couleur)</span><select class="select" name="kind">${Object.entries(PART_KINDS).map(([k, v]) => `<option value="${k}" ${(part?.kind || '') === k ? 'selected' : ''}>${v.label}</option>`).join('')}<option value="" ${part ? '' : 'selected'}>Deviner d’après le nom</option></select></label>
       <label class="field"><span>Repère (minutage, mesures…)</span><input class="input" name="time" value="${esc(part?.time || '')}" placeholder="ex. 1:45 ou ×2"></label>
       <label class="field"><span>Indications de jeu</span><textarea class="textarea" name="note">${esc(part?.note || '')}</textarea></label>
-      ${part ? '' : `<label class="field"><span>Réglages de départ</span><select class="select" name="copy"><option value="">Hériter de la base</option>${s.parts.map((p) => `<option value="${p.id}">Copier « ${esc(p.n)} »</option>`).join('')}</select></label>`}
+      ${part ? '' : `<label class="field"><span>Réglages de départ</span><select class="select" name="copy">${s.parts.map((p) => `<option value="${p.id}" ${p === app.currentPart() ? 'selected' : ''}>Copier « ${esc(p.n)} »</option>`).join('')}</select></label>`}
       <button class="btn btn-primary btn-block mt">${part ? 'Enregistrer' : 'Ajouter'}</button></form>`,
     onSubmit: (d) => {
       closeSheet();
@@ -193,7 +188,7 @@ export function partSheet(app, part) {
           Object.assign(p, { time: d.time, note: d.note });
           const src = s.parts.find((x) => x.id === d.copy);
           if (src) p.o = clone(src.o);
-          const at = s.parts.findIndex((x) => x.id === app.songUI().partId);
+          const at = s.parts.indexOf(app.currentPart());
           s.parts.splice(at >= 0 ? at + 1 : s.parts.length, 0, p);
           app.songUI().partId = p.id;
         }
@@ -213,11 +208,11 @@ function partMenu(app, id) {
       <button class="item" data-m="dup">${icon('copy')}<span class="grow">Dupliquer la partie</span></button>
       <button class="item" data-m="left" ${i === 0 ? 'disabled' : ''}>${icon('up')}<span class="grow">Avancer dans le morceau</span></button>
       <button class="item" data-m="right" ${i === s.parts.length - 1 ? 'disabled' : ''}>${icon('down')}<span class="grow">Reculer dans le morceau</span></button>
-      <button class="item" data-m="reset" ${Object.keys(p.o).length ? '' : 'disabled'}>${icon('undo')}<span class="grow">Tout remettre comme la base<small>${plural(Object.keys(p.o).length, 'valeur personnalisée')}</small></span></button>
+      <button class="item" data-m="reset" ${i ? '' : 'disabled'}>${icon('undo')}<span class="grow">Même son que la partie précédente<small>${i ? `Reprend les réglages de « ${esc(s.parts[i - 1].n)} »` : 'C’est la première partie'}</small></span></button>
       <button class="item btn-danger" data-m="del" ${s.parts.length < 2 ? 'disabled' : ''}>${icon('trash')}<span class="grow">Supprimer la partie</span></button>
     </div>`,
   });
-  const el = document.querySelector('dialog.sheet');
+  const el = sheetEl();
   el.querySelectorAll('[data-m]').forEach((b) => (b.onclick = async () => {
     const m = b.dataset.m;
     if (m === 'edit') return partSheet(app, p);
@@ -225,9 +220,9 @@ function partMenu(app, id) {
     if (m === 'dup') app.commit('Partie dupliquée', () => { const c = { ...clone(p), id: uid(), n: p.n + ' (bis)' }; s.parts.splice(i + 1, 0, c); app.songUI().partId = c.id; });
     if (m === 'left') app.commit('Partie déplacée', () => move(s.parts, i, i - 1), { quiet: true });
     if (m === 'right') app.commit('Partie déplacée', () => move(s.parts, i, i + 1), { quiet: true });
-    if (m === 'reset') app.commit('Partie remise à la base', () => (p.o = {}));
+    if (m === 'reset') app.commit(`${p.n} : même son que ${s.parts[i - 1].n}`, () => (p.o = clone(s.parts[i - 1].o)));
     if (m === 'del' && (await confirmSheet('Supprimer la partie ?', `« ${esc(p.n)} » et ses réglages personnalisés seront supprimés. Tu pourras annuler juste après.`, { ok: 'Supprimer', danger: true })))
-      app.commit('Partie supprimée', () => { s.parts.splice(i, 1); app.songUI().partId = null; }, { history: true });
+      app.commit('Partie supprimée', () => { s.parts.splice(i, 1); app.songUI().partId = s.parts[Math.max(0, i - 1)].id; }, { history: true });
   }));
 }
 
@@ -300,57 +295,82 @@ export function songInfoSheet(app) {
   }));
 }
 
+/** Matériel d'une partie : un appui met l'appareil en service (ou le coupe) dans cette partie seulement. */
+export function partGearSheet(app) {
+  const s = app.song();
+  const part = app.currentPart();
+  const profile = app.profile;
+  const row = (d, on, attrs) => `<button type="button" class="item" ${attrs} aria-pressed="${on}"><span class="chain-node" style="width:auto"><span class="nbox" style="${tileStyle(tileColor(d))}">${deviceIcon(d)}</span></span><span class="grow"><b>${esc(d.n)}</b><small>${esc([d.brand, d.model].filter(Boolean).join(' '))}</small></span><span class="row" style="gap:7px"><span class="led ${on ? 'on' : ''}"></span>${on ? 'Utilisé' : 'Ajouter'}</span></button>`;
+  const body = () => {
+    const mine = devicesFor(s, profile).filter(switchable);
+    const library = app.book.gear.filter((d) => switchable(d) && !s.chain.some((x) => sameGear(x, d)));
+    return `<p class="small muted">Touche un appareil pour l’ajouter à « ${esc(part.n)} » ou l’en retirer. Les autres parties ne changent pas.</p>
+      <div class="list mt-sm">${mine.map((d) => row(d, !isOff(d, part), `data-g="chain" data-id="${d.id}"`)).join('')}${library.map((d) => row(d, false, `data-g="gear" data-id="${d.id}"`)).join('')}</div>
+      <button type="button" class="btn btn-primary btn-block mt" data-g="close">Terminé</button>`;
+  };
+  openSheet({ title: `Pédales · ${part.n}`, body: body() });
+  sheetEl().addEventListener('click', (e) => {
+    const b = e.target.closest('[data-g]');
+    if (!b) return;
+    if (b.dataset.g === 'close') return closeSheet();
+    if (b.dataset.g === 'gear') {
+      const tpl = app.book.gear.find((d) => d.id === b.dataset.id);
+      app.commit(`${tpl.n} ajouté · ${part.n}`, () => addToPart(s, part, tpl, app.book.gear));
+    } else {
+      const d = s.chain.find((x) => x.id === b.dataset.id);
+      const on = isOff(d, part);
+      app.commit(`${d.n} ${on ? 'ajouté' : 'retiré'} · ${part.n}`, () => setPower(d, part, on));
+    }
+    updateSheet(body());
+  });
+}
+
 /** Chaîne du morceau : ordre du signal, ajout depuis la bibliothèque, options de modèle. */
 export function chainSheet(app) {
   const s = app.song();
+  const part = app.currentPart();
   const body = () => {
-    const unused = s.chain.filter((d) => isUnused(d, s));
-    const u = app.songUI();
-    return `<p class="small muted">Dans le sens du signal : guitare → pédales → ampli. Les deux amplis restent dans la chaîne ; le profil choisit lequel s’affiche.</p>
-    <div class="card-flat mt-sm"><p class="small">Dans la fiche, chaque partie n’affiche que le matériel allumé (le RC-5 : en lecture ou avec rythme).${unused.length ? ` <b>Jamais utilisé dans ce morceau :</b> ${unused.map((d) => esc(d.n)).join(', ')}.` : ''} Pour allumer une pédale masquée, affichez tout le matériel.</p><button class="btn btn-sm mt-sm" data-c="show-unused">${u.showUnused ? 'N’afficher que le matériel allumé' : 'Afficher tout le matériel'}</button></div>
+    const dup = duplicatesOf(s);
+    const library = app.book.gear.filter((d) => !s.chain.some((x) => sameGear(x, d)));
+    return `<p class="small muted">Dans le sens du signal : guitare → pédales → ampli. Cette liste vaut pour tout le morceau ; le profil choisit l’ampli affiché.</p>
+    ${dup.length ? `<div class="callout mt-sm">${plural(dup.length, 'appareil')} en double dans la chaîne.<br><button class="btn btn-sm mt-sm" data-c="dedupe">Retirer les doublons</button></div>` : ''}
     <div class="list mt-sm">${s.chain.map((d, i) => {
       const m = MODELS[d.kind];
-      const modBtns = m?.mods ? Object.entries(m.mods).map(([k, mod]) => `<button class="btn btn-sm" data-c="mod" data-i="${i}" data-k="${k}">${(d.mods || []).includes(k) ? 'Retirer' : 'Ajouter'} : ${esc(mod.label)}</button>`).join('') : '';
+      const modBtns = m?.mods ? Object.entries(m.mods).map(([k, mod]) => `<button class="btn btn-sm" data-c="mod" data-id="${d.id}" data-k="${k}">${(d.mods || []).includes(k) ? 'Retirer' : 'Ajouter'} : ${esc(mod.label)}</button>`).join('') : '';
       return `<div class="item" style="flex-wrap:wrap"><span class="chain-node" style="width:auto"><span class="nbox" style="${tileStyle(tileColor(d))}">${deviceIcon(d)}</span></span><span class="grow"><b>${esc(d.n)}</b><small>${esc(d.brand || '')} ${esc(d.model || '')}${isUnused(d, s) ? ' · non utilisé' : ''}</small></span>
-        <button class="icon-btn" data-c="up" data-i="${i}" ${i ? '' : 'disabled'} aria-label="Monter">${icon('up')}</button><button class="icon-btn" data-c="down" data-i="${i}" ${i < s.chain.length - 1 ? '' : 'disabled'} aria-label="Descendre">${icon('down')}</button><button class="icon-btn btn-danger" data-c="del" data-i="${i}" aria-label="Retirer">${icon('trash')}</button>
+        <button class="icon-btn" data-c="up" data-id="${d.id}" ${i ? '' : 'disabled'} aria-label="Monter">${icon('up')}</button><button class="icon-btn" data-c="down" data-id="${d.id}" ${i < s.chain.length - 1 ? '' : 'disabled'} aria-label="Descendre">${icon('down')}</button><button class="icon-btn btn-danger" data-c="del" data-id="${d.id}" aria-label="Retirer">${icon('trash')}</button>
         ${modBtns ? `<div class="row wrap" style="width:100%">${modBtns}</div>` : ''}</div>`;
     }).join('')}</div>
-    <p class="eyebrow mt">Ajouter</p>
-    <div class="row wrap mt-sm">${app.book.gear.map((d) => `<button class="btn btn-sm" data-c="add" data-id="${d.id}">${icon('add')}${esc(d.n)}</button>`).join('')}</div>`;
+    ${library.length ? `<p class="eyebrow mt">Ajouter</p><p class="small muted">Une pédale ajoutée est allumée dans « ${esc(part.n)} » seulement.</p>
+    <div class="row wrap mt-sm">${library.map((d) => `<button class="btn btn-sm" data-c="add" data-id="${d.id}">${icon('add')}${esc(d.n)}</button>`).join('')}</div>` : ''}`;
   };
-  openSheet({ title: 'Chaîne de signal', body: body() });
-  const el = document.querySelector('dialog.sheet');
-  el.addEventListener('click', async (e) => {
+  openSheet({ title: 'Chaîne du morceau', body: body() });
+  sheetEl().addEventListener('click', async (e) => {
     const b = e.target.closest('[data-c]');
     if (!b) return;
-    const i = +b.dataset.i;
-    const c = b.dataset.c;
-    if (c === 'show-unused') {
-      const u = app.songUI();
-      u.showUnused = !u.showUnused;
-      closeSheet();
-      app.render();
-      return;
+    const { c, id } = b.dataset;
+    if (c === 'add') {
+      const tpl = app.book.gear.find((d) => d.id === id);
+      app.commit(`${tpl.n} ajouté · ${part.n}`, () => addToPart(s, part, tpl, app.book.gear));
+      return updateSheet(body());
     }
+    if (c === 'dedupe') {
+      const dup = duplicatesOf(s);
+      app.commit('Doublons retirés', () => { s.chain = s.chain.filter((d) => !dup.includes(d)); }, { history: true });
+      return updateSheet(body());
+    }
+    // par identifiant et non par position : la liste a pu changer depuis l'affichage
+    const i = s.chain.findIndex((d) => d.id === id);
+    const d = s.chain[i];
+    if (!d) return;
     if (c === 'del') {
-      const d = s.chain[i];
-      if (!(await confirmSheet('Retirer cet appareil ?', `« ${esc(d.n)} » et ses réglages dans ce morceau seront retirés. Tu peux annuler juste après.`, { ok: 'Retirer', danger: true }))) return chainSheet(app);
-      app.commit('Appareil retiré', () => s.chain.splice(i, 1));
+      if (await confirmSheet('Retirer cet appareil ?', `« ${esc(d.n)} » et ses réglages seront retirés de toutes les parties de ce morceau. Tu peux annuler juste après.`, { ok: 'Retirer', danger: true }))
+        app.commit(`${d.n} retiré du morceau`, () => { s.chain = s.chain.filter((x) => x !== d); });
       return chainSheet(app);
     }
     if (c === 'up') app.commit('Chaîne réordonnée', () => move(s.chain, i, i - 1), { quiet: true });
     if (c === 'down') app.commit('Chaîne réordonnée', () => move(s.chain, i, i + 1), { quiet: true });
-    if (c === 'add') {
-      const tpl = app.book.gear.find((d) => d.id === b.dataset.id);
-      app.commit(`${tpl.n} ajouté`, () => {
-        const copy = freshCopy(tpl);
-        const ampAt = s.chain.findIndex((d) => d.cat === 'Ampli');
-        if (tpl.cat !== 'Ampli' && tpl.cat !== 'Guitare' && ampAt >= 0) s.chain.splice(ampAt, 0, copy);
-        else s.chain.push(copy);
-      });
-    }
     if (c === 'mod') {
-      const d = s.chain[i];
       const k = b.dataset.k;
       const mod = MODELS[d.kind].mods[k];
       app.commit(`${mod.label} ${(d.mods || []).includes(k) ? 'retiré' : 'ajouté'}`, () => {
@@ -366,7 +386,7 @@ export function chainSheet(app) {
         }
       });
     }
-    el.querySelector('.sheet-body').innerHTML = body();
+    updateSheet(body());
   });
 }
 
@@ -405,15 +425,16 @@ function versionsSheet(app) {
 
 function presetSheet(app) {
   const s = app.song();
+  const part = app.currentPart();
   openSheet({
     title: 'Son réutilisable',
-    body: `<p class="small muted">Enregistre les réglages de <b>base</b> de « ${esc(s.title)} » comme point de départ pour d’autres fiches.</p>
+    body: `<p class="small muted">Enregistre les réglages de la partie <b>${esc(part.n)}</b> de « ${esc(s.title)} » comme point de départ pour d’autres fiches.</p>
       <form><label class="field"><span>Nom du son</span><input class="input" name="name" value="Son ${esc(s.title)}" required></label>
       <label class="field"><span>Description</span><textarea class="textarea" name="desc" placeholder="Quand l’utiliser, ce qui le caractérise…"></textarea></label>
       <button class="btn btn-primary btn-block">Enregistrer le son</button></form>`,
     onSubmit: (d) => {
       closeSheet();
-      app.commit('Son enregistré dans Matériel → Sons', (b) => b.presets.push(capturePreset(s, d.name, d.desc, b)));
+      app.commit('Son enregistré dans Matériel → Sons', (b) => b.presets.push(capturePreset(s, d.name, d.desc, b, part)));
     },
   });
 }

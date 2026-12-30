@@ -121,6 +121,26 @@ export const MODELS = {
       },
     },
   },
+  rams_head: {
+    key: 'rams_head',
+    n: 'Ram’s Head',
+    cat: CATS.pedal,
+    brand: 'Electro-Harmonix',
+    model: 'Ram’s Head Big Muff Pi',
+    type: 'Fuzz / sustainer',
+    skin: 'pedal',
+    color: '#D8D5DC',
+    tile: '#6B4A9E', // violet : réédition de la « Violet Ram’s Head » de 1973
+    knobSkin: 'dark',
+    match: ['ramshead'],
+    source: { level: 'official', label: 'Electro-Harmonix Ram’s Head Big Muff Pi, mode d’emploi : VOLUME, TONE (horaire = plus d’aigus, moins de graves), SUSTAIN, footswitch true bypass et LED' },
+    controls: [
+      { ...powerSpec(false), aliases: ['Actif'] },
+      clockKnob('volume', 'Volume', ['Volume']),
+      clockKnob('tone', 'Tone', ['Tone']),
+      clockKnob('sustain', 'Sustain', ['Sustain']),
+    ],
+  },
   zoom_ms70: {
     key: 'zoom_ms70',
     n: 'Zoom',
@@ -230,6 +250,9 @@ export const MODELS = {
   },
 };
 
+/** Modèles apparus après la v2.0 : ajoutés aux carnets par installNewModels (model.js). */
+export const NEW_MODELS = ['rams_head'];
+
 /** Trouve le modèle correspondant à un appareil (v1 ou v2). */
 export function detectKind(d) {
   if (d?.kind && MODELS[d.kind]) return d.kind;
@@ -239,7 +262,7 @@ export function detectKind(d) {
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/[^a-z0-9+]/g, '');
   // ordre : du plus spécifique au plus général
-  const order = ['zoom_ms70', 'rc5', 'cube40gx', 'vox_ad30vt', 'ts9', 'strat_hss', 'rat2'];
+  const order = ['zoom_ms70', 'rc5', 'cube40gx', 'vox_ad30vt', 'ts9', 'rams_head', 'strat_hss', 'rat2'];
   for (const k of order) if (MODELS[k].match.some((m) => hay.includes(m))) return k;
   return null;
 }

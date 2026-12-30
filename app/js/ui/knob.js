@@ -54,7 +54,7 @@ export function knobHTML(field, value, { skin = 'std', mod = false, attrs = '', 
   const label = missing ? 'à régler' : fmt(field, value);
   const cls = `knob${mod ? ' is-mod' : ''}${missing ? ' is-missing' : ''}`;
   const style = size ? ` style="--ks:${size}px"` : '';
-  const aria = `${field.n} : ${label}${mod ? ' (modifié dans cette partie)' : ''}`;
+  const aria = `${field.n} : ${label}${mod ? ' (changé depuis la partie précédente)' : ''}`;
   const data = `data-knob data-min="${field.min}" data-max="${field.max}" data-step="${field.step}" data-u="${field.u}" data-skin="${skin}" data-v="${missing ? '' : value}" ${mod ? 'data-mod' : ''}`;
   if (!editable) return `<div class="${cls}"${style} role="img" aria-label="${aria}">${knobSVG({ v: value, min: field.min, max: field.max, skin, mod, missing })}<span class="kv">${label}</span><span class="kn">${field.n}</span></div>`;
   return `<button type="button" class="${cls}"${style} ${data} ${attrs} aria-label="Régler ${aria}">${knobSVG({ v: value, min: field.min, max: field.max, skin, mod, missing })}<span class="kv">${label}</span><span class="kn">${field.n}</span></button>`;

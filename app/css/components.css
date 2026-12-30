@@ -140,6 +140,7 @@ dialog.sheet {
   display: flex; flex-direction: column;
 }
 dialog.sheet:not([open]) { display: none; }
+.sheet-in { display: contents; }
 dialog.sheet::backdrop { background: #0b080699; }
 dialog.sheet[open] { animation: sheet-in .22s cubic-bezier(.2,.8,.2,1); }
 @keyframes sheet-in { from { transform: translateY(40px); opacity: .4; } }

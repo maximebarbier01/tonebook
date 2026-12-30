@@ -7,7 +7,8 @@
 import * as store from './core/store.js';
 import { clone, esc, uid } from './core/util.js';
 import { normalize } from './core/schema.js';
-import { val, effectsOf, currentProfile } from './core/model.js';
+import { val, effectsOf, currentProfile, installNewModels } from './core/model.js';
+import { powerField } from './core/fields.js';
 import { initSheet, closeSheet, sheetOpen } from './ui/sheet.js';
 import { enableKnobs } from './ui/knob.js';
 import { icon } from './ui/icons.js';
@@ -53,7 +54,7 @@ export const app = {
   currentPart() {
     const s = this.song();
     const u = this.songUI();
-    return s?.parts.find((p) => p.id === u.partId) ?? null;
+    return s?.parts.find((p) => p.id === u.partId) ?? s?.parts[0] ?? null;
   },
 
   /** Retrouve une commande à partir des attributs data-* d'un élément. */
@@ -104,6 +105,7 @@ export const app = {
     await store.checkpoint(this.book, 'Avant : ' + label);
     this.undoStack = [];
     this.book = normalize(book);
+    installNewModels(this.book);
     await store.saveNow(this.book, { label, forceHistory: true });
     this.applyTheme();
     this.go('#/');
@@ -178,7 +180,7 @@ const globalActions = {
     if (!loc) return;
     const part = loc.scope === 'song' ? app.currentPart() : null;
     const v = !val(loc.field, part);
-    setFieldValue(app, loc, v, part ? 'part' : 'base', `${loc.group.n} ${v ? 'allumé' : 'éteint'}`);
+    setFieldValue(app, loc, v, part ? 'part' : 'base', part && loc.group === loc.device && loc.field === powerField(loc.device) ? `${loc.device.n} ${v ? 'allumé' : 'retiré'} · ${part.n}` : `${loc.group.n} ${v ? 'allumé' : 'éteint'}`);
   },
   /** Valeur directe (ex. position du sélecteur de micros). */
   set: (el) => {
@@ -206,6 +208,7 @@ export async function start(root) {
     await store.saveNow(book, { label: 'Premier lancement', forceHistory: true });
   }
   app.book = normalize(book);
+  if (installNewModels(app.book)) store.save(app.book);
   app.origin = origin;
   app.applyTheme();
   matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => app.applyTheme());

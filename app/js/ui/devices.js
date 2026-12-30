@@ -1,11 +1,12 @@
 // Représentation graphique du matériel : guitare, pédale, multi-effets, looper, ampli.
 // Chaque commande porte data-dev / data-grp / data-fid pour être retrouvée par les actions.
 //
-// ctx = { song, part, book, editable, openFx }  (part = null → valeurs de base)
+// ctx = { song, part, book, editable, openFx }  (part = null → matériel, hors morceau)
+// La pastille signale une valeur qui change par rapport à la partie précédente.
 
 import { esc } from '../core/util.js';
 import { fmt, powerField, isNumeric } from '../core/fields.js';
-import { val, isOverridden, effectsOf, patchOf } from '../core/model.js';
+import { val, changedFromPrev, effectsOf, patchOf } from '../core/model.js';
 import { MODELS, PICKUPS } from '../data/gear-models.js';
 import { ZOOM_FAMILIES, findEffect, ZOOM_MAX_EFFECTS } from '../data/zoom.js';
 import { knobHTML } from './knob.js';
@@ -19,14 +20,14 @@ export function deviceColor(d) {
 }
 
 function knob(d, g, f, ctx, skin, size) {
-  return knobHTML(f, val(f, ctx.part), { skin, mod: isOverridden(f, ctx.part), attrs: ids(d, g, f), editable: ctx.editable, size });
+  return knobHTML(f, val(f, ctx.part), { skin, mod: changedFromPrev(f, ctx.song, ctx.part), attrs: ids(d, g, f), editable: ctx.editable, size });
 }
 
 /** Commande non rotative : liste, texte, interrupteur. */
 export function ctl(d, g, f, ctx) {
   const v = val(f, ctx.part);
   const missing = v === null || v === '' || v === undefined;
-  const mod = isOverridden(f, ctx.part);
+  const mod = changedFromPrev(f, ctx.song, ctx.part);
   const cls = `ctl${mod ? ' is-mod' : ''}${missing && f.u !== 'texte' ? ' is-missing' : ''}`;
   const shown = f.u === 'on' ? `<span class="row" style="gap:7px"><span class="led ${v ? 'on' : ''}"></span>${v ? 'ON' : 'OFF'}</span>` : missing ? (f.u === 'texte' ? '—' : 'à régler') : esc(fmt(f, v));
   const inner = `<span class="cn">${esc(f.n)}</span><span class="cv">${shown}</span>`;
@@ -58,7 +59,7 @@ function guitar(d, ctx) {
   if (pick) {
     const v = val(pick, ctx.part);
     const pos = PICKUPS.indexOf(v) + 1;
-    const mod = isOverridden(pick, ctx.part);
+    const mod = changedFromPrev(pick, ctx.song, ctx.part);
     const ways = PICKUPS.map((p, i) => {
       const on = p === v;
       const inner = `<i>${i + 1}</i>${esc(p.split(' · ')[1])}${on && mod ? '<span class="dot"></span>' : ''}`;
@@ -87,14 +88,14 @@ function pedal(d, ctx) {
   const fields = d.f.filter((f) => f !== pw);
   const skin = m?.knobSkin || 'dark';
   const light = isLight(deviceColor(d));
-  const pwMod = pw && isOverridden(pw, ctx.part);
+  const pwMod = pw && changedFromPrev(pw, ctx.song, ctx.part);
   const sw = pw
     ? ctx.editable
       ? `<button type="button" class="footswitch" data-act="toggle" ${ids(d, d, pw)} aria-label="${on ? 'Éteindre' : 'Allumer'} ${esc(d.n)}"></button>`
       : `<span class="footswitch" aria-hidden="true"></span>`
     : '';
   const led = pw ? `<span class="led-big ${on ? 'on' : ''}" role="img" aria-label="${on ? 'allumée' : 'éteinte'}"></span>` : '';
-  const right = `<div class="stack-sm" style="justify-items:end">${led}${pwMod ? '<span class="badge accent" style="background:#fff;color:#C2462A">modifié</span>' : ''}</div>`;
+  const right = `<div class="stack-sm" style="justify-items:end">${led}${pwMod ? '<span class="badge accent" style="background:#fff;color:#C2462A">changé</span>' : ''}</div>`;
   return `<section class="dev pedal ${on ? '' : 'off'} ${light ? 'is-light' : ''}" style="--dev:${deviceColor(d)}">${head(d, right)}${controlsBlock(d, d, fields, ctx, skin)}<div class="pedal-foot"><span class="dev-off-note">${on ? 'ON' : 'OFF'}</span>${sw}<span style="width:40px"></span></div></section>`;
 }
 
@@ -140,7 +141,7 @@ function multi(d, ctx) {
     const p = powerField(x);
     const xon = p ? !!val(p, ctx.part) : true;
     const fam = findEffect(x.zoom || x.n)?.cat;
-    const modd = x.f.some((f) => isOverridden(f, ctx.part));
+    const modd = x.f.some((f) => changedFromPrev(f, ctx.song, ctx.part));
     const label = `${esc(x.n)}${modd ? ' <span class="dot"></span>' : ''}`;
     return ctx.editable
       ? `<button type="button" class="fx-slot ${xon ? '' : 'off'}" style="--fam:var(--fam-${fam ?? 0})" data-act="fx-open" data-dev="${d.id}" data-fx="${x.id}" aria-label="Effet ${esc(x.n)}">${label}<span class="on"><span class="led ${xon ? 'on' : ''}" style="width:8px;height:8px"></span></span></button>`

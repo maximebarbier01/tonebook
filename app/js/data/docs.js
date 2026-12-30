@@ -102,6 +102,31 @@ export const DOCS = {
     },
   },
 
+  rams_head: {
+    title: 'Electro-Harmonix Ram’s Head Big Muff Pi',
+    intro: 'Une fuzz épaisse au sustain très long, réédition de la Big Muff « Violet Ram’s Head » de 1973. Idéale pour les solos qui tiennent et les murs de son.',
+    source: { level: 'official', label: 'Electro-Harmonix, mode d’emploi du Ram’s Head Big Muff Pi : VOLUME, TONE, SUSTAIN, footswitch true bypass et LED', url: 'https://www.ehx.com/wp-content/uploads/2023/03/ehx-rams-head-big-muff-pi.pdf' },
+    controls: {
+      on: { official: 'Commutateur au pied : effet ou true bypass. La LED est allumée quand l’effet est actif.', sound: 'Éteinte, l’entrée est reliée directement à la sortie.' },
+      volume: {
+        official: 'VOLUME : niveau de sortie.',
+        sound: 'À régler une fois le Sustain choisi, pour garder le même niveau que sans la pédale. ' + CLOCK,
+      },
+      tone: {
+        official: 'TONE : des aigus marqués aux graves profonds. Dans le sens horaire, les aigus augmentent et les graves diminuent.',
+        sound: 'À l’inverse du Filter du RAT : ici, tourner à droite éclaircit le son. ' + CLOCK,
+        zones: [[9, 'Très grave et sombre.'], [11, 'Épais, aigus en retrait.'], [13, 'Équilibré.'], [15, 'Brillant, graves allégés.'], [17, 'Très brillant, mince.']],
+        tip: 'En groupe, si la guitare disparaît, tourne Tone vers la droite et remonte les médiums de l’ampli.',
+      },
+      sustain: {
+        official: 'SUSTAIN : quantité de sustain et de distorsion.',
+        sound: 'Joue sur la durée des notes autant que sur la saturation. ' + CLOCK,
+        zones: [[9, 'Saturation la plus légère de la pédale.'], [12, 'Fuzz marquée, notes tenues.'], [15, 'Fuzz épaisse, long sustain.'], [17, 'Au maximum : saturation et sustain les plus forts.']],
+        tip: 'Sur un ampli réglé clair, la fuzz reste lisible ; sur un ampli déjà saturé, elle devient vite brouillonne.',
+      },
+    },
+  },
+
   zoom_ms70: {
     title: 'Zoom MS-70CDR+',
     intro: 'Un multi-effets de modulation, delay et réverbération. Un patch enchaîne jusqu’à 6 effets ; l’appareil garde 100 patchs. Dans ToneBook, un patch est partagé entre les morceaux qui l’utilisent.',

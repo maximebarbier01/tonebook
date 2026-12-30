@@ -5,19 +5,27 @@
 import { esc } from '../core/util.js';
 import { icon } from './icons.js';
 
-let dlg, onCloseCb = null, onSubmitCb = null;
+// Le <dialog> est unique et réutilisé ; son contenu (`inner`) est recréé à chaque ouverture.
+// Les écrans branchent leurs écouteurs sur sheetEl() = inner : ils disparaissent avec lui,
+// sinon ils s'empileraient et un seul appui agirait plusieurs fois.
+let dlg, inner, onCloseCb = null, onSubmitCb = null;
+
+/** Fin d'une feuille : exécutée une seule fois, tout de suite (l'événement « close » arrive en retard). */
+function finish() {
+  document.body.classList.remove('has-sheet');
+  onSubmitCb = null;
+  const cb = onCloseCb;
+  onCloseCb = null;
+  cb?.();
+}
 
 export function initSheet() {
   dlg = document.createElement('dialog');
   dlg.className = 'sheet';
   dlg.setAttribute('aria-modal', 'true');
   document.body.append(dlg);
-  dlg.addEventListener('close', () => {
-    document.body.classList.remove('has-sheet');
-    const cb = onCloseCb;
-    onCloseCb = null;
-    cb?.();
-  });
+  // fermeture par le système (Échap) ; ignorée si une autre feuille s'est ouverte entre-temps
+  dlg.addEventListener('close', () => { if (!dlg.open) finish(); });
   // toucher le fond ferme la feuille
   dlg.addEventListener('click', (e) => { if (e.target === dlg) closeSheet(); });
   dlg.addEventListener('submit', (e) => {
@@ -30,9 +38,15 @@ export function initSheet() {
 }
 
 export function openSheet({ title, body, onSubmit = null, onClose = null, wide = false }) {
+  const replaced = onCloseCb; // une feuille en remplace une autre : la première est terminée
+  onCloseCb = null;
+  replaced?.();
   onSubmitCb = onSubmit;
   onCloseCb = onClose;
-  dlg.innerHTML = `<div class="sheet-head"><h2>${esc(title)}</h2><button type="button" class="icon-btn" data-sheet-close aria-label="Fermer">${icon('close')}</button></div><div class="sheet-body">${body}</div>`;
+  inner = document.createElement('div');
+  inner.className = 'sheet-in';
+  inner.innerHTML = `<div class="sheet-head"><h2>${esc(title)}</h2><button type="button" class="icon-btn" data-sheet-close aria-label="Fermer">${icon('close')}</button></div><div class="sheet-body">${body}</div>`;
+  dlg.replaceChildren(inner);
   dlg.style.maxWidth = wide ? '760px' : '';
   dlg.querySelector('[data-sheet-close]').onclick = () => closeSheet();
   if (!dlg.open) dlg.showModal();
@@ -48,10 +62,12 @@ export function updateSheet(body, title) {
 }
 
 export function closeSheet() {
-  if (dlg?.open) dlg.close();
+  if (!dlg?.open) return;
+  dlg.close();
+  finish();
 }
 
-export const sheetEl = () => dlg;
+export const sheetEl = () => inner;
 export const sheetOpen = () => !!dlg?.open;
 
 /** Confirmation simple dans une feuille. Résout true/false. */

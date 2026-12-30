@@ -2,20 +2,22 @@
 // Aucun accès au DOM ici : tout est testé dans tests/model.test.js.
 //
 // Rappel du modèle :
-//   song.chain  : appareils du morceau, dans le sens du signal, avec leurs valeurs de BASE
-//   song.parts  : parties ; part.o[fieldId] = valeur qui remplace la base pour cette partie
+//   song.chain  : appareils du morceau, dans le sens du signal ; f.v = valeur commune
+//   song.parts  : parties ; part.o[fieldId] = valeur propre à cette partie
+//   La valeur commune (« base ») est un détail de stockage, jamais montré à l'écran :
+//   l'utilisateur règle une partie, ou toutes les parties d'un coup (setValue).
 //   book.patches: patchs Zoom partagés ; un appareil Zoom peut pointer vers un patch (patchId)
 
 import { makeField, powerField, fmt } from './fields.js';
-import { MODELS, CATS } from '../data/gear-models.js';
+import { MODELS, NEW_MODELS, CATS, detectKind } from '../data/gear-models.js';
 import { uid, clone } from './util.js';
 
 // ------------------------------------------------------------------ héritage
 
-/** Valeur effective d'une commande dans une partie (ou la base si part = null). */
+/** Valeur effective d'une commande dans une partie (ou valeur commune si part = null). */
 export const val = (f, part) => (part && Object.hasOwn(part.o, f.id) ? part.o[f.id] : f.v);
 
-/** La partie remplace-t-elle la valeur de base ? */
+/** La partie a-t-elle sa propre valeur ? */
 export const isOverridden = (f, part) => !!part && Object.hasOwn(part.o, f.id);
 
 /** Effets d'un multi-effets : ceux du patch partagé, sinon ceux de l'appareil. */
@@ -43,7 +45,7 @@ export function isOn(device, part) {
 }
 
 /**
- * Appareil éteint dans une partie (part = null : la base du morceau) :
+ * Appareil éteint dans une partie (part = null : valeur commune) :
  * - pédale / multi-effets : interrupteur éteint ;
  * - looper : boucle à l'arrêt (ou non renseignée) et rythme coupé.
  * La guitare et les amplis ne sont jamais considérés comme éteints.
@@ -60,9 +62,82 @@ export function isOff(device, part) {
   return p ? !val(p, part) : false;
 }
 
-/** Appareil inutilisé dans tout le morceau : éteint dans la base ET dans toutes les parties. */
+/** Appareil inutilisé dans tout le morceau : éteint dans toutes les parties. */
 export function isUnused(device, song) {
-  return isOff(device, null) && song.parts.every((part) => isOff(device, part));
+  return song.parts.length ? song.parts.every((part) => isOff(device, part)) : isOff(device, null);
+}
+
+/** La valeur change-t-elle en arrivant dans cette partie ? (toujours faux pour la première) */
+export function changedFromPrev(f, song, part) {
+  const i = song && part ? song.parts.indexOf(part) : -1;
+  return i > 0 && val(f, part) !== val(f, song.parts[i - 1]);
+}
+
+// ------------------------------------------------------------------ écriture
+
+/** Règle une commande dans une partie, sans toucher aux autres. */
+export function setInPart(f, part, value) {
+  if (value === f.v) delete part.o[f.id];
+  else part.o[f.id] = value;
+}
+
+/** Règle une commande dans toutes les parties du morceau. */
+export function setInAllParts(f, song, value) {
+  f.v = value;
+  for (const p of song.parts) delete p.o[f.id];
+}
+
+/** L'appareil peut-il être mis en service ou coupé partie par partie ? */
+export const switchable = (d) => (d.cat === CATS.looper ? d.f.some((f) => f.key === 'state') : !!powerField(d));
+
+/** Met en service / coupe un appareil dans une partie (looper : Lecture / Arrêt). */
+export function setPower(device, part, on) {
+  if (device.cat === CATS.looper) {
+    const state = device.f.find((f) => f.key === 'state');
+    const rhythm = device.f.find((f) => f.key === 'rhythm');
+    if (state) setInPart(state, part, on ? 'Lecture' : 'Arrêt');
+    if (rhythm && !on) setInPart(rhythm, part, false);
+    return;
+  }
+  const p = powerField(device);
+  if (p) setInPart(p, part, on);
+}
+
+/** Valeur commune « éteint » : l'appareil ne sert que dans les parties où on l'allume. */
+export function powerDown(device) {
+  const set = (key, v) => { const f = device.f.find((x) => x.key === key); if (f) f.v = v; };
+  if (device.cat === CATS.looper) { set('state', 'Arrêt'); set('rhythm', false); return device; }
+  const p = powerField(device);
+  if (p) p.v = false;
+  return device;
+}
+
+/** Deux appareils correspondent-ils au même matériel ? */
+export const sameGear = (a, b) => (a.kind || b.kind ? a.kind === b.kind : a.n === b.n);
+
+/** Place un appareil dans la chaîne, selon l'ordre de la bibliothèque (sinon avant l'ampli). */
+export function insertDevice(chain, device, gear = []) {
+  const rank = (d) => gear.findIndex((g) => sameGear(g, d));
+  const r = rank(device);
+  let at = r < 0 ? -1 : chain.findIndex((d) => rank(d) > r);
+  if (at < 0 && device.cat !== CATS.amp) at = chain.findIndex((d) => d.cat === CATS.amp);
+  chain.splice(at < 0 ? chain.length : at, 0, device);
+  return device;
+}
+
+/** Ajoute au morceau un appareil de la bibliothèque, en service dans la seule partie `part`. */
+export function addToPart(song, part, template, gear = []) {
+  const d = insertDevice(song.chain, powerDown(freshCopy(template)), gear);
+  setPower(d, part, true);
+  return d;
+}
+
+/** Appareils en double dans la chaîne (on garde celui qui sert, sinon le premier). */
+export function duplicatesOf(song) {
+  return song.chain.filter((d) => {
+    const same = song.chain.filter((x) => sameGear(x, d));
+    return same.length > 1 && d !== (same.find((x) => !isUnused(x, song)) ?? same[0]);
+  });
 }
 
 // ------------------------------------------------------------------ profils
@@ -94,21 +169,13 @@ export function devicesFor(song, profile, chain = song.chain) {
 
 // ------------------------------------------------------------------ comptages
 
-/** Nombre de réglages d'une partie qui diffèrent de la base (pour les appareils visibles). */
-export function overrideCount(song, part, profile, book) {
-  if (!part) return 0;
+/** Commandes sans valeur (« à régler ») sur le matériel en service dans une partie. */
+export function missingCount(song, part, profile) {
   let n = 0;
-  for (const d of devicesFor(song, profile))
-    for (const { group } of groupsOf(d, book))
-      for (const f of group.f) if (isOverridden(f, part) && part.o[f.id] !== f.v) n++;
-  return n;
-}
-
-/** Commandes sans valeur (« à régler ») parmi les appareils visibles. */
-export function missingCount(song, profile, book) {
-  let n = 0;
-  for (const d of devicesFor(song, profile))
-    for (const f of d.f) if (f.u !== 'texte' && (f.v === null || f.v === '')) n++;
+  for (const d of devicesFor(song, profile)) {
+    if (isOff(d, part)) continue;
+    for (const f of d.f) if (f.u !== 'texte' && isBlank(val(f, part))) n++;
+  }
   return n;
 }
 
@@ -116,7 +183,7 @@ export function missingCount(song, profile, book) {
 
 /**
  * Liste des changements à faire pour passer de la partie `a` à la partie `b`
- * (a = null signifie « la base »). Ordre pratique : éteindre, régler, allumer.
+ * Ordre pratique : éteindre, régler, allumer.
  *
  * Chaque changement : { type: 'off'|'on'|'set'|'patch', device, group, field, from, to, dormant }
  * - dormant = vrai si l'appareil reste éteint : c'est un réglage à préparer, pas urgent.
@@ -152,7 +219,25 @@ export function diff(song, a, b, { profile = null, book = null } = {}) {
   return [...off, ...set.filter((c) => !c.dormant), ...on, ...set.filter((c) => c.dormant)];
 }
 
-const isBlank = (v) => v === null || v === undefined || v === '';
+/**
+ * Ce qu'il faut préparer pour démarrer le morceau : pédales à allumer et réglages
+ * principaux (patch, micro, canal ou modèle d'ampli). Même format que diff().
+ */
+export function startActions(song, part, { profile = null } = {}) {
+  const set = [], on = [];
+  for (const d of devicesFor(song, profile)) {
+    if (isOff(d, part)) continue;
+    const pw = powerField(d);
+    if (pw) on.push({ type: 'on', device: d, group: d, field: pw, from: false, to: true, isDevice: true });
+    for (const f of d.f) {
+      if (!MODELS[d.kind]?.controls.find((c) => c.key === f.key)?.live || isBlank(val(f, part))) continue;
+      set.push({ type: f.key === 'patch' ? 'patch' : 'set', device: d, group: d, field: f, from: null, to: val(f, part), isDevice: true });
+    }
+  }
+  return [...set, ...on];
+}
+
+function isBlank(v) { return v === null || v === undefined || v === ''; }
 
 /** Texte d'action pour le mode Live : { verb, target, detail }. */
 export function actionOf(c) {
@@ -221,6 +306,25 @@ export function deviceFromModel(kind, { mods = [] } = {}) {
     fx: [],
     ...(mods.length ? { mods } : {}),
   };
+}
+
+/**
+ * Ajoute une seule fois au matériel les modèles apparus après la création du carnet.
+ * Retiré ensuite par l'utilisateur, un modèle ne revient pas (meta.gearAdded).
+ */
+export function installNewModels(book) {
+  const done = (book.meta.gearAdded ??= []);
+  let added = false;
+  for (const kind of NEW_MODELS) {
+    if (done.includes(kind)) continue;
+    done.push(kind);
+    added = true;
+    if (book.gear.length && !book.gear.some((d) => detectKind(d) === kind)) {
+      const last = book.gear.findLastIndex((d) => d.cat === CATS.pedal);
+      book.gear.splice(last < 0 ? book.gear.length : last + 1, 0, deviceFromModel(kind));
+    }
+  }
+  return added;
 }
 
 /** Copie un appareil avec de nouveaux identifiants (les surcharges ne le suivent pas). */

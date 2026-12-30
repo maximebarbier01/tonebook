@@ -58,7 +58,8 @@ Patch   { id, name, number, tempo, notes, fx: [Effect] }              ← Zoom, 
 Profile { id, name, icon, amp: kind, exclude: [kind] }
 ```
 
-- **Héritage** : `val(field, part)` = `part.o[field.id]` si présent, sinon `field.v` (base). Remettre une partie à la valeur de base supprime l’écart.
+- **Héritage** : `val(field, part)` = `part.o[field.id]` si présent, sinon `field.v` (valeur commune). Cette valeur commune est un détail de stockage, jamais montrée : `setInPart` règle une partie, `setInAllParts` les règle toutes. Le format JSON est inchangé.
+- **Feuilles modales** : `sheetEl()` renvoie un conteneur recréé à chaque ouverture ; y brancher tous les écouteurs (jamais sur le `<dialog>`, qui est unique).
 - **Profils** : les pédales sont communes ; chaque morceau garde les réglages de ses deux amplis et le profil choisit lequel afficher (Maison → Vox, Répétition/Concert → Roland, profils personnalisés possibles).
 - **Patchs partagés** : un Zoom pointe vers `book.patches` ; modifier le patch modifie tous les morceaux qui l’utilisent. Les écarts d’une partie restent propres au morceau. « Copie pour ce morceau seul » garde les identifiants, donc les écarts restent valables.
 - **Différences** (`diff`) : éteindre → régler → allumer ; les réglages d’une pédale éteinte dans la partie d’arrivée passent en « À préparer ».

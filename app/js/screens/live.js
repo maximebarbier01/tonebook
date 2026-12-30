@@ -7,7 +7,7 @@
 
 import { esc, plural } from '../core/util.js';
 import { fmt, powerField } from '../core/fields.js';
-import { diff, actionOf, devicesFor, transition, val, PART_KINDS, isUnused, isOff } from '../core/model.js';
+import { diff, startActions, actionOf, devicesFor, transition, val, PART_KINDS, isUnused, isOff } from '../core/model.js';
 import { MODELS } from '../data/gear-models.js';
 import { renderDevice, deviceColor } from '../ui/devices.js';
 import { icon } from '../ui/icons.js';
@@ -72,12 +72,12 @@ export function render(app) {
   const sl = setlistContext(app, s);
   const dark = book.settings.liveDark ? 'theme-dark' : '';
 
-  // Actions : depuis la partie précédente ; pour la 1re partie, depuis la fin du morceau précédent (setlist) ou la base
+  // Actions : depuis la partie précédente ; pour la 1re partie, depuis la fin du morceau précédent (setlist) ou « pour démarrer »
   let changes;
   let fromLabel;
   if (prev) { changes = diff(s, prev, part, { profile, book }); fromLabel = `depuis ${prev.n}`; }
   else if (sl?.prev) { changes = transition(sl.prev, sl.prev.parts.at(-1), s, part, { profile, book }); fromLabel = `depuis « ${sl.prev.title} »`; }
-  else { changes = diff(s, null, part, { profile, book }); fromLabel = 'depuis la base'; }
+  else { changes = startActions(s, part, { profile }); fromLabel = 'pour démarrer'; }
   const urgent = changes.filter((c) => !c.dormant);
 
   const devs = devicesFor(s, profile);
@@ -114,7 +114,7 @@ export function render(app) {
       <div class="live-progress" role="group" aria-label="Parties">${parts.map((p, k) => `<button type="button" class="${k < i ? 'done' : k === i ? 'cur' : ''}" data-act="live-jump" data-i="${k}" aria-label="${esc(p.n)}"><i></i></button>`).join('')}</div>
       ${part.note ? `<p class="live-note">${esc(part.note)}</p>` : ''}
       <div class="live-count" style="margin-bottom:8px">${urgent.length ? `${plural(urgent.length, 'action')} ${esc(fromLabel)}` : ''}</div>
-      ${urgent.length ? urgent.map(actionCard).join('') : `<p class="same-sound">Même son ${esc(fromLabel)}.</p>`}
+      ${urgent.length ? urgent.map(actionCard).join('') : `<p class="same-sound">${prev || sl?.prev ? `Même son ${esc(fromLabel)}` : 'Rien à préparer'}.</p>`}
       <div class="led-grid">${tiles}</div>
       ${nextBlock}
       <p class="tiny muted mt center" id="wake">${wakeLabel()}</p>

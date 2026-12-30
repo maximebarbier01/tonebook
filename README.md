@@ -1,6 +1,6 @@
 # ToneBook v2
 
-Carnet de réglages pour guitariste : morceaux découpés en parties, réglages de base et écarts par partie, pédalier, amplis par lieu de jeu, patchs Zoom partagés, looper, mode Live, setlists et documentation intégrée.
+Carnet de réglages pour guitariste : morceaux découpés en parties, réglages propres à chaque partie, pédalier, amplis par lieu de jeu, patchs Zoom partagés, looper, mode Live, setlists et documentation intégrée.
 
 Application web installable (PWA), **hors ligne**, pensée pour l’iPhone (Safari). Pas de compte, pas de serveur : les données restent sur le téléphone.
 
@@ -18,7 +18,8 @@ Application web installable (PWA), **hors ligne**, pensée pour l’iPhone (Safa
 
 Gestes utiles :
 - **Glisser verticalement sur un potard** pour le tourner ; **toucher** pour saisir la valeur exacte.
-- Dans une fiche, **Base** = réglages communs ; une partie ne garde que ses écarts (pastille ●).
+- Dans une fiche, tu règles la partie affichée. Pour changer une valeur partout, choisis « Toutes les parties » dans l’éditeur. La pastille ● signale ce qui change depuis la partie précédente.
+- « Ajouter ou retirer une pédale » agit sur la partie affichée seulement ; « Chaîne du morceau » gère l’ordre et la suppression.
 - En Live : balaye à gauche/droite ou touche **Suivant** ; **Verrou** empêche les touches accidentelles (appui long pour déverrouiller). Une pédale tourne-page Bluetooth (flèches du clavier) fonctionne aussi.
 - Toute modification affiche **Annuler** quelques secondes.
 

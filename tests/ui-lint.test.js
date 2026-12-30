@@ -20,3 +20,8 @@ test('aucun gestionnaire clavier on* à corps-expression (renvoyer false annuler
   }
   assert.deepEqual(bad, []);
 });
+
+test('feuilles modales : aucun écouteur branché sur le <dialog> unique (ils s’empileraient)', () => {
+  const bad = jsFiles(new URL('../app/js/screens', import.meta.url).pathname).filter((f) => /querySelector\('dialog\.sheet'\)/.test(readFileSync(f, 'utf8')));
+  assert.deepEqual(bad, []);
+});

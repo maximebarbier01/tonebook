@@ -1,7 +1,7 @@
 // Une « commande » (field) = un potard, un sélecteur, un interrupteur ou un texte.
 // Format de stockage identique à la v1, pour que les anciens exports restent lisibles :
 //   { id, n, v, min, max, u, step, options?, key?, hint? }
-// - n : nom affiché (« Drive ») ; v : valeur de base (null = non renseignée)
+// - n : nom affiché (« Drive ») ; v : valeur commune à toutes les parties (null = non renseignée)
 // - u : unité / type de commande (voir UNITS)
 // - key : identifiant stable de la commande dans son modèle (« drive »), ajouté en v2
 

@@ -6,7 +6,7 @@
 // Amplis : graduations 0 à 10. Les valeurs « Roland » restent à confirmer sur la façade.
 
 import { uid } from '../core/util.js';
-import { effectsOf } from '../core/model.js';
+import { effectsOf, val } from '../core/model.js';
 import { findEffect, makeEffect, coerce } from './zoom.js';
 
 const off = { on: false };
@@ -160,7 +160,7 @@ export const PRESETS = [
   },
 ].map((p) => ({ source: 'approx', ...p }));
 
-/** Applique un son à une chaîne (valeurs de base). Peut créer un patch Zoom partagé. */
+/** Applique un son à une chaîne (valeurs communes à toutes les parties). Peut créer un patch Zoom partagé. */
 export function applyPreset(preset, chain, book) {
   for (const d of chain) {
     const set = preset.settings?.[d.kind];
@@ -194,20 +194,23 @@ function buildEffect({ name, on = true, params = {} }) {
   return fx;
 }
 
-/** Capture les réglages de base d'un morceau comme son réutilisable. */
-export function capturePreset(song, name, desc, book) {
+/** Capture les réglages d'une partie comme son réutilisable. */
+export function capturePreset(song, name, desc, book, part = null) {
   const settings = {};
   let zoom;
   for (const d of song.chain) {
     if (!d.kind) continue;
     const vals = {};
-    for (const f of d.f) if (f.key && f.v !== null && f.v !== '' && f.key !== 'patch' && f.key !== 'number') vals[f.key] = f.v;
+    for (const f of d.f) {
+      const v = val(f, part);
+      if (f.key && v !== null && v !== '' && f.key !== 'patch' && f.key !== 'number') vals[f.key] = v;
+    }
     settings[d.kind] = { ...(settings[d.kind] || {}), ...vals };
     if (d.kind === 'zoom_ms70' && !zoom) {
       zoom = effectsOf(d, book).map((fx) => ({
         name: fx.zoom || fx.n,
-        on: !!fx.f.find((f) => f.key === 'on' && f.n === 'Actif')?.v,
-        params: Object.fromEntries(fx.f.filter((f) => !(f.key === 'on' && f.n === 'Actif') && f.v !== null).map((f) => [f.n, f.v])),
+        on: fx.f.some((f) => f.key === 'on' && f.n === 'Actif' && val(f, part)),
+        params: Object.fromEntries(fx.f.filter((f) => !(f.key === 'on' && f.n === 'Actif') && val(f, part) !== null).map((f) => [f.n, val(f, part)])),
       }));
     }
   }

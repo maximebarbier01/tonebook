@@ -10,7 +10,7 @@
 // - Les champs inconnus du carnet sont gardés dans meta.legacy.
 // Retourne { book, report } ; report.warnings liste ce qui mérite un coup d'œil.
 
-import { MODELS, detectKind, CATS, RC5_PATTERN_OPTIONS } from '../data/gear-models.js';
+import { MODELS, NEW_MODELS, detectKind, CATS, RC5_PATTERN_OPTIONS } from '../data/gear-models.js';
 import { makeField } from './fields.js';
 import { emptyBook, normalize, SCHEMA } from './schema.js';
 import { deviceFromModel, inferKind, freshCopy } from './model.js';
@@ -47,7 +47,7 @@ export function migrateV1(v1) {
   // Bibliothèque de matériel
   book.gear = (src.gear || []).map((d) => upgradeDevice(d, warnings, 'Matériel'));
   for (const kind of Object.keys(MODELS))
-    if (!book.gear.some((d) => d.kind === kind)) book.gear.push(deviceFromModel(kind));
+    if (!NEW_MODELS.includes(kind) && !book.gear.some((d) => d.kind === kind)) book.gear.push(deviceFromModel(kind));
 
   // Morceaux
   for (const s of src.songs || []) {
