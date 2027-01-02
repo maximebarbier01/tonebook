@@ -46,7 +46,7 @@ function index(app) {
       return `<button class="item" data-act="nav" data-hash="#/learn/${k}"><span class="chain-node" style="width:auto"><span class="nbox" style="${tileStyle(m.tile || m.color)}">${deviceIcon({ kind: m.key, cat: m.cat })}</span></span><span class="grow"><b>${esc(m.brand)} ${esc(m.model)}</b><small>${esc(m.type)}</small></span>${srcTag(m.source.level)}</button>`;
     }).join('')}</div>
     <p class="eyebrow mt">Guides</p>
-    <div class="list mt-sm">${Object.entries(GUIDES).map(([k, g]) => `<button class="item" data-act="nav" data-hash="#/learn/guide-${k}">${icon('learn')}<span class="grow"><b>${esc(g.title)}</b><small>${esc(g.points[0])}</small></span>${icon('chev', 'chev')}</button>`).join('')}
+    <div class="list mt-sm">${Object.entries(GUIDES).map(([k, g]) => `<button class="item" data-act="nav" data-hash="#/learn/guide-${k}">${icon('learn')}<span class="grow"><b>${esc(g.title)}</b><small>${esc(g.sub ?? g.points[0])}</small></span>${icon('chev', 'chev')}</button>`).join('')}
       <button class="item" data-act="nav" data-hash="#/learn/glossary">${icon('info')}<span class="grow"><b>Glossaire</b><small>${GLOSSARY.length} mots de guitariste expliqués simplement</small></span>${icon('chev', 'chev')}</button></div>`;
 }
 
@@ -105,8 +105,19 @@ function guide(k) {
   const g = GUIDES[k];
   if (!g) return `${back()}<div class="empty">Guide introuvable.</div>`;
   const chain = g.chain ? `<div class="order-diagram" role="img" aria-label="${esc(g.chain.map((c) => c[0]).join(' puis '))}">${g.chain.map(([n, c], i) => `${i ? '<b aria-hidden="true">→</b>' : ''}<span style="background:${c}">${esc(n)}</span>`).join('')}</div>` : '';
-  return `${back()}<h1 class="h1">${esc(g.title)}</h1><p class="mt-sm">${srcTag(g.level)}</p>${g.intro ? `<p class="prose">${esc(g.intro)}</p>` : ''}${chain}
-    <div class="card mt-sm prose"><ul style="margin:0;padding-left:18px;line-height:1.6">${g.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></div>`;
+  return `${back()}<h1 class="h1">${esc(g.title)}</h1><p class="mt-sm">${srcTag(g.level)}</p>${g.intro ? `<p class="prose">${esc(g.intro)}</p>` : ''}${chain}${(g.sections ?? []).map(section).join('')}
+    ${g.pointsTitle ? `<h2 class="h2 mt">${esc(g.pointsTitle)}</h2>` : ''}<div class="card mt-sm prose"><ul style="margin:0;padding-left:18px;line-height:1.6">${g.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></div>
+    ${g.next ? `<button type="button" class="btn btn-block mt" data-act="nav" data-hash="#/learn/guide-${g.next}">${icon('learn')}${esc(GUIDES[g.next].title)}</button>` : ''}`;
+}
+
+/** Famille d'effets : ce qu'on entend, à quoi ça sert, et où le trouver dans ton matériel. */
+function section(s) {
+  const where = (x) => (x.gear
+    ? `<button type="button" class="btn btn-sm" data-act="nav" data-hash="#/learn/${x.gear}">${deviceIcon(MODELS[x.gear])}${esc(x.here)}</button>`
+    : x.fx.map((n) => `<button type="button" class="btn btn-sm" data-act="fx-info" data-name="${esc(n)}">${icon('multi')}${esc(n)}</button>`).join(''));
+  return `<h2 class="h2 mt">${esc(s.title)}</h2>${s.text ? `<p class="small muted mt-sm">${esc(s.text)}</p>` : ''}
+    <div class="card mt-sm">${s.items.map((x) => `<section class="doc-ctl" id="c-${x.id}"><h3>${esc(x.n)}</h3><dl><dt>Ce que tu entends</dt><dd>${esc(x.hear)}</dd><dt>Pour quoi</dt><dd>${esc(x.use)}</dd><dt>Chez toi</dt><dd class="row wrap mt-sm">${where(x)}</dd></dl></section>`).join('')}</div>
+    ${s.notes ? `<div class="callout mt-sm"><ul class="small" style="margin:0;padding-left:18px">${s.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul></div>` : ''}`;
 }
 
 function glossary() {

@@ -250,7 +250,68 @@ export const GLOSSARY = [
   ['Trémolo', 'Variation régulière du volume.'],
 ];
 
+// Un guide peut avoir des `sections` : items { id, n, hear, use, gear? (page d'appareil), fx? (effets Zoom), here? }.
 export const GUIDES = {
+  effects: {
+    title: 'S’y retrouver dans les effets',
+    sub: 'Overdrive, disto, fuzz, chorus, flanger, phaser, delay…',
+    level: 'practice',
+    intro: 'Quatre familles : ceux qui salissent le son, ceux qui le font bouger, ceux qui créent de l’espace et ceux qui le sculptent.',
+    sections: [
+      {
+        title: 'Salir le son',
+        text: 'Ils écrasent le signal : le son devient plus épais et les notes durent plus longtemps.',
+        items: [
+          { id: 'boost', n: 'Boost', hear: 'Plus fort, presque pas plus sale.', use: 'Passer devant en solo.', gear: 'ts9', here: 'TS9, Drive bas et Level haut' },
+          { id: 'overdrive', n: 'Overdrive', hear: 'Un grain doux, qui suit ton attaque.', use: 'Crunch, rock, blues.', gear: 'ts9', here: 'TS9' },
+          { id: 'distorsion', n: 'Distorsion', hear: 'Plus dure et compressée, même en jouant doucement.', use: 'Riffs, solos.', gear: 'rat2', here: 'RAT' },
+          { id: 'fuzz', n: 'Fuzz', hear: 'Énorme, laineuse, avec des notes très longues.', use: 'Riffs épais, solos planants.', gear: 'rams_head', here: 'Ram’s Head' },
+        ],
+        notes: [
+          'Drive : terme général pour la saturation, ou simple nom du potard de gain.',
+          'Crunch : un niveau de saturation légère, pas un effet.',
+          'Gain : la quantité de saturation, pas le volume.',
+          'Les frontières sont floues : la RAT à faible gain se rapproche d’un overdrive, et poussée à fond, d’une fuzz.',
+        ],
+      },
+      {
+        title: 'Faire bouger le son',
+        text: 'Le chorus élargit, le flanger balaie, le phaser tourne.',
+        items: [
+          { id: 'chorus', n: 'Chorus', hear: 'Plusieurs guitares presque ensemble, ça scintille.', use: 'Arpèges clairs.', fx: ['CHORUS'] },
+          { id: 'flanger', n: 'Flanger', hear: 'Un avion qui passe, métallique.', use: 'Un moment marquant.', fx: ['FLANGER'] },
+          { id: 'phaser', n: 'Phaser', hear: 'Ça tourne, liquide.', use: 'Accords funk, sons spatiaux.', fx: ['PHASER', 'STONE PHASER'] },
+          { id: 'tremolo', n: 'Trémolo', hear: 'Le volume bat régulièrement.', use: 'Ambiance rétro.', fx: ['TREMOLO'] },
+          { id: 'vibrato', n: 'Vibrato', hear: 'La hauteur de la note ondule.', use: 'Un son un peu ivre.', fx: ['VIBRATO'] },
+          { id: 'detune', n: 'Detune', hear: 'Un son doublé, sans ondulation.', use: 'Épaissir discrètement.', fx: ['DETUNE'] },
+        ],
+      },
+      {
+        title: 'Créer de l’espace',
+        items: [
+          { id: 'delay', n: 'Delay (écho)', hear: 'Tes notes se répètent.', use: 'Donner de la profondeur. TIME règle l’écart, REPEAT le nombre de répétitions.', fx: ['ANALOG DELAY', 'TAPE ECHO'] },
+          { id: 'reverb', n: 'Réverb', hear: 'La guitare sonne dans un lieu.', use: 'Room : une pièce. Hall : une grande salle. Plate : dense et lisse. Spring : le ressort des vieux amplis. Shimmer : un halo aigu.', fx: ['ROOM REVERB', 'HALL REVERB', 'PLATE REVERB', 'SPRING REVERB', 'SHIMMER REVERB'] },
+        ],
+      },
+      {
+        title: 'Sculpter le son',
+        items: [
+          { id: 'compresseur', n: 'Compresseur', hear: 'Des notes plus égales et plus longues, sans saturation.', use: 'Arpèges, jeu clair.', fx: ['COMPRESSOR'] },
+          { id: 'eq', n: 'EQ', hear: 'Plus ou moins de graves, de médiums ou d’aigus.', use: 'Corriger le son ou ressortir dans le groupe.', fx: ['GUITAR GRAPHIC EQ'] },
+          { id: 'wah', n: 'Wah', hear: 'Fait « oua-oua ».', use: 'Funk, solos expressifs.', fx: ['AUTO WAH'] },
+          { id: 'bruit', n: 'Réducteur de bruit', hear: 'Moins de souffle entre les notes.', use: 'Avec beaucoup de saturation.', fx: ['ZOOM NOISE REDUCTION'] },
+        ],
+      },
+    ],
+    pointsTitle: 'Pour les apprendre à l’oreille',
+    points: [
+      'Pars d’un son clair, tous les effets coupés.',
+      'Joue le même accord avec la TS9, puis la RAT, puis la Ram’s Head, une seule à la fois.',
+      'Reviens au clair et compare CHORUS, FLANGER et PHASER sur un accord tenu. Exagère DEPTH pour bien entendre, puis redescends.',
+      'Termine par un delay seul, puis une réverb seule.',
+    ],
+    next: 'order',
+  },
   order: {
     title: 'L’ordre des effets',
     level: 'practice',
@@ -324,7 +385,9 @@ export function searchDocs(q) {
     }
   }
   for (const [k, g] of Object.entries(GUIDES)) {
-    if (norm(g.title + ' ' + (g.intro || '') + ' ' + g.points.join(' ')).includes(t)) out.push({ kind: 'guide', title: g.title, text: g.points[0], hash: `#/learn/guide-${k}` });
+    for (const x of (g.sections ?? []).flatMap((s) => s.items))
+      if (norm([x.n, x.hear, x.use, x.here, ...(x.fx ?? [])].join(' ')).includes(t)) out.push({ kind: 'effect', title: x.n, text: x.hear, hash: `#/learn/guide-${k}`, anchor: x.id });
+    if (norm(g.title + ' ' + (g.sub || '') + ' ' + (g.intro || '') + ' ' + (g.sections ?? []).flatMap((s) => s.notes ?? []).join(' ') + ' ' + g.points.join(' ')).includes(t)) out.push({ kind: 'guide', title: g.title, text: g.sub ?? g.points[0], hash: `#/learn/guide-${k}` });
   }
   for (const [w, def] of GLOSSARY) if (norm(w + ' ' + def).includes(t)) out.push({ kind: 'gloss', title: w, text: def, hash: '#/learn/glossary' });
   return out;

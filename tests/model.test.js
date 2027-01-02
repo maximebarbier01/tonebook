@@ -6,7 +6,8 @@ import { migrateV1 } from '../app/js/core/migrate.js';
 import { validate, emptyBook } from '../app/js/core/schema.js';
 import { val, isOverridden, devicesFor, diff, deviceFromModel, newPart, currentProfile } from '../app/js/core/model.js';
 import { PRESETS, applyPreset, capturePreset } from '../app/js/data/presets.js';
-import { controlDoc, zoneText, searchDocs, DOCS } from '../app/js/data/docs.js';
+import { controlDoc, zoneText, searchDocs, DOCS, GUIDES } from '../app/js/data/docs.js';
+import { findEffect } from '../app/js/data/zoom.js';
 import { MODELS } from '../app/js/data/gear-models.js';
 
 const v1 = JSON.parse(readFileSync(new URL('./fixtures/v1-installee-2026-12-19.json', import.meta.url)));
@@ -241,4 +242,14 @@ test('Ram’s Head : ajoutée une seule fois au matériel existant', async () =>
   book.gear = book.gear.filter((d) => d.kind !== 'rams_head');
   assert.equal(installNewModels(book), false);
   assert.ok(!book.gear.some((d) => d.kind === 'rams_head'), 'retirée : elle ne revient pas');
+});
+
+test('guide des effets : chaque lien mène à un appareil ou un effet réel, et la recherche le trouve', () => {
+  const items = GUIDES.effects.sections.flatMap((s) => s.items);
+  assert.equal(new Set(items.map((x) => x.id)).size, items.length);
+  for (const x of items) {
+    assert.ok(x.gear ? DOCS[x.gear] && x.here : x.fx.length, x.n);
+    for (const n of x.fx ?? []) assert.ok(findEffect(n), n);
+  }
+  for (const q of ['phaser', 'overdrive', 'fuzz', 'flanger']) assert.ok(searchDocs(q).some((r) => r.hash === '#/learn/guide-effects' && r.anchor), q);
 });
