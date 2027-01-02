@@ -33,6 +33,16 @@ export function effectsOf(device, book) {
 export const patchOf = (device, book) =>
   device.patchId ? book?.patches?.find((x) => x.id === device.patchId) ?? null : null;
 
+/** Morceaux (et versions) qui utilisent un patch : [{ song, variant }]. */
+export function patchUsers(book, patchId) {
+  const out = [];
+  for (const s of book.songs) {
+    if (s.chain.some((d) => d.patchId === patchId)) out.push({ song: s, variant: null });
+    for (const v of s.variants || []) if (v.chain.some((d) => d.patchId === patchId)) out.push({ song: s, variant: v });
+  }
+  return out;
+}
+
 /** Toutes les commandes d'un appareil : les siennes puis celles de ses effets. */
 export function groupsOf(device, book) {
   return [{ group: device, isDevice: true }, ...effectsOf(device, book).map((fx) => ({ group: fx, isDevice: false }))];

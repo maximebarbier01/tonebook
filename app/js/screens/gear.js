@@ -3,7 +3,7 @@
 
 import { esc, uid, move, clone, plural } from '../core/util.js';
 import { makeField, powerSpec, powerField, fmt } from '../core/fields.js';
-import { deviceFromModel } from '../core/model.js';
+import { deviceFromModel, patchUsers } from '../core/model.js';
 import { MODELS, CATS, SOURCE_LEVELS } from '../data/gear-models.js';
 import { ZOOM_FAMILIES, ZOOM_DOC_URL, ZOOM_MAX_EFFECTS, findEffect, makeEffect, searchEffects, helpFr } from '../data/zoom.js';
 import { PRESETS } from '../data/presets.js';
@@ -117,16 +117,6 @@ function customSheet(app) {
 }
 
 // ------------------------------------------------------------------ patchs
-/** Morceaux (et versions) qui utilisent un patch. */
-export function patchUsers(book, patchId) {
-  const out = [];
-  for (const s of book.songs) {
-    if (s.chain.some((d) => d.patchId === patchId)) out.push({ song: s, variant: null });
-    for (const v of s.variants || []) if (v.chain.some((d) => d.patchId === patchId)) out.push({ song: s, variant: v });
-  }
-  return out;
-}
-
 const famColor = (fx) => `var(--fam-${findEffect(fx.zoom || fx.n)?.cat ?? 0})`;
 
 function patchSummary(p) {
@@ -423,16 +413,20 @@ function catalogList(u) {
 export function fxInfoSheet(app, name) {
   const e = findEffect(name);
   if (!e) { app.toast('Effet absent du catalogue officiel.'); return; }
-  openSheet({
-    title: e.name,
-    body: `<div class="meta"><span class="badge" style="background:var(--fam-${e.cat});color:#fff">${esc(ZOOM_FAMILIES[e.cat])}</span>${e.page ? `<span class="badge">p. ${e.page} de la liste officielle</span>` : ''}<span class="src">Officiel</span></div>
+  openSheet({ title: e.name, body: fxInfoBody(name) });
+}
+
+/** Fiche officielle d'un effet (HTML), affichée seule ou dans « Trouver un son ». */
+export function fxInfoBody(name) {
+  const e = findEffect(name);
+  if (!e) return '<p class="small muted">Effet absent du catalogue officiel.</p>';
+  return `<div class="meta"><span class="badge" style="background:var(--fam-${e.cat});color:#fff">${esc(ZOOM_FAMILIES[e.cat])}</span>${e.page ? `<span class="badge">p. ${e.page} de la liste officielle</span>` : ''}<span class="src">Officiel</span></div>
       <p class="prose mt-sm">${esc(e.desc || '')}</p>
       <div class="card mt-sm">${e.params.map((p) => {
         const fr = helpFr(p.help);
         return `<div class="param-row"><div><b>${esc(p.k)}</b><div class="rg">${esc(p.range)}</div></div><div>${fr ? `${esc(fr)}<div class="tiny muted">${esc(p.help)}</div>` : esc(p.help || '—')}</div></div>`;
       }).join('')}</div>
-      <p class="tiny muted mt-sm">Textes de Zoom (anglais), traduits quand l’explication est générique. <a href="${ZOOM_DOC_URL}" target="_blank" rel="noopener">Document officiel</a></p>`,
-  });
+      <p class="tiny muted mt-sm">Textes de Zoom (anglais), traduits quand l’explication est générique. <a href="${ZOOM_DOC_URL}" target="_blank" rel="noopener">Document officiel</a></p>`;
 }
 
 // ------------------------------------------------------------------ actions
@@ -514,4 +508,4 @@ export const actions = {
   'zoom-fam': (el, e, app) => { app.ui.gear.fam = +el.dataset.fam; app.render(); },
 };
 
-export { copyPatch, detachPatch, newPatch };
+export { copyPatch, detachPatch, newPatch, patchUsers };

@@ -21,6 +21,8 @@ app/
       util.js           outils (identifiants, échappement HTML, arrondis, dates)
       fields.js         commandes : types, création, formatage (heures d'horloge, ms, BPM…)
       model.js          héritage base/partie, profils, différences entre parties, transitions de setlist
+      tone-text.js      « Trouver un son » : lecture du français, contradictions
+      tone.js           « Trouver un son » : proposition (pure) et application (voir TROUVER-UN-SON.md)
       schema.js         format v2, normalisation, validation
       migrate.js        conversion v1 → v2 (sans perte)
       store.js          IndexedDB, sauvegarde différée, historique, lecture des données v1
@@ -28,12 +30,13 @@ app/
       gear-models.js    modèles d'appareils (commandes, plages, sources)
       zoom-catalog.js   150 effets Zoom (généré depuis la liste officielle)
       zoom.js           recherche, création d'effets, alignement sur le catalogue
+      tone-rules.js     règles musicales et vocabulaire de « Trouver un son »
       docs.js           documentation, glossaire, guides
       presets.js        9 sons de départ + capture/application d'un son
       seed.js, seed-v1.js  données du premier lancement
     ui/                 icons, covers, knob (potards), devices (rendu du matériel), editor (saisie précise), sheet (feuilles modales)
-    screens/            library, song, live, setlists, gear (+ éditeur de patch), learn, settings, print
-tests/                  migrate, model, catalog (+ fixtures : ton export v1 réel, seed des sources v1)
+    screens/            library, song, tonefinder (panneau), live, setlists, gear (+ éditeur de patch), learn, settings, print
+tests/                  migrate, model, catalog, tone, offline, ui-lint (+ fixtures : ton export v1 réel, seed des sources v1)
 tools/                  build_sw.py, build_zoom_catalog.py, make_seed.js, make_zip.py, serve.py
 reference/              textes extraits des documents officiels (Zoom, RC-5) et catalogue v1
 ```

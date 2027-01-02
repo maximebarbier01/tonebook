@@ -203,6 +203,34 @@
 .help-box { margin-top: 14px; border-radius: var(--r-md); background: var(--sunk); padding: 12px 14px; font-size: 14px; line-height: 1.5; }
 .help-box .eyebrow { margin-bottom: 4px; display: block; }
 
+/* ---------- trouver un son ---------- */
+.tone-ctx { overflow-wrap: anywhere; }
+.tone-quick { grid-template-columns: 1fr 1fr; }
+.tone-quick button { min-height: 52px; font-size: 15px; }
+.tone-quick button[data-t='example'] { grid-column: 1 / -1; }
+.tone-quick small, .tone-opt small { display: block; font-size: 12px; font-weight: 400; color: var(--muted); }
+.tone-opt { flex-direction: column; gap: 0; padding: 8px 12px; white-space: normal; }
+.tone-tokens { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.tone-tokens .chip { min-height: var(--tap); }
+.tone-tokens .chip svg { width: 14px; height: 14px; opacity: .6; }
+.tone-row { display: flex; align-items: center; gap: 8px; min-height: 52px; }
+.tone-row + .tone-row { border-top: 1px solid var(--line); }
+.tone-row small { display: block; color: var(--muted); font-size: 12px; }
+.tone-row b { font-size: 17px; }
+.tone-row .from { color: var(--muted); font-weight: 400; }
+.tone-row .arrow { color: var(--accent); }
+.tone-row.skip b { text-decoration: line-through; opacity: .5; }
+.tone-group .icon-btn, .tone-row .icon-btn { width: var(--tap); height: var(--tap); font-size: 20px; font-weight: 700; flex: none; }
+.tone-group .link-btn { min-height: var(--tap); }
+.tone-chain .param-row.off { opacity: .55; }
+.tone-listen { display: flex; gap: 10px; margin-top: 12px; font-size: 14px; line-height: 1.45; }
+.tone-listen svg { width: 20px; height: 20px; color: var(--accent); }
+.tone-notes { margin: 8px 0 0; padding-left: 18px; font-size: 13px; line-height: 1.45; color: var(--muted); }
+.tone-crit + .tone-crit { margin-top: 14px; }
+.tone-crit .seg > button { min-height: var(--tap); font-size: 13px; padding: 0 4px; }
+.tone-crit .chip { min-height: var(--tap); }
+.tone-foot { position: sticky; bottom: calc(-22px - var(--safe-b)); margin: 14px -18px calc(-22px - var(--safe-b)); padding: 10px 18px calc(12px + var(--safe-b)); background: var(--bg); border-top: 1px solid var(--line); }
+
 /* ---------- impression ---------- */
 #print { display: none; }
 @media print {

@@ -20,6 +20,7 @@ Gestes utiles :
 - **Glisser verticalement sur un potard** pour le tourner ; **toucher** pour saisir la valeur exacte.
 - Dans une fiche, tu règles la partie affichée. Pour changer une valeur partout, choisis « Toutes les parties » dans l’éditeur. La pastille ● signale ce qui change depuis la partie précédente.
 - « Ajouter ou retirer une pédale » agit au choix sur la partie affichée ou sur tout le morceau ; « Chaîne du morceau » gère l’ordre et la suppression.
+- Pour chercher un son : menu **⋯** de la partie → **Trouver un son** ([guide](docs/TROUVER-UN-SON.md)).
 - En Live : balaye à gauche/droite ou touche **Suivant** ; **Verrou** empêche les touches accidentelles (appui long pour déverrouiller). Une pédale tourne-page Bluetooth (flèches du clavier) fonctionne aussi.
 - Toute modification affiche **Annuler** quelques secondes.
 
@@ -102,6 +103,7 @@ Pour tester sur le téléphone avant publication, l’iPhone doit atteindre l’
 
 - [docs/AUDIT.md](docs/AUDIT.md) — audit de la v1 (technique, UX, fiabilité matérielle) et vision v2
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — organisation du code, modèle de données, choix techniques
+- [docs/TROUVER-UN-SON.md](docs/TROUVER-UN-SON.md) — aide au choix d’un son : fonctionnement, ajout d’une règle, vérifications
 - [docs/MIGRATION.md](docs/MIGRATION.md) — passage de la v1 à la v2
 - [docs/SOURCES.md](docs/SOURCES.md) — sources matérielles et niveau de fiabilité
 - [docs/maquettes.html](docs/maquettes.html) — maquettes des écrans principaux

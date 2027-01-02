@@ -24,7 +24,7 @@ const VERSION = 'tonebook-v2-{version}';
 const FILES = {urls!r};
 
 self.addEventListener('install', (e) => {{
-  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES.map((u) => new Request(u, {{ cache: 'reload' }}))))));
+  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES.map((u) => new Request(u, {{ cache: 'reload' }})))));
 }});
 
 self.addEventListener('activate', (e) => {{

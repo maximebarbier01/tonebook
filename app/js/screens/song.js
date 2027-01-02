@@ -19,6 +19,7 @@ import { capturePreset } from '../data/presets.js';
 import { patchSheet } from './gear.js';
 import { fxInfoSheet } from './gear.js';
 import { printSong } from './print.js';
+import { toneSheet } from './tonefinder.js';
 
 const SOURCE_TAG = {
   perso: ['Mon réglage', ''],
@@ -209,6 +210,7 @@ function partMenu(app, id) {
       <button class="item" data-m="left" ${i === 0 ? 'disabled' : ''}>${icon('up')}<span class="grow">Avancer dans le morceau</span></button>
       <button class="item" data-m="right" ${i === s.parts.length - 1 ? 'disabled' : ''}>${icon('down')}<span class="grow">Reculer dans le morceau</span></button>
       <button class="item" data-m="reset" ${i ? '' : 'disabled'}>${icon('undo')}<span class="grow">Même son que la partie précédente<small>${i ? `Reprend les réglages de « ${esc(s.parts[i - 1].n)} »` : 'C’est la première partie'}</small></span></button>
+      <button class="item" data-m="tone">${icon('sound')}<span class="grow">Trouver un son</span></button>
       <button class="item btn-danger" data-m="del" ${s.parts.length < 2 ? 'disabled' : ''}>${icon('trash')}<span class="grow">Supprimer la partie</span></button>
     </div>`,
   });
@@ -216,6 +218,7 @@ function partMenu(app, id) {
   el.querySelectorAll('[data-m]').forEach((b) => (b.onclick = async () => {
     const m = b.dataset.m;
     if (m === 'edit') return partSheet(app, p);
+    if (m === 'tone') return toneSheet(app, p);
     closeSheet();
     if (m === 'dup') app.commit('Partie dupliquée', () => { const c = { ...clone(p), id: uid(), n: p.n + ' (bis)' }; s.parts.splice(i + 1, 0, c); app.songUI().partId = c.id; });
     if (m === 'left') app.commit('Partie déplacée', () => move(s.parts, i, i - 1), { quiet: true });
